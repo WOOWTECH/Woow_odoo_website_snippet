@@ -8,7 +8,7 @@ from odoo.exceptions import AccessError, MissingError, UserError
 from odoo.osv import expression
 
 from ..tools.snippet_guard import parse_domain, to_int
-from ..tools.snippet_labels import selection_label
+from ..tools.snippet_labels import datetime_label, selection_label
 
 _logger = logging.getLogger(__name__)
 
@@ -291,6 +291,8 @@ class WebsiteSnippetFilter(models.Model):
                     elif field_meta.type == 'boolean' and val:
                         # unset stays empty, as templates hide empty lines
                         val = self.env._('Yes')
+                    elif field_meta.type == 'datetime' and val:
+                        val = datetime_label(self.env, val)
                     data[f'field_{field_idx}'] = val
                     field_idx += 1
             data['call_to_action_url'] = getattr(record, 'website_url', '#')

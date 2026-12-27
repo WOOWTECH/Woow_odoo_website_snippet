@@ -40,6 +40,7 @@ navigation required.
     ],
     'assets': {
         'web.assets_frontend': [
+            'woow_snippet_builder/static/src/snippets/woow_snippet_content.js',
             'woow_snippet_builder/static/src/snippets/woow_snippet_access.js',
             'woow_snippet_builder/static/src/snippets/woow_snippet_titles.js',
             'woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/000.js',
@@ -48,10 +49,14 @@ navigation required.
             'woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js',
         ],
         'website.assets_wysiwyg': [
+            'woow_snippet_builder/static/src/snippets/woow_snippet_content.js',
             'woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js',
             'woow_snippet_builder/static/src/snippets/s_woow_stat/options.js',
             'woow_snippet_builder/static/src/snippets/s_woow_chart/options.js',
             'woow_snippet_builder/static/src/snippets/s_woow_data_table/options.js',
+        ],
+        'web.assets_tests': [
+            'woow_snippet_builder/static/tests/tours/**/*',
         ],
     },
     'installable': True,

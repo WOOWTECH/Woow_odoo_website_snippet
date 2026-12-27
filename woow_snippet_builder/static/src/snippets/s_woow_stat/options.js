@@ -1,6 +1,7 @@
 /** @odoo-module */
 import options from "@web_editor/js/editor/snippets.options";
 import { rpc } from "@web/core/network/rpc";
+import { clearRenderedContent } from "@woow_snippet_builder/snippets/woow_snippet_content";
 
 /**
  * Editor options for the WoOW Stat Card snippet.
@@ -113,6 +114,13 @@ options.registry.woow_stat = options.Class.extend({
                 }
             }
         }
+    },
+
+    /**
+     * @override
+     */
+    cleanForSave() {
+        clearRenderedContent(this.$target[0]);
     },
 });
 

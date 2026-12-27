@@ -26,13 +26,22 @@ export function isLoginRequiredError(err) {
 }
 
 /**
- * Text shown for a failed RPC.  The server sends core's generic message in
- * English only, so it is translated here; anything else is shown as it is.
+ * Text shown for a failed RPC.  A refused configuration is explained by the
+ * server in the language of the page.  Other failures come with core's generic
+ * message in English only, so it is translated here.
  *
  * @param {Error} err
  * @param {string} fallback translated text used when the error has no message
  */
 export function errorText(err, fallback) {
+    const name = (err && err.data && err.data.name) || "";
+    if (name === "odoo.exceptions.AccessError") {
+        return _t("You do not have access to this data.");
+    }
+    if (["odoo.exceptions.UserError", "odoo.exceptions.ValidationError"].includes(name)
+            && err.data.message) {
+        return err.data.message;
+    }
     const message = err && err.message;
     if (message === "Odoo Server Error") {
         return _t("Odoo Server Error");

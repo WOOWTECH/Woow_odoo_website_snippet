@@ -29,5 +29,14 @@ def group_label(model, fname, value):
 
 def group_key(value):
     """Identity of a ``read_group`` value.  Different groups may have the same
-    label (two records with one name), so labels cannot identify them."""
-    return value[0] if isinstance(value, (list, tuple)) else value
+    label (two records with one name), so labels cannot identify them.  The
+    type is part of the key: ``0`` and ``False`` (no value) are equal."""
+    if isinstance(value, (list, tuple)):  # relational: (id, display name)
+        value = value[0]
+    return type(value), value
+
+
+def datetime_label(env, value):
+    """A date and time as Odoo shows it on the website: in the time zone and
+    the format of the visitor (values are stored in UTC)."""
+    return str(env['ir.qweb.field.datetime'].value_to_html(value, {}))

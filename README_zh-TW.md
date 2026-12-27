@@ -655,6 +655,7 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 | **Domain 解析** | 只用 `ast.literal_eval`；只接受 `(欄位, 運算子, 值)` 與 `&`、`|`、`!`；禁止點號路徑；運算子限 `= != > >= < <= in not in ilike like`；關聯欄位只能比對 id |
 | **動態內容** | 訪客的 `search_domain` 只能用 filter 的 `field_names`；比照 core 加上網站、公司、`is_published` 限制；封存的 `ir.filters` 不再對外提供 |
 | **上限** | 分組最多 50 組、每頁最多 100 筆；數值參數會驗證（忽略 `nan`／`inf`） |
+| **儲存的頁面** | 區塊只儲存設定（`data-*` 屬性、class 與周圍的文字），元件顯示的內容不會存進頁面。編輯器停止元件時會清空內容，伺服器儲存檢視與 HTML 欄位時套用同一規則；升級到 18.0.2.0.4 時會把既有頁面整理成相同狀態 |
 | **端點分離** | 編輯器端點需 `website.group_website_restricted_editor`；資料端點 `auth='user'` + `readonly=True` |
 | **XSS 防護** | 統計卡、資料表格、圖表寫入 DOM 的值全部轉義（`_escapeHtml()`／`textContent`） |
 | **擴展機制** | 可覆寫 `_get_allowed_models()` 方法自訂白名單 |
@@ -768,6 +769,7 @@ POST /woow_snippet/stat
 ```json
 {
   "value": 42,
+  "model_label": "商品",
   "sub_type": "default",
   "breakdown": [
     {"label": "分類 A", "value": 10},

@@ -857,11 +857,12 @@
                     <div class="container"><h2 class="text-center">Label Analytics</h2></div>
                 </section>
 
-                <!-- G01: ha.label — sum device_count (stat) -->
+                <!-- G01: ha.device — count of labeled devices (stat).  The *_count fields
+                     of ha.label are computed on the fly and cannot be aggregated. -->
                 <section class="s_woow_stat pt16 pb8"
                          data-snippet="s_woow_stat"
-                         data-model-name="ha.label" data-operation="sum"
-                         data-stat-field="device_count" data-group-by="" data-domain="[]"
+                         data-model-name="ha.device" data-operation="count"
+                         data-stat-field="" data-group-by="" data-domain="[('label_ids','!=',False)]"
                          data-sub-type="default" data-target-value="200"
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Labeled Devices"
@@ -872,11 +873,11 @@
                     </div></div>
                 </section>
 
-                <!-- G02: ha.label — sum entity_count (stat) -->
+                <!-- G02: ha.entity — count of labeled entities (stat) -->
                 <section class="s_woow_stat pt8 pb8"
                          data-snippet="s_woow_stat"
-                         data-model-name="ha.label" data-operation="sum"
-                         data-stat-field="entity_count" data-group-by="" data-domain="[]"
+                         data-model-name="ha.entity" data-operation="count"
+                         data-stat-field="" data-group-by="" data-domain="[('label_ids','!=',False)]"
                          data-sub-type="default" data-target-value="500"
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Labeled Entities"
@@ -887,11 +888,11 @@
                     </div></div>
                 </section>
 
-                <!-- G03: ha.label — sum area_count (stat) -->
+                <!-- G03: ha.area — count of labeled areas (stat) -->
                 <section class="s_woow_stat pt8 pb8"
                          data-snippet="s_woow_stat"
-                         data-model-name="ha.label" data-operation="sum"
-                         data-stat-field="area_count" data-group-by="" data-domain="[]"
+                         data-model-name="ha.area" data-operation="count"
+                         data-stat-field="" data-group-by="" data-domain="[('label_ids','!=',False)]"
                          data-sub-type="default" data-target-value="20"
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Labeled Areas"
@@ -902,12 +903,12 @@
                     </div></div>
                 </section>
 
-                <!-- G04: ha.label — bar chart (device/entity/area counts) -->
+                <!-- G04: ha.device — bar chart by label -->
                 <section class="s_woow_chart pt16 pb8"
                          data-snippet="s_woow_chart"
-                         data-model-name="ha.label" data-chart-type="bar"
-                         data-label-field="name" data-value-field="device_count"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-model-name="ha.device" data-chart-type="bar"
+                         data-label-field="label_ids" data-value-field="id"
+                         data-domain="[('label_ids','!=',False)]" data-gauge-max="100" data-series-field=""
                          data-title="Devices per Label (Bar)" data-chart-height="400"
                          data-show-legend="0" data-refresh-interval="60">
                     <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
@@ -917,12 +918,12 @@
                     </div></div>
                 </section>
 
-                <!-- G05: ha.label — pie entity_count -->
+                <!-- G05: ha.entity — pie chart by label -->
                 <section class="s_woow_chart pt8 pb8"
                          data-snippet="s_woow_chart"
-                         data-model-name="ha.label" data-chart-type="pie"
-                         data-label-field="name" data-value-field="entity_count"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-model-name="ha.entity" data-chart-type="pie"
+                         data-label-field="label_ids" data-value-field="id"
+                         data-domain="[('label_ids','!=',False)]" data-gauge-max="100" data-series-field=""
                          data-title="Entities per Label (Pie)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
                     <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
@@ -960,11 +961,11 @@
                     <div class="container"><h2 class="text-center">HA Instance Details</h2></div>
                 </section>
 
-                <!-- H01: ha.instance — sum area_count (stat) -->
+                <!-- H01: ha.area — count per instance (stat) -->
                 <section class="s_woow_stat pt16 pb8"
                          data-snippet="s_woow_stat"
-                         data-model-name="ha.instance" data-operation="sum"
-                         data-stat-field="area_count" data-group-by="" data-domain="[]"
+                         data-model-name="ha.area" data-operation="count"
+                         data-stat-field="" data-group-by="ha_instance_id" data-domain="[]"
                          data-sub-type="default" data-target-value="20"
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Instance Area Count"
@@ -975,11 +976,11 @@
                     </div></div>
                 </section>
 
-                <!-- H02: ha.instance — sum entity_count (stat) -->
+                <!-- H02: ha.entity — count per instance (stat) -->
                 <section class="s_woow_stat pt8 pb8"
                          data-snippet="s_woow_stat"
-                         data-model-name="ha.instance" data-operation="sum"
-                         data-stat-field="entity_count" data-group-by="" data-domain="[]"
+                         data-model-name="ha.entity" data-operation="count"
+                         data-stat-field="" data-group-by="ha_instance_id" data-domain="[]"
                          data-sub-type="default" data-target-value="1000"
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Instance Entity Count"

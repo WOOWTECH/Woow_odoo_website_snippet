@@ -1098,6 +1098,11 @@ msgid "Progress Bar"
 msgstr "進度條"
 
 #. module: woow_snippet_builder
+#: model:ir.model,name:woow_snippet_builder.model_ir_qweb_field_html
+msgid "Qweb Field HTML"
+msgstr "Qweb HTML欄位"
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 msgid "Radar"
 msgstr "雷達圖"
@@ -1315,6 +1320,11 @@ msgid "Value Field"
 msgstr "數值欄位"
 
 #. module: woow_snippet_builder
+#: model:ir.model,name:woow_snippet_builder.model_ir_ui_view
+msgid "View"
+msgstr "檢視"
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "WS Status"
 msgstr "WebSocket 狀態"
@@ -1330,9 +1340,45 @@ msgid "Website Snippet Filter"
 msgstr "網站元件篩選器"
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Card"
+msgstr "WoOW 卡片"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Compact"
+msgstr "WoOW 精簡"
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.snippets
 msgid "WoOW Dynamic"
 msgstr "WoOW 動態元件"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Hero Card"
+msgstr "WoOW 大圖卡片"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW List"
+msgstr "WoOW 清單"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Table"
+msgstr "WoOW 表格"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Timeline"
+msgstr "WoOW 時間軸"
 
 #. module: woow_snippet_builder
 #. odoo-python
@@ -1343,6 +1389,12 @@ msgstr "WoOW 動態元件"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 msgid "Yes"
 msgstr "是"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "You do not have access to this data."
+msgstr "您沒有檢視這些資料的權限。"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_compact
@@ -1439,7 +1491,8 @@ msgstr "數值欄位"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.woow_snippets_list
 msgid "woow, chart, graph, bar, line, pie, doughnut, radar"
 msgstr ""
-"woow, 圖表, 長條圖, 折線圖, 圓餅圖, 甜甜圈圖, 雷達圖, chart, graph, bar, line, pie, doughnut, radar"
+"woow, 圖表, 長條圖, 折線圖, 圓餅圖, 甜甜圈圖, 雷達圖, chart, graph, bar, line, pie, doughnut, "
+"radar"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.woow_snippets_list

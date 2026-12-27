@@ -35,6 +35,8 @@ const access = new Function('session', '_t',
   `${accessSrc}; return { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired };`,
 )(session, _t);
 
+const rendering = new Function(`${strip(fs.readFileSync(path.join(dir, 'woow_snippet_content.js'), 'utf8'))}; return { clearRenderedContent, updateWidget };`)();
+
 const widgets = {
   s_woow_stat: { content: '.woow_stat_content', ds: { modelName: 'website.page' } },
   s_woow_chart: { content: '.woow_chart_content', ds: { modelName: 'website.page', labelField: 'url', valueField: 'id' } },
@@ -51,13 +53,15 @@ for (const [name, conf] of Object.entries(widgets)) {
   let calls = 0;
   let rpcImpl = async () => { calls++; return {}; };
   const rpc = (...a) => rpcImpl(...a);
-  new Function('publicWidget', 'rpc', 'loadJS', '_t', 'errorText', 'isAnonymousVisitor', 'isLoginRequiredError', 'renderLoginRequired', src)(
-    publicWidget, rpc, async () => {}, _t, access.errorText, access.isAnonymousVisitor, access.isLoginRequiredError, access.renderLoginRequired);
+  new Function('publicWidget', 'rpc', 'loadJS', '_t', 'errorText', 'isAnonymousVisitor', 'isLoginRequiredError', 'renderLoginRequired', 'clearRenderedContent', 'updateWidget', src)(
+    publicWidget, rpc, async () => {}, _t, access.errorText, access.isAnonymousVisitor, access.isLoginRequiredError, access.renderLoginRequired,
+    rendering.clearRenderedContent, rendering.updateWidget);
 
   const make = () => {
     const content = new El('div');
     const self = Object.assign(Object.create(captured), {
       el: { dataset: { ...conf.ds }, querySelector: (s) => (s === conf.content ? content : null) },
+      isDestroyed: () => false,
       _currentOffset: 0, _sortField: '', _sortOrder: 'asc', _searchTerm: '',
     });
     return { self, content };
@@ -88,4 +92,13 @@ for (const [name, conf] of Object.entries(widgets)) {
     && (content.innerHTML.includes('Model not allowed') || content.text.includes('Model not allowed')),
     `${name}: other errors still shown as errors`);
 }
+
+// (4) refused requests: the server's explanation, never core's generic text
+const serverError = (name, message) => Object.assign(new Error('Odoo Server Error'), { data: { name, message } });
+check(access.errorText(serverError('odoo.exceptions.UserError', 'Field is not stored')) === 'Field is not stored',
+  'errorText: explanation of a refused configuration');
+check(access.errorText(serverError('odoo.exceptions.AccessError', 'internal details')) === 'You do not have access to this data.',
+  'errorText: no details for missing access rights');
+check(access.errorText(serverError('builtins.ValueError', 'internal details')) === 'Odoo Server Error',
+  'errorText: no details for an unexpected failure');
 process.exit(failures ? 1 : 0);

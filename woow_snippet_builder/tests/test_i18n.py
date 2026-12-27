@@ -7,7 +7,7 @@ from odoo.tools.translate import code_translations
 
 from odoo.addons.woow_snippet_builder.controllers.main import WoowSnippetController
 from odoo.addons.woow_snippet_builder.tools.snippet_guard import parse_domain
-from odoo.addons.woow_snippet_builder.tools.snippet_labels import group_label
+from odoo.addons.woow_snippet_builder.tools.snippet_labels import group_key, group_label
 
 from .common import WoowSnippetHttpCase
 
@@ -227,6 +227,53 @@ class TestI18nValues(WoowSnippetHttpCase):
                     series_field='active', **self.view_params))
                 self.assertEqual(set(chart['labels']), {self._connected(lang), words['None']})
                 self.assertEqual([d['label'] for d in chart['datasets']], [words['Yes']])
+
+    def test_group_keys(self):
+        """Zero and "no value" are different groups."""
+        values = [0, False, True, 1, '', 'x', (0, 'Zero'), (3, 'Same'), (4, 'Same')]
+        self.assertEqual(len({group_key(value) for value in values}), len(values) - 1)
+        self.assertNotEqual(group_key(0), group_key(False))
+        self.assertEqual(group_key((3, 'One')), group_key((3, 'Two')))
+
+    def test_date_times(self):
+        """Date-times are shown in the time zone and the format of the
+        visitor by every widget; dates have no time zone."""
+        self.env['res.users'].search([('login', 'like', 'woowsec_values_')]).tz = 'Asia/Taipei'
+        self.pages.flush_recordset()
+        self.env.cr.execute("UPDATE website_page SET create_date = '2026-01-31 20:30:00' "
+                            "WHERE id IN %s", [tuple(self.pages.ids)])
+        self.pages.invalidate_recordset()
+        ir_filter = self.env['ir.filters'].create({
+            'name': 'WoowSec dates', 'model_id': 'website.page', 'user_id': False,
+            'domain': repr([('id', 'in', self.pages.ids)])})
+        snippet = self.env['website.snippet.filter'].create({
+            'name': 'WoowSec dates', 'filter_id': ir_filter.id, 'limit': 16,
+            'field_names': 'create_date'})
+        for lang, text in (('en_US', '02/01/2026 04:30:00'), ('zh_TW', None)):
+            self._open_page(lang)
+            text = text or self.env['ir.qweb.field.datetime'].with_context(
+                lang=lang, tz='Asia/Taipei').value_to_html('2026-01-31 20:30:00', {})
+            with self.subTest(page=lang):
+                table = self.assertResult(self._rpc(
+                    '/woow_snippet/data_table', field_names='create_date', **self.params))
+                self.assertEqual({r['create_date'] for r in table['rows']}, {text})
+                stat = self.assertResult(self._rpc(
+                    '/woow_snippet/stat', operation='min', field_name='create_date',
+                    group_by='create_date', **self.params))
+                self.assertEqual(stat['value'], text)
+                self.assertEqual(len(stat['breakdown']), 1)
+                chart = self.assertResult(self._rpc(
+                    '/woow_snippet/chart', label_field='create_date', value_field='id',
+                    **self.params))
+                self.assertEqual(chart['labels'], [stat['breakdown'][0]['label']])
+                self.assertIn({'en_US': 'February', 'zh_TW': '2'}[lang], chart['labels'][0])
+                html = ''.join(self.assertResult(self._rpc(
+                    '/website/snippet/filters', filter_id=snippet.id, limit=16,
+                    template_key='woow_snippet_builder.dynamic_filter_template_woow_card')))
+                self.assertIn(text, html)
+                self.assertNotIn('2026-01-31', html)
+        rate = self.env['res.currency.rate'].new({'name': '2026-01-31'})
+        self.assertEqual(str(WoowSnippetController()._display_value(rate, 'name')), '2026-01-31')
 
     def test_chart_series_with_equal_names(self):
         """Groups are told apart by their value, not by their text."""

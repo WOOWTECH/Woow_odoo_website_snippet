@@ -339,6 +339,8 @@ woow_snippet_builder/
 ├── models/
 │   ├── __init__.py
 │   └── website_snippet_filter.py            # _render() / _woow_prepare_values() / _filter_records_to_values()
+│   ├── ir_ui_view.py                        # Stores the blocks without their rendered content
+│   ├── ir_qweb_fields.py                    # Same rule for html fields edited on the website
 │
 ├── data/
 │   └── woow_dynamic_filter_templates.xml    # 6 QWeb templates (Card, List, Hero, Compact, Table, Timeline)
@@ -706,6 +708,7 @@ class CustomSnippetController(WoowSnippetController):
 | **Domain parsing** | `ast.literal_eval()` only; leaves `(field, operator, value)` plus `&`, `|`, `!`; no dotted paths; operators `= != > >= < <= in not in ilike like`; relational fields compare ids only |
 | **Dynamic Content** | Visitor `search_domain` restricted to the filter's `field_names`; website, company and `is_published` restrictions like core; archived `ir.filters` are not served |
 | **Limits** | At most 50 groups (stat breakdown, chart labels), 100 rows per page, numeric parameters validated (`nan`/`inf` ignored) |
+| **Saved pages** | Blocks are stored with their configuration only (`data-*` attributes, classes, surrounding text); rendered content is not saved in the page. The widgets clear it when the editor stops them, the server applies the same rule to views and html fields, and the 18.0.2.0.4 upgrade brings existing pages to that state |
 | **Editor endpoints** | `/woow_snippet/available_models` and `/woow_snippet/model_fields` require `website.group_website_restricted_editor` |
 | **XSS prevention** | Stat Card, Data Table and Chart escape every value written to the DOM (`_escapeHtml()` / `textContent`) |
 
@@ -801,6 +804,7 @@ Returns aggregated stat data for the Stat Card snippet.
 ```json
 {
     "value": 42,
+    "model_label": "Product",
     "sub_type": "default",
     "breakdown": []
 }
@@ -811,6 +815,7 @@ Returns aggregated stat data for the Stat Card snippet.
 ```json
 {
     "value": 42,
+    "model_label": "Product",
     "sub_type": "progress",
     "target": 100,
     "percent": 42.0,
@@ -823,6 +828,7 @@ Returns aggregated stat data for the Stat Card snippet.
 ```json
 {
     "value": 42,
+    "model_label": "Product",
     "sub_type": "trend",
     "delta": 7,
     "delta_percent": 20.0,
@@ -835,6 +841,7 @@ Returns aggregated stat data for the Stat Card snippet.
 ```json
 {
     "value": 42,
+    "model_label": "Product",
     "sub_type": "threshold",
     "target": 100,
     "percent": 42.0,

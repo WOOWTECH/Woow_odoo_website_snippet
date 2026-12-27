@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime
 
 from werkzeug.exceptions import NotFound
 
@@ -11,7 +12,7 @@ from ..tools.snippet_guard import (
     GROUPABLE_TYPES, MINMAX_TYPES, NUMERIC_TYPES, BLOCKED_TYPES,
     check_field, parse_domain, to_float, to_int,
 )
-from ..tools.snippet_labels import group_key, group_label, selection_label
+from ..tools.snippet_labels import datetime_label, group_key, group_label, selection_label
 
 _logger = logging.getLogger(__name__)
 
@@ -186,6 +187,8 @@ class WoowSnippetController(http.Controller):
                 parsed_domain, aggregates=[f'{field_name}:{operation}'])
         if value is None or value is False:
             value = 0
+        elif isinstance(value, datetime):
+            value = datetime_label(request.env, value)
 
         # Group-by breakdown (bounded number of groups)
         breakdown = []
@@ -401,7 +404,8 @@ class WoowSnippetController(http.Controller):
         """Serialise one field value the way ``read`` would: many2one
         values show the display name (like core ``convert_to_read``),
         x2many values only when the visitor may read the comodel, selection
-        and boolean values their text in the page language."""
+        and boolean values their text in the page language, date-times in
+        the visitor's time zone and format."""
         field = record._fields[fname]
         val = record[fname]
         if field.type == 'many2one':
@@ -415,4 +419,6 @@ class WoowSnippetController(http.Controller):
             return selection_label(record.env, field, val)
         if field.type == 'boolean':
             return _('Yes') if val else _('No')
+        if field.type == 'datetime' and val:
+            return datetime_label(record.env, val)
         return val
