@@ -101,6 +101,13 @@ class WoowSnippetController(http.Controller):
                 'website.group_website_restricted_editor'):
             raise NotFound()
 
+    def _designer_env(self):
+        """Environment in the designer's own language, like the rest of the
+        editor panel.  On ``website=True`` routes ``request.env`` is in the
+        language of the edited page, which may be another one."""
+        lang = request.env['res.users'].context_get()['lang']
+        return request.env(context=dict(request.env.context, lang=lang))
+
     # ------------------------------------------------------------------
     # Editor-only RPC (website designers / restricted editors)
     # ------------------------------------------------------------------
@@ -113,13 +120,13 @@ class WoowSnippetController(http.Controller):
         Each entry is ``{'model': 'product.template', 'name': 'Product'}``.
         """
         self._check_designer()
+        env = self._designer_env()
         result = []
         for model_name in sorted(self._get_allowed_models()):
-            model = request.env.get(model_name)
-            if model is not None:
+            if model_name in env:
                 result.append({
                     'model': model_name,
-                    'name': request.env['ir.model']._get(model_name).name
+                    'name': env['ir.model']._get(model_name).name
                             or model_name,
                 })
         return result
@@ -134,7 +141,8 @@ class WoowSnippetController(http.Controller):
         """
         self._check_designer()
         self._validate_model(model_name)
-        Model = request.env[model_name]
+        env = self._designer_env()
+        Model = env[model_name]
         result = []
         for fname, field in sorted(Model._fields.items()):
             if fname.startswith('_') or not field.store or field.groups:
@@ -145,7 +153,7 @@ class WoowSnippetController(http.Controller):
                 continue
             result.append({
                 'name': fname,
-                'string': field._description_string(request.env) or fname,
+                'string': field._description_string(env) or fname,
                 'type': field.type,
             })
         return result
