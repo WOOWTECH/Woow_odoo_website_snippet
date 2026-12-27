@@ -1,6 +1,6 @@
 {
     'name': 'WoOW Snippet Builder',
-    'version': '18.0.2.0.3',
+    'version': '18.0.2.0.4',
     'category': 'Website',
     'summary': 'Dynamic website snippets with native editor integration',
     'description': """

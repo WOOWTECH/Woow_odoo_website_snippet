@@ -329,7 +329,7 @@ classDiagram
 
 ```
 woow_snippet_builder/
-├── __manifest__.py                          # Module metadata, version 18.0.2.0.3
+├── __manifest__.py                          # Module metadata, version 18.0.2.0.4
 ├── __init__.py
 │
 ├── controllers/
@@ -872,7 +872,7 @@ Returns aggregated chart data for the Chart snippet.
 {
     "labels": ["Won", "Lost", "New"],
     "datasets": [
-        {"label": "expected_revenue", "data": [50000, 12000, 34000]}
+        {"label": "Expected Revenue", "data": [50000, 12000, 34000]}
     ],
     "chart_type": "bar",
     "gauge_max": 100

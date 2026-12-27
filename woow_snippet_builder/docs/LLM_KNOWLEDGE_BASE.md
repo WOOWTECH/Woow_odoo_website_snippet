@@ -454,7 +454,7 @@ Returns only models that (a) are in the whitelist AND (b) exist in `request.env`
 ```json
 {
   "labels": ["Draft", "Sent", "Done"],
-  "datasets": [{"label": "amount_total", "data": [1000, 2500, 8000]}],
+  "datasets": [{"label": "Total", "data": [1000, 2500, 8000]}],
   "chart_type": "bar",
   "gauge_max": 100
 }

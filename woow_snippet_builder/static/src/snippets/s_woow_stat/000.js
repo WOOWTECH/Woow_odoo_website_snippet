@@ -120,7 +120,7 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
         const ds = this.el.dataset;
         const customTitle = displayTitle(ds);
         const operation = ds.operation || 'count';
-        const modelName = (ds.modelName || '').replace(/\./g, ' ');
+        const modelName = result.model_label || (ds.modelName || '').replace(/\./g, ' ');
         const label = this._escapeHtml(
             customTitle || this._defaultLabel(operation, modelName)
         );
@@ -149,7 +149,7 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
     },
 
     /**
-     * Label of a card without a title, e.g. "Count of website page".
+     * Label of a card without a title, e.g. "Count of Page".
      */
     _defaultLabel(operation, modelName) {
         switch (operation) {

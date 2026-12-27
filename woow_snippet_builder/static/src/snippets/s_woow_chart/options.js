@@ -18,6 +18,13 @@ options.registry.woow_chart = options.Class.extend({
         const _super = this._super.bind(this);
         this.availableModels = await rpc('/woow_snippet/available_models');
         this.modelFields = [];
+        // A block that is already configured shows the names of its fields.
+        const modelName = this.$target[0].dataset.modelName;
+        if (this.availableModels.some((m) => m.model === modelName)) {
+            this.modelFields = await rpc('/woow_snippet/model_fields', {
+                model_name: modelName,
+            });
+        }
         return _super(...arguments);
     },
 

@@ -801,7 +801,7 @@ POST /woow_snippet/chart
 ```json
 {
   "labels": ["草稿", "已確認", "完成"],
-  "datasets": [{"label": "amount_total", "data": [1000, 2500, 8000]}],
+  "datasets": [{"label": "總計", "data": [1000, 2500, 8000]}],
   "chart_type": "bar",
   "gauge_max": 100
 }

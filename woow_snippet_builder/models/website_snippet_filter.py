@@ -8,6 +8,7 @@ from odoo.exceptions import AccessError, MissingError, UserError
 from odoo.osv import expression
 
 from ..tools.snippet_guard import parse_domain, to_int
+from ..tools.snippet_labels import selection_label
 
 _logger = logging.getLogger(__name__)
 
@@ -188,9 +189,9 @@ class WebsiteSnippetFilter(models.Model):
         ctx = literal_eval(filter_sudo.context) if filter_sudo.context else {}
         sort = literal_eval(filter_sudo.sort) if filter_sudo.sort else []
         try:
-            records = Model.with_context(
-                **ctx, lang=website.default_lang_id.code,
-            ).search(
+            # Like core: the language of the page being viewed, not the
+            # default one of the website.
+            records = Model.with_context(**ctx).search(
                 domain,
                 order=','.join(sort) or None,
                 limit=limit,
@@ -285,6 +286,11 @@ class WebsiteSnippetFilter(models.Model):
                     val = record[raw_name]
                     if hasattr(val, 'display_name'):
                         val = val.display_name
+                    elif field_meta.type == 'selection' and val:
+                        val = selection_label(record.env, field_meta, val)
+                    elif field_meta.type == 'boolean' and val:
+                        # unset stays empty, as templates hide empty lines
+                        val = self.env._('Yes')
                     data[f'field_{field_idx}'] = val
                     field_idx += 1
             data['call_to_action_url'] = getattr(record, 'website_url', '#')

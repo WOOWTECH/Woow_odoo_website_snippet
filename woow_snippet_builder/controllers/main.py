@@ -11,6 +11,7 @@ from ..tools.snippet_guard import (
     GROUPABLE_TYPES, MINMAX_TYPES, NUMERIC_TYPES, BLOCKED_TYPES,
     check_field, parse_domain, to_float, to_int,
 )
+from ..tools.snippet_labels import group_key, group_label, selection_label
 
 _logger = logging.getLogger(__name__)
 
@@ -58,12 +59,6 @@ _MAX_TABLE_FIELDS = 30
 _MAX_TABLE_LIMIT = 100
 _MAX_OFFSET = 1000000
 _MAX_SEARCH_TERM = 200
-
-
-def _group_label(value):
-    if isinstance(value, (list, tuple)):
-        value = value[1] if len(value) > 1 else value[0]
-    return value
 
 
 class WoowSnippetController(http.Controller):
@@ -202,7 +197,7 @@ class WoowSnippetController(http.Controller):
             for g in groups:
                 count = g.get(f'{group_by}_count', g.get('__count', 0))
                 breakdown.append({
-                    'label': str(_group_label(g.get(group_by))),
+                    'label': group_label(Model, group_by, g.get(group_by)),
                     'value': count,
                 })
 
@@ -212,6 +207,8 @@ class WoowSnippetController(http.Controller):
 
         result = {
             'value': value,
+            'model_label': request.env['ir.model']._get(model_name).name
+                           or model_name,
             'sub_type': sub_type,
             'breakdown': breakdown,
         }
@@ -278,32 +275,30 @@ class WoowSnippetController(http.Controller):
                 lazy=False, limit=_MAX_SERIES_GROUPS,
             )
 
-            label_set = []
-            series_map = {}
+            labels = {}  # group key -> text
+            series_names = {}
+            series_data = {}
             for g in groups:
-                lbl = _group_label(g.get(label_field))
-                lbl = str(lbl) if lbl else ''
-                ser = _group_label(g.get(series_field))
-                ser = str(ser) if ser else ''
-
-                if lbl not in label_set:
-                    if len(label_set) >= _MAX_GROUPS:
+                lbl_value, ser_value = g.get(label_field), g.get(series_field)
+                lbl, ser = group_key(lbl_value), group_key(ser_value)
+                if lbl not in labels:
+                    if len(labels) >= _MAX_GROUPS:
                         continue
-                    label_set.append(lbl)
-                if ser not in series_map and len(series_map) >= _MAX_GROUPS:
-                    continue
-                series_map.setdefault(ser, {})[lbl] = _extract_value(
+                    labels[lbl] = group_label(Model, label_field, lbl_value)
+                if ser not in series_names:
+                    if len(series_names) >= _MAX_GROUPS:
+                        continue
+                    series_names[ser] = group_label(Model, series_field, ser_value)
+                series_data.setdefault(ser, {})[lbl] = _extract_value(
                     g, label_field)
 
-            datasets = []
-            for series_name, data_map in series_map.items():
-                datasets.append({
-                    'label': series_name,
-                    'data': [data_map.get(l, 0) for l in label_set],
-                })
+            datasets = [{
+                'label': series_names[ser],
+                'data': [data_map.get(lbl, 0) for lbl in labels],
+            } for ser, data_map in series_data.items()]
 
             return {
-                'labels': label_set,
+                'labels': list(labels.values()),
                 'datasets': datasets,
                 'chart_type': chart_type,
                 'gauge_max': gauge_max,
@@ -315,13 +310,14 @@ class WoowSnippetController(http.Controller):
         labels = []
         data = []
         for g in groups:
-            lbl = _group_label(g.get(label_field))
-            labels.append(str(lbl) if lbl else '')
+            labels.append(group_label(Model, label_field, g.get(label_field)))
             data.append(_extract_value(g, label_field))
 
+        value_label = _('Count') if use_count \
+            else Model._fields[value_field]._description_string(request.env)
         return {
             'labels': labels,
-            'datasets': [{'label': value_field, 'data': data}],
+            'datasets': [{'label': value_label or value_field, 'data': data}],
             'chart_type': chart_type,
             'gauge_max': gauge_max,
         }
@@ -404,7 +400,8 @@ class WoowSnippetController(http.Controller):
     def _display_value(self, record, fname):
         """Serialise one field value the way ``read`` would: many2one
         values show the display name (like core ``convert_to_read``),
-        x2many values only when the visitor may read the comodel."""
+        x2many values only when the visitor may read the comodel, selection
+        and boolean values their text in the page language."""
         field = record._fields[fname]
         val = record[fname]
         if field.type == 'many2one':
@@ -414,4 +411,8 @@ class WoowSnippetController(http.Controller):
                 return ', '.join(val.mapped('display_name'))
             except AccessError:
                 return ''
+        if field.type == 'selection' and val:
+            return selection_label(record.env, field, val)
+        if field.type == 'boolean':
+            return _('Yes') if val else _('No')
         return val

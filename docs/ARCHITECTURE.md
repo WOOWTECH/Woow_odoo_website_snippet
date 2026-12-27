@@ -915,6 +915,7 @@ Response (200) - default sub_type:
 {
     "result": {
         "value": 125000,
+        "model_label": "Sales Order",
         "sub_type": "default",
         "breakdown": [
             {"label": "Quotation", "value": 12},
@@ -984,7 +985,7 @@ Response (200) - Single series:
     "result": {
         "labels": ["Draft", "Confirmed", "Done"],
         "datasets": [
-            {"label": "amount_total", "data": [5000, 25000, 95000]}
+            {"label": "Total", "data": [5000, 25000, 95000]}
         ],
         "chart_type": "bar",
         "gauge_max": 100

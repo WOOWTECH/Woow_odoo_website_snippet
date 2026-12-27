@@ -265,6 +265,8 @@ msgid "Contacts"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Count"
 msgstr ""
@@ -982,6 +984,9 @@ msgid "Name"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
+#: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 msgid "No"
@@ -994,6 +999,8 @@ msgid "No records found"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "None"
@@ -1327,6 +1334,10 @@ msgid "WoOW Dynamic"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
+#: code:addons/woow_snippet_builder/models/website_snippet_filter.py:0
+#: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 msgid "Yes"
