@@ -10,7 +10,8 @@ const src = fs.readFileSync(process.argv[2], 'utf8')
 let captured;
 const publicWidget = { registry: {}, Widget: { extend(o) { captured = o; return o; } } };
 const rpc = async () => {};
-new Function('publicWidget', 'rpc', src)(publicWidget, rpc);
+new Function('publicWidget', 'rpc', '_t', 'displayTitle', 'errorText', src)(
+  publicWidget, rpc, (s) => s, (ds) => ds.title, (err) => err.message);
 const payload = '<img src=x onerror=alert(1)>';
 const el = { innerHTML: '' };
 const self = Object.assign(Object.create(captured), {

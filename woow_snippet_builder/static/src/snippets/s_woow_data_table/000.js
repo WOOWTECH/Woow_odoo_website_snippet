@@ -1,7 +1,9 @@
 /** @odoo-module */
 import publicWidget from "@web/legacy/js/public/public_widget";
+import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
-import { isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 
 /**
  * WoOW Data Table — renders a paginated, searchable, sortable data table.
@@ -124,10 +126,11 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
     _renderPlaceholder() {
         const el = this.el.querySelector('.woow_data_table_content');
         if (el) {
+            const text = _t("Configure this data table in the Customize panel →");
             el.innerHTML = `
                 <div class="text-center text-muted py-4">
                     <i class="fa fa-table fa-3x mb-2 d-block opacity-50"></i>
-                    Configure this data table in the Customize panel →
+                    ${this._escapeHtml(text)}
                 </div>`;
         }
     },
@@ -135,10 +138,11 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
     _renderError(err) {
         const el = this.el.querySelector('.woow_data_table_content');
         if (el) {
+            const text = errorText(err, _t("Error loading table data"));
             el.innerHTML = `
                 <div class="text-center text-danger py-4">
                     <i class="fa fa-exclamation-triangle fa-2x mb-2 d-block"></i>
-                    <small>${this._escapeHtml((err && err.message) || 'Error loading table data')}</small>
+                    <small>${this._escapeHtml(text)}</small>
                 </div>`;
         }
     },
@@ -158,17 +162,18 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
         let html = '';
 
         // Title
-        const title = ds.title || '';
+        const title = displayTitle(ds);
         if (title) {
             html += `<h5 class="fw-bold mb-3">${this._escapeHtml(title)}</h5>`;
         }
 
         // Search bar
         if (searchable) {
+            const searchText = _t("Search...");
             html += `
                 <div class="mb-3">
                     <input type="text" class="form-control woow_dt_search"
-                           placeholder="Search..." value="${this._escapeHtml(this._searchTerm)}"/>
+                           placeholder="${this._escapeHtml(searchText)}" value="${this._escapeHtml(this._searchTerm)}"/>
                 </div>`;
         }
 
@@ -197,8 +202,9 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
         // Body
         html += '<tbody>';
         if (rows.length === 0) {
+            const emptyText = _t("No records found");
             html += `<tr><td colspan="${columns.length}" class="text-center text-muted py-3">
-                No records found</td></tr>`;
+                ${this._escapeHtml(emptyText)}</td></tr>`;
         }
         for (const row of rows) {
             html += '<tr>';
@@ -227,16 +233,22 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
                 </li>`;
             }
             if (totalPages > 10) {
+                const pagesText = _t("... (%s pages)", totalPages);
                 html += `<li class="page-item disabled">
-                    <span class="page-link">... (${totalPages} pages)</span>
+                    <span class="page-link">${this._escapeHtml(pagesText)}</span>
                 </li>`;
             }
             html += '</ul></nav>';
         }
 
         // Record count
+        const countText = _t("%(start)s–%(end)s of %(total)s", {
+            start: Math.min(offset + 1, total),
+            end: Math.min(offset + limit, total),
+            total,
+        });
         html += `<div class="text-muted small text-center">
-            ${Math.min(offset + 1, total)}–${Math.min(offset + limit, total)} of ${total}
+            ${this._escapeHtml(countText)}
         </div>`;
 
         el.innerHTML = html;

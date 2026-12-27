@@ -1,7 +1,9 @@
 /** @odoo-module */
 import publicWidget from "@web/legacy/js/public/public_widget";
+import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
-import { isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 
 /**
  * WoOW Stat Card — renders an aggregated KPI value with optional
@@ -87,10 +89,11 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
     _renderPlaceholder() {
         const el = this.el.querySelector('.woow_stat_content');
         if (el) {
+            const text = _t("Configure this stat card in the Customize panel →");
             el.innerHTML = `
                 <div class="text-center text-muted py-4">
                     <i class="fa fa-bar-chart fa-3x mb-2 d-block opacity-50"></i>
-                    Configure this stat card in the Customize panel →
+                    ${this._escapeHtml(text)}
                 </div>`;
         }
     },
@@ -98,10 +101,11 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
     _renderError(err) {
         const el = this.el.querySelector('.woow_stat_content');
         if (el) {
+            const text = errorText(err, _t("Error loading data"));
             el.innerHTML = `
                 <div class="text-center text-danger py-4">
                     <i class="fa fa-exclamation-triangle fa-2x mb-2 d-block"></i>
-                    <small>${this._escapeHtml((err && err.message) || 'Error loading data')}</small>
+                    <small>${this._escapeHtml(text)}</small>
                 </div>`;
         }
     },
@@ -114,11 +118,11 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
         // come from database values (group-by labels) or data-* attributes.
         const value = this._escapeHtml(this._formatNumber(result.value));
         const ds = this.el.dataset;
-        const customTitle = ds.title || '';
+        const customTitle = displayTitle(ds);
         const operation = ds.operation || 'count';
         const modelName = (ds.modelName || '').replace(/\./g, ' ');
         const label = this._escapeHtml(
-            customTitle || `${operation.charAt(0).toUpperCase() + operation.slice(1)} of ${modelName}`
+            customTitle || this._defaultLabel(operation, modelName)
         );
 
         let html = '';
@@ -144,6 +148,26 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
         el.innerHTML = html;
     },
 
+    /**
+     * Label of a card without a title, e.g. "Count of website page".
+     */
+    _defaultLabel(operation, modelName) {
+        switch (operation) {
+            case 'sum':
+                return _t("Sum of %s", modelName);
+            case 'avg':
+                return _t("Avg of %s", modelName);
+            case 'min':
+                return _t("Min of %s", modelName);
+            case 'max':
+                return _t("Max of %s", modelName);
+            case 'count_distinct':
+                return _t("Distinct count of %s", modelName);
+            default:
+                return _t("Count of %s", modelName);
+        }
+    },
+
     _renderDefault(value, result, label) {
         return `
             <div class="text-center py-3">
@@ -154,6 +178,10 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
 
     _renderProgress(value, result, label) {
         const pct = this._toPercent(result.percent);
+        const progressText = _t("%(percent)s of %(target)s", {
+            percent: `${pct}%`,
+            target: this._formatNumber(result.target),
+        });
         return `
             <div class="text-center py-3">
                 <div class="display-4 fw-bold text-primary">${value}</div>
@@ -164,7 +192,7 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
                          aria-valuenow="${pct}" aria-valuemin="0"
                          aria-valuemax="100"></div>
                 </div>
-                <small class="text-muted">${pct}% of ${this._escapeHtml(this._formatNumber(result.target))}</small>
+                <small class="text-muted">${this._escapeHtml(progressText)}</small>
             </div>`;
     },
 
@@ -191,6 +219,7 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
         const status = result.status || 'success';
         const colorMap = {success: 'bg-success', warning: 'bg-warning', danger: 'bg-danger'};
         const barClass = colorMap[status] || 'bg-primary';
+        const progressText = _t("%(percent)s of target", { percent: `${pct}%` });
         return `
             <div class="text-center py-3">
                 <div class="display-4 fw-bold text-primary">${value}</div>
@@ -201,7 +230,7 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
                          aria-valuenow="${pct}" aria-valuemin="0"
                          aria-valuemax="100"></div>
                 </div>
-                <small class="text-muted">${pct}% of target</small>
+                <small class="text-muted">${this._escapeHtml(progressText)}</small>
             </div>`;
     },
 
