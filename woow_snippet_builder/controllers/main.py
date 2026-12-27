@@ -2,7 +2,7 @@ import logging
 
 from werkzeug.exceptions import NotFound
 
-from odoo import http
+from odoo import _, http
 from odoo.exceptions import AccessError, UserError
 from odoo.http import request
 from odoo.osv import expression
@@ -82,9 +82,9 @@ class WoowSnippetController(http.Controller):
         """Raise if the model is not in the allow-list or doesn't exist."""
         if not isinstance(model_name, str) \
                 or model_name not in self._get_allowed_models():
-            raise UserError(f'Model {model_name!r} is not allowed')
+            raise UserError(_('Model %(model)s is not allowed', model=repr(model_name)))
         if model_name not in request.env:
-            raise UserError(f'Model {model_name!r} does not exist')
+            raise UserError(_('Model %(model)s does not exist', model=repr(model_name)))
 
     def _get_model(self, model_name):
         """Validated model in the *current user's* environment (never sudo).
@@ -119,7 +119,8 @@ class WoowSnippetController(http.Controller):
             if model is not None:
                 result.append({
                     'model': model_name,
-                    'name': model._description or model_name,
+                    'name': request.env['ir.model']._get(model_name).name
+                            or model_name,
                 })
         return result
 
@@ -144,7 +145,7 @@ class WoowSnippetController(http.Controller):
                 continue
             result.append({
                 'name': fname,
-                'string': field.string or fname,
+                'string': field._description_string(request.env) or fname,
                 'type': field.type,
             })
         return result
@@ -162,7 +163,7 @@ class WoowSnippetController(http.Controller):
         """Return aggregated stat data for the Stat Card snippet."""
         Model = self._get_model(model_name)
         if operation not in _VALID_OPERATIONS:
-            raise UserError(f'Invalid operation: {operation!r}')
+            raise UserError(_('Invalid operation: %(operation)s', operation=repr(operation)))
         if sub_type not in _VALID_SUB_TYPES:
             sub_type = 'default'
         parsed_domain = parse_domain(domain, Model)
@@ -170,14 +171,14 @@ class WoowSnippetController(http.Controller):
         if operation == 'count' or not field_name:
             value = Model.search_count(parsed_domain)
         elif operation == 'count_distinct':
-            check_field(Model, field_name, purpose='stat field',
+            check_field(Model, field_name, purpose=_('stat field'),
                         types=GROUPABLE_TYPES | NUMERIC_TYPES)
             [(value,)] = Model._read_group(
                 parsed_domain, aggregates=[f'{field_name}:count_distinct'])
         else:
             types = MINMAX_TYPES if operation in ('min', 'max') \
                 else NUMERIC_TYPES
-            check_field(Model, field_name, purpose='stat field', types=types)
+            check_field(Model, field_name, purpose=_('stat field'), types=types)
             [(value,)] = Model._read_group(
                 parsed_domain, aggregates=[f'{field_name}:{operation}'])
         if value is None or value is False:
@@ -186,7 +187,7 @@ class WoowSnippetController(http.Controller):
         # Group-by breakdown (bounded number of groups)
         breakdown = []
         if group_by:
-            check_field(Model, group_by, purpose='group by',
+            check_field(Model, group_by, purpose=_('group by'),
                         types=GROUPABLE_TYPES)
             groups = Model.read_group(parsed_domain, [], [group_by],
                                       limit=_MAX_GROUPS)
@@ -245,12 +246,12 @@ class WoowSnippetController(http.Controller):
         if not label_field or not value_field:
             return {'labels': [], 'datasets': []}
 
-        check_field(Model, label_field, purpose='label field',
+        check_field(Model, label_field, purpose=_('label field'),
                     types=GROUPABLE_TYPES)
         # Use the record count when value_field is 'id' / '__count'.
         use_count = value_field in ('id', '__count')
         if not use_count:
-            check_field(Model, value_field, purpose='value field',
+            check_field(Model, value_field, purpose=_('value field'),
                         types=NUMERIC_TYPES)
         agg_fields = [] if use_count else [value_field]
 
@@ -262,7 +263,7 @@ class WoowSnippetController(http.Controller):
             return group.get(value_field, 0) or 0
 
         if series_field:
-            check_field(Model, series_field, purpose='series field',
+            check_field(Model, series_field, purpose=_('series field'),
                         types=GROUPABLE_TYPES)
             groups = Model.read_group(
                 parsed_domain, agg_fields, [label_field, series_field],
@@ -327,12 +328,12 @@ class WoowSnippetController(http.Controller):
         parsed_domain = parse_domain(domain, Model)
 
         if not isinstance(field_names, str):
-            raise UserError('Invalid field list')
+            raise UserError(_('Invalid field list'))
         fields = [f.strip() for f in field_names.split(',') if f.strip()]
         if not fields:
             return {'columns': [], 'rows': [], 'total': 0}
         if len(fields) > _MAX_TABLE_FIELDS:
-            raise UserError('Too many fields')
+            raise UserError(_('Too many fields'))
 
         # Build column metadata: every requested field must be readable by
         # the visitor (no ``groups``); display may use non-stored fields.
@@ -340,10 +341,10 @@ class WoowSnippetController(http.Controller):
         valid_fields = []
         for fname in dict.fromkeys(fields):
             field = check_field(Model, fname, stored=False,
-                                purpose='column')
+                                purpose=_('column'))
             columns.append({
                 'name': fname,
-                'string': field.string or fname,
+                'string': field._description_string(request.env) or fname,
                 'type': field.type,
             })
             valid_fields.append(fname)
@@ -351,7 +352,7 @@ class WoowSnippetController(http.Controller):
         # Free-text search across stored char/text/html fields
         if search_term:
             if not isinstance(search_term, str):
-                raise UserError('Invalid search term')
+                raise UserError(_('Invalid search term'))
             search_term = search_term[:_MAX_SEARCH_TERM]
             search_domains = []
             for fname in valid_fields:

@@ -1,6 +1,6 @@
 {
     'name': 'WoOW Snippet Builder',
-    'version': '18.0.2.0.2',
+    'version': '18.0.2.0.3',
     'category': 'Website',
     'summary': 'Dynamic website snippets with native editor integration',
     'description': """
@@ -41,6 +41,7 @@ navigation required.
     'assets': {
         'web.assets_frontend': [
             'woow_snippet_builder/static/src/snippets/woow_snippet_access.js',
+            'woow_snippet_builder/static/src/snippets/woow_snippet_titles.js',
             'woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/000.js',
             'woow_snippet_builder/static/src/snippets/s_woow_stat/000.js',
             'woow_snippet_builder/static/src/snippets/s_woow_chart/000.js',

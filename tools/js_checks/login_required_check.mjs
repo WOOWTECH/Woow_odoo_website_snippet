@@ -30,9 +30,10 @@ globalThis.window = { location: { pathname: '/ha-dashboard', search: '?a=1' } };
 
 const session = { is_website_user: true };
 const accessSrc = strip(fs.readFileSync(path.join(dir, 'woow_snippet_access.js'), 'utf8'));
+const _t = (s) => s;
 const access = new Function('session', '_t',
-  `${accessSrc}; return { isAnonymousVisitor, isLoginRequiredError, renderLoginRequired };`,
-)(session, (s) => s);
+  `${accessSrc}; return { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired };`,
+)(session, _t);
 
 const widgets = {
   s_woow_stat: { content: '.woow_stat_content', ds: { modelName: 'website.page' } },
@@ -50,8 +51,8 @@ for (const [name, conf] of Object.entries(widgets)) {
   let calls = 0;
   let rpcImpl = async () => { calls++; return {}; };
   const rpc = (...a) => rpcImpl(...a);
-  new Function('publicWidget', 'rpc', 'loadJS', 'isAnonymousVisitor', 'isLoginRequiredError', 'renderLoginRequired', src)(
-    publicWidget, rpc, async () => {}, access.isAnonymousVisitor, access.isLoginRequiredError, access.renderLoginRequired);
+  new Function('publicWidget', 'rpc', 'loadJS', '_t', 'errorText', 'isAnonymousVisitor', 'isLoginRequiredError', 'renderLoginRequired', src)(
+    publicWidget, rpc, async () => {}, _t, access.errorText, access.isAnonymousVisitor, access.isLoginRequiredError, access.renderLoginRequired);
 
   const make = () => {
     const content = new El('div');

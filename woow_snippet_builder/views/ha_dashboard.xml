@@ -4,6 +4,7 @@
     <!-- HA Dashboard — Comprehensive page using ALL WoOW snippet types x ALL HA models -->
     <template id="ha_dashboard_page" name="HA Dashboard">
         <t t-call="website.layout">
+            <t t-set="additional_title">HA Dashboard</t>
             <div id="wrap" class="oe_structure oe_empty">
 
                 <!-- ══════════════════════════════════════════════════════════════
@@ -30,7 +31,7 @@
 
                 <!-- A01: ha.instance — count -->
                 <section class="s_woow_stat pt16 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.instance" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -45,7 +46,7 @@
 
                 <!-- A02: ha.device — count -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.device" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="200"
@@ -60,7 +61,7 @@
 
                 <!-- A03: ha.entity — count -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="1000"
@@ -75,7 +76,7 @@
 
                 <!-- A04: ha.area — count -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.area" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="20"
@@ -90,7 +91,7 @@
 
                 <!-- A05: ha.entity.history — count -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="100000"
@@ -105,7 +106,7 @@
 
                 <!-- A06: ha.entity.group — count -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity.group" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="20"
@@ -120,7 +121,7 @@
 
                 <!-- A07: ha.label — count -->
                 <section class="s_woow_stat pt8 pb16"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.label" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="20"
@@ -143,7 +144,7 @@
 
                 <!-- B01: ha.device — count by area (stat, group_by) -->
                 <section class="s_woow_stat pt16 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.device" data-operation="count"
                          data-stat-field="" data-group-by="area_id" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -158,7 +159,7 @@
 
                 <!-- B02: ha.device — count by manufacturer (stat, group_by) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.device" data-operation="count"
                          data-stat-field="" data-group-by="manufacturer" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -173,7 +174,7 @@
 
                 <!-- B03: ha.device — bar chart by area -->
                 <section class="s_woow_chart pt16 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.device" data-chart-type="bar"
                          data-label-field="area_id" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -188,7 +189,7 @@
 
                 <!-- B04: ha.device — pie chart by manufacturer -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.device" data-chart-type="pie"
                          data-label-field="manufacturer" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -203,7 +204,7 @@
 
                 <!-- B05: ha.device — doughnut chart by model -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.device" data-chart-type="doughnut"
                          data-label-field="model" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -218,7 +219,7 @@
 
                 <!-- B06: ha.device — horizontal bar by manufacturer -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.device" data-chart-type="bar_horizontal"
                          data-label-field="manufacturer" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -233,7 +234,7 @@
 
                 <!-- B07: ha.device — data table (full) -->
                 <section class="s_woow_data_table pt16 pb16"
-                         data-snippet="s_woow_data_table" data-name="Data Table"
+                         data-snippet="s_woow_data_table"
                          data-model-name="ha.device"
                          data-field-names="name,manufacturer,model,area_id,sw_version,hw_version"
                          data-domain="[]" data-page-size="10"
@@ -261,7 +262,7 @@
 
                 <!-- C01: ha.entity — count by domain (stat) -->
                 <section class="s_woow_stat pt16 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity" data-operation="count"
                          data-stat-field="" data-group-by="domain" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -276,7 +277,7 @@
 
                 <!-- C02: ha.entity — count by area (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity" data-operation="count"
                          data-stat-field="" data-group-by="area_id" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -291,7 +292,7 @@
 
                 <!-- C03: ha.entity — count by device (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity" data-operation="count"
                          data-stat-field="" data-group-by="device_id" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -306,7 +307,7 @@
 
                 <!-- C04: ha.entity — pie by domain -->
                 <section class="s_woow_chart pt16 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="pie"
                          data-label-field="domain" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -321,7 +322,7 @@
 
                 <!-- C05: ha.entity — bar by area -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="bar"
                          data-label-field="area_id" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -336,7 +337,7 @@
 
                 <!-- C06: ha.entity — doughnut by domain -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="doughnut"
                          data-label-field="domain" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -351,7 +352,7 @@
 
                 <!-- C07: ha.entity — radar by domain -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="radar"
                          data-label-field="domain" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -366,7 +367,7 @@
 
                 <!-- C08: ha.entity — polar area by domain -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="polarArea"
                          data-label-field="domain" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -381,7 +382,7 @@
 
                 <!-- C09: ha.entity — data table (full) -->
                 <section class="s_woow_data_table pt16 pb16"
-                         data-snippet="s_woow_data_table" data-name="Data Table"
+                         data-snippet="s_woow_data_table"
                          data-model-name="ha.entity"
                          data-field-names="entity_id,name,domain,entity_state,area_id,device_id,last_changed"
                          data-domain="[]" data-page-size="10"
@@ -401,7 +402,7 @@
 
                 <!-- C10: ha.entity — sensor entities only (filtered table) -->
                 <section class="s_woow_data_table pt8 pb16"
-                         data-snippet="s_woow_data_table" data-name="Data Table"
+                         data-snippet="s_woow_data_table"
                          data-model-name="ha.entity"
                          data-field-names="entity_id,name,entity_state,area_id,last_changed"
                          data-domain="[('domain','=','sensor')]" data-page-size="10"
@@ -429,7 +430,7 @@
 
                 <!-- D01: ha.area — sum entity_count (stat) -->
                 <section class="s_woow_stat pt16 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.area" data-operation="sum"
                          data-stat-field="entity_count" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="1000"
@@ -444,7 +445,7 @@
 
                 <!-- D02: ha.area — avg entity_count (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.area" data-operation="avg"
                          data-stat-field="entity_count" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -459,7 +460,7 @@
 
                 <!-- D03: ha.area — bar entity_count -->
                 <section class="s_woow_chart pt16 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.area" data-chart-type="bar"
                          data-label-field="name" data-value-field="entity_count"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -474,7 +475,7 @@
 
                 <!-- D04: ha.area — horizontal bar entity_count -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.area" data-chart-type="bar_horizontal"
                          data-label-field="name" data-value-field="entity_count"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -489,7 +490,7 @@
 
                 <!-- D05: ha.area — data table -->
                 <section class="s_woow_data_table pt16 pb16"
-                         data-snippet="s_woow_data_table" data-name="Data Table"
+                         data-snippet="s_woow_data_table"
                          data-model-name="ha.area"
                          data-field-names="name,area_id,entity_count,floor_id,icon"
                          data-domain="[]" data-page-size="25"
@@ -517,7 +518,7 @@
 
                 <!-- E01: ha.entity.history — avg num_state (stat) -->
                 <section class="s_woow_stat pt16 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="avg"
                          data-stat-field="num_state" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -532,7 +533,7 @@
 
                 <!-- E02: ha.entity.history — max num_state (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="max"
                          data-stat-field="num_state" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="1000"
@@ -547,7 +548,7 @@
 
                 <!-- E03: ha.entity.history — min num_state (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="min"
                          data-stat-field="num_state" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -562,7 +563,7 @@
 
                 <!-- E04: ha.entity.history — count by domain (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="count"
                          data-stat-field="" data-group-by="domain" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -577,7 +578,7 @@
 
                 <!-- E05: ha.entity.history — count by entity_state (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="count"
                          data-stat-field="" data-group-by="entity_state" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -592,7 +593,7 @@
 
                 <!-- E06: ha.entity.history — avg num_state by domain (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="avg"
                          data-stat-field="num_state" data-group-by="domain" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -607,7 +608,7 @@
 
                 <!-- E07: ha.entity.history — bar chart by domain -->
                 <section class="s_woow_chart pt16 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity.history" data-chart-type="bar"
                          data-label-field="domain" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -622,7 +623,7 @@
 
                 <!-- E08: ha.entity.history — pie chart by entity_state -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity.history" data-chart-type="pie"
                          data-label-field="entity_state" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -637,7 +638,7 @@
 
                 <!-- E09: ha.entity.history — doughnut by domain -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity.history" data-chart-type="doughnut"
                          data-label-field="domain" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -652,7 +653,7 @@
 
                 <!-- E10: ha.entity.history — line chart (trend by time) -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity.history" data-chart-type="line"
                          data-label-field="last_changed" data-value-field="num_state"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -667,7 +668,7 @@
 
                 <!-- E11: ha.entity.history — bar_stacked by domain with entity_state series -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity.history" data-chart-type="bar_stacked"
                          data-label-field="domain" data-value-field="id"
                          data-domain="[]" data-gauge-max="100" data-series-field="entity_state"
@@ -682,7 +683,7 @@
 
                 <!-- E12: ha.entity.history — data table (full details) -->
                 <section class="s_woow_data_table pt16 pb8"
-                         data-snippet="s_woow_data_table" data-name="Data Table"
+                         data-snippet="s_woow_data_table"
                          data-model-name="ha.entity.history"
                          data-field-names="entity_name,entity_id_string,domain,entity_state,num_state,last_changed,last_updated"
                          data-domain="[]" data-page-size="25"
@@ -702,7 +703,7 @@
 
                 <!-- E13: ha.entity.history — sensor history only (filtered table) -->
                 <section class="s_woow_data_table pt8 pb8"
-                         data-snippet="s_woow_data_table" data-name="Data Table"
+                         data-snippet="s_woow_data_table"
                          data-model-name="ha.entity.history"
                          data-field-names="entity_name,entity_state,num_state,last_changed"
                          data-domain="[('domain','=','sensor')]" data-page-size="25"
@@ -722,7 +723,7 @@
 
                 <!-- E14: ha.entity.history — switch history only (filtered table) -->
                 <section class="s_woow_data_table pt8 pb8"
-                         data-snippet="s_woow_data_table" data-name="Data Table"
+                         data-snippet="s_woow_data_table"
                          data-model-name="ha.entity.history"
                          data-field-names="entity_name,entity_state,last_changed,last_updated"
                          data-domain="[('domain','=','switch')]" data-page-size="25"
@@ -742,7 +743,7 @@
 
                 <!-- E15: ha.entity.history — light history only (filtered table) -->
                 <section class="s_woow_data_table pt8 pb16"
-                         data-snippet="s_woow_data_table" data-name="Data Table"
+                         data-snippet="s_woow_data_table"
                          data-model-name="ha.entity.history"
                          data-field-names="entity_name,entity_state,num_state,last_changed"
                          data-domain="[('domain','=','light')]" data-page-size="25"
@@ -770,7 +771,7 @@
 
                 <!-- F01: ha.entity.group — sum entity_count (stat) -->
                 <section class="s_woow_stat pt16 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity.group" data-operation="sum"
                          data-stat-field="entity_count" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="500"
@@ -785,7 +786,7 @@
 
                 <!-- F02: ha.entity.group — avg entity_count (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.entity.group" data-operation="avg"
                          data-stat-field="entity_count" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="100"
@@ -800,7 +801,7 @@
 
                 <!-- F03: ha.entity.group — bar by name -->
                 <section class="s_woow_chart pt16 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity.group" data-chart-type="bar"
                          data-label-field="name" data-value-field="entity_count"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -815,7 +816,7 @@
 
                 <!-- F04: ha.entity.group — pie by name -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.entity.group" data-chart-type="pie"
                          data-label-field="name" data-value-field="entity_count"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -830,7 +831,7 @@
 
                 <!-- F05: ha.entity.group — data table -->
                 <section class="s_woow_data_table pt16 pb16"
-                         data-snippet="s_woow_data_table" data-name="Data Table"
+                         data-snippet="s_woow_data_table"
                          data-model-name="ha.entity.group"
                          data-field-names="name,entity_count,description,active"
                          data-domain="[]" data-page-size="25"
@@ -858,7 +859,7 @@
 
                 <!-- G01: ha.label — sum device_count (stat) -->
                 <section class="s_woow_stat pt16 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.label" data-operation="sum"
                          data-stat-field="device_count" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="200"
@@ -873,7 +874,7 @@
 
                 <!-- G02: ha.label — sum entity_count (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.label" data-operation="sum"
                          data-stat-field="entity_count" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="500"
@@ -888,7 +889,7 @@
 
                 <!-- G03: ha.label — sum area_count (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.label" data-operation="sum"
                          data-stat-field="area_count" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="20"
@@ -903,7 +904,7 @@
 
                 <!-- G04: ha.label — bar chart (device/entity/area counts) -->
                 <section class="s_woow_chart pt16 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.label" data-chart-type="bar"
                          data-label-field="name" data-value-field="device_count"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -918,7 +919,7 @@
 
                 <!-- G05: ha.label — pie entity_count -->
                 <section class="s_woow_chart pt8 pb8"
-                         data-snippet="s_woow_chart" data-name="Chart"
+                         data-snippet="s_woow_chart"
                          data-model-name="ha.label" data-chart-type="pie"
                          data-label-field="name" data-value-field="entity_count"
                          data-domain="[]" data-gauge-max="100" data-series-field=""
@@ -933,7 +934,7 @@
 
                 <!-- G06: ha.label — data table -->
                 <section class="s_woow_data_table pt16 pb16"
-                         data-snippet="s_woow_data_table" data-name="Data Table"
+                         data-snippet="s_woow_data_table"
                          data-model-name="ha.label"
                          data-field-names="name,label_id,device_count,entity_count,area_count,description"
                          data-domain="[]" data-page-size="25"
@@ -961,7 +962,7 @@
 
                 <!-- H01: ha.instance — sum area_count (stat) -->
                 <section class="s_woow_stat pt16 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.instance" data-operation="sum"
                          data-stat-field="area_count" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="20"
@@ -976,7 +977,7 @@
 
                 <!-- H02: ha.instance — sum entity_count (stat) -->
                 <section class="s_woow_stat pt8 pb8"
-                         data-snippet="s_woow_stat" data-name="Stat Card"
+                         data-snippet="s_woow_stat"
                          data-model-name="ha.instance" data-operation="sum"
                          data-stat-field="entity_count" data-group-by="" data-domain="[]"
                          data-sub-type="default" data-target-value="1000"
@@ -991,7 +992,7 @@
 
                 <!-- H03: ha.instance — data table -->
                 <section class="s_woow_data_table pt16 pb32"
-                         data-snippet="s_woow_data_table" data-name="Data Table"
+                         data-snippet="s_woow_data_table"
                          data-model-name="ha.instance"
                          data-field-names="name,api_url,area_count,entity_count,last_sync_date,websocket_status"
                          data-domain="[]" data-page-size="10"

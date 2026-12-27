@@ -1,7 +1,9 @@
 /** @odoo-module */
 import publicWidget from "@web/legacy/js/public/public_widget";
+import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
-import { isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 import { loadJS } from "@web/core/assets";
 
 // Palette used for chart datasets
@@ -95,8 +97,8 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
             el.innerHTML = `
                 <div class="text-center text-muted py-5">
                     <i class="fa fa-pie-chart fa-3x mb-2 d-block opacity-50"></i>
-                    Configure this chart in the Customize panel →
                 </div>`;
+            el.firstElementChild.append(_t("Configure this chart in the Customize panel →"));
         }
     },
 
@@ -110,7 +112,7 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
             const icon = document.createElement('i');
             icon.className = 'fa fa-exclamation-triangle fa-2x mb-2 d-block';
             const small = document.createElement('small');
-            small.textContent = (err && err.message) || 'Error loading chart data';
+            small.textContent = errorText(err, _t("Error loading chart data"));
             wrapper.append(icon, small);
             el.replaceChildren(wrapper);
         }
@@ -138,7 +140,7 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
             await loadJS('/web/static/lib/Chart/Chart.js');
         }
         if (typeof Chart === 'undefined') {
-            this._renderError({message: 'Chart.js library not available'});
+            this._renderError({message: _t("Chart.js library not available")});
             return;
         }
 
@@ -158,7 +160,7 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
         }
 
         // Apply title from data attribute
-        const title = ds.title || '';
+        const title = displayTitle(ds);
         if (title) {
             config.options = config.options || {};
             config.options.plugins = config.options.plugins || {};

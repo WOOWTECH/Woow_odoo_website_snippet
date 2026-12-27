@@ -329,7 +329,7 @@ classDiagram
 
 ```
 woow_snippet_builder/
-├── __manifest__.py                          # Module metadata, version 18.0.2.0.0
+├── __manifest__.py                          # Module metadata, version 18.0.2.0.3
 ├── __init__.py
 │
 ├── controllers/

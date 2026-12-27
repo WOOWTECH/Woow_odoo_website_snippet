@@ -56,26 +56,33 @@ def _reject(message):
     raise UserError(message)
 
 
-def check_field(model, fname, *, stored=True, types=None, purpose='field'):
+def check_field(model, fname, *, stored=True, types=None, purpose=None):
     """Return the field object of ``model`` named ``fname`` or raise.
 
     :param stored: require a stored (database) column
     :param types: optional set of accepted field types
+    :param purpose: (translated) name of the parameter, used in the messages
     """
+    _ = model.env._
+    purpose = purpose or _('field')
     if not isinstance(fname, str) or not fname or fname.startswith('_') \
             or '.' in fname:
-        _reject(f'Invalid {purpose}: {fname!r}')
+        _reject(_('Invalid %(purpose)s: %(field)s', purpose=purpose, field=repr(fname)))
     field = model._fields.get(fname)
     if field is None:
-        _reject(f'Unknown {purpose} {fname!r} on {model._name}')
+        _reject(_('Unknown %(purpose)s %(field)s on %(model)s',
+                  purpose=purpose, field=repr(fname), model=model._name))
     if field.groups:
-        _reject(f'Field {fname!r} is restricted and cannot be used')
+        _reject(_('Field %(field)s is restricted and cannot be used',
+                  field=repr(fname)))
     if field.type in BLOCKED_TYPES:
-        _reject(f'Field {fname!r} cannot be used')
+        _reject(_('Field %(field)s cannot be used', field=repr(fname)))
     if stored and not field.store:
-        _reject(f'Field {fname!r} is not stored and cannot be used as {purpose}')
+        _reject(_('Field %(field)s is not stored and cannot be used as %(purpose)s',
+                  field=repr(fname), purpose=purpose))
     if types is not None and field.type not in types:
-        _reject(f'Field {fname!r} ({field.type}) cannot be used as {purpose}')
+        _reject(_('Field %(field)s (%(type)s) cannot be used as %(purpose)s',
+                  field=repr(fname), type=field.type, purpose=purpose))
     return field
 
 
@@ -85,53 +92,57 @@ def _is_scalar(value):
     return isinstance(value, float) and math.isfinite(value)
 
 
-def _check_value(field, operator, value):
+def _check_value(env, field, operator, value):
     """Check that ``value`` is a plain literal that fits the field type."""
+    _ = env._
     if operator in _LIST_OPERATORS:
         if not isinstance(value, (list, tuple)):
             value = [value]
         if len(value) > MAX_IN_VALUES:
-            _reject('Too many values in domain')
+            _reject(_('Too many values in domain'))
         values = list(value)
     else:
         if isinstance(value, (list, tuple)):
-            _reject(f'Operator {operator!r} does not accept a list')
+            _reject(_('Operator %(operator)s does not accept a list',
+                      operator=repr(operator)))
         values = [value]
 
     for val in values:
         if not _is_scalar(val):
-            _reject('Unsupported value in domain')
+            _reject(_('Unsupported value in domain'))
         if field.type in RELATIONAL_TYPES:
             # Only compare record ids: string values would trigger a
             # name_search on the comodel (possibly through auto_join).
             if operator not in _RELATIONAL_OPERATORS:
-                _reject(f'Operator {operator!r} not allowed on relational field')
+                _reject(_('Operator %(operator)s not allowed on relational field',
+                          operator=repr(operator)))
             if isinstance(val, str) or isinstance(val, float):
-                _reject('Relational fields can only be compared to ids')
+                _reject(_('Relational fields can only be compared to ids'))
         elif operator in _LIKE_OPERATORS:
             if field.type not in TEXT_TYPES or not isinstance(val, str):
-                _reject(f'Operator {operator!r} needs a text field and value')
+                _reject(_('Operator %(operator)s needs a text field and value',
+                          operator=repr(operator)))
         elif field.type in ('date', 'datetime'):
             if val in (None, False):
                 continue
             if not isinstance(val, str):
-                _reject('Date values must be strings')
+                _reject(_('Date values must be strings'))
             try:
                 if field.type == 'date':
                     odoo_fields.Date.to_date(val)
                 else:
                     odoo_fields.Datetime.to_datetime(val)
             except (ValueError, TypeError):
-                _reject('Invalid date value in domain')
+                _reject(_('Invalid date value in domain'))
         elif field.type in NUMERIC_TYPES:
             if isinstance(val, str):
-                _reject('Numeric fields need numeric values')
+                _reject(_('Numeric fields need numeric values'))
         elif field.type == 'boolean':
             if not isinstance(val, bool) and val is not None:
-                _reject('Boolean fields need boolean values')
+                _reject(_('Boolean fields need boolean values'))
         else:  # char / text / html / selection
             if not isinstance(val, (str, bool)) and val is not None:
-                _reject('Text fields need text values')
+                _reject(_('Text fields need text values'))
     return value
 
 
@@ -143,47 +154,49 @@ def parse_domain(domain, model, allowed_fields=None):
     :param allowed_fields: optional collection restricting the leaf fields
     :return: a normalized domain list (``[]`` when empty)
     """
+    _ = model.env._
     if domain in (None, False, '', '[]'):
         return []
     if isinstance(domain, str):
         if len(domain) > MAX_DOMAIN_CHARS:
-            _reject('Domain is too long')
+            _reject(_('Domain is too long'))
         try:
             domain = ast.literal_eval(domain.strip())
         except (ValueError, SyntaxError, TypeError, MemoryError,
                 RecursionError):
-            _reject('Invalid domain')
+            _reject(_('Invalid domain'))
     if not isinstance(domain, (list, tuple)):
-        _reject('Invalid domain')
+        _reject(_('Invalid domain'))
     if not domain:
         return []
     if len(domain) > MAX_DOMAIN_ITEMS:
-        _reject('Domain is too long')
+        _reject(_('Domain is too long'))
 
     result = []
     for item in domain:
         if isinstance(item, str):
             if item not in LOGIC_OPERATORS:
-                _reject(f'Invalid domain operator {item!r}')
+                _reject(_('Invalid domain operator %(operator)s', operator=repr(item)))
             result.append(item)
             continue
         if not isinstance(item, (list, tuple)) or len(item) != 3:
-            _reject('Invalid domain leaf')
+            _reject(_('Invalid domain leaf'))
         fname, operator, value = item
         if not isinstance(operator, str) or operator not in DOMAIN_OPERATORS:
-            _reject(f'Operator {operator!r} is not allowed')
+            _reject(_('Operator %(operator)s is not allowed', operator=repr(operator)))
         if not isinstance(fname, str) or '.' in fname:
-            _reject('Related (dotted) paths are not allowed in domains')
+            _reject(_('Related (dotted) paths are not allowed in domains'))
         if allowed_fields is not None and fname not in allowed_fields:
-            _reject(f'Field {fname!r} is not allowed in this domain')
-        field = check_field(model, fname, stored=True, purpose='domain field')
-        value = _check_value(field, operator, value)
+            _reject(_('Field %(field)s is not allowed in this domain',
+                      field=repr(fname)))
+        field = check_field(model, fname, stored=True, purpose=_('domain field'))
+        value = _check_value(model.env, field, operator, value)
         result.append((fname, operator, value))
 
     try:
         return expression.normalize_domain(result)
     except (ValueError, AssertionError):
-        _reject('Invalid domain')
+        _reject(_('Invalid domain'))
 
 
 def to_int(value, default, minimum=None, maximum=None):

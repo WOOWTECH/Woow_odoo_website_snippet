@@ -26,6 +26,21 @@ export function isLoginRequiredError(err) {
 }
 
 /**
+ * Text shown for a failed RPC.  The server sends core's generic message in
+ * English only, so it is translated here; anything else is shown as it is.
+ *
+ * @param {Error} err
+ * @param {string} fallback translated text used when the error has no message
+ */
+export function errorText(err, fallback) {
+    const message = err && err.message;
+    if (message === "Odoo Server Error") {
+        return _t("Odoo Server Error");
+    }
+    return message || fallback;
+}
+
+/**
  * Replace the content of ``el`` with a muted sign-in notice.  Built with
  * DOM APIs only (no HTML parsing of any value).
  *
