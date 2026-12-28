@@ -158,7 +158,7 @@
 
 **Step 5：看結果**
 
-設定完之後，頁面上的 Stat Card 會立刻顯示你的客戶總數，一個漂亮的大數字，下面標註「Count of res partner」。
+設定完之後，頁面上的 Stat Card 會立刻顯示你的客戶總數，一個漂亮的大數字，下面標註「聯絡人的數量」（英文頁面為「Count of Contact」）。
 
 ![設定完成後的 Stat Card，顯示大數字和說明文字](screenshots/demo_stat_cards.png)
 

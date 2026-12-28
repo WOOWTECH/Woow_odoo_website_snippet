@@ -3,6 +3,7 @@ import publicWidget from "@web/legacy/js/public/public_widget";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 import { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { clearRenderedContent, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
 import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 
 /**
@@ -19,8 +20,16 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
      */
     async start() {
         await this._super(...arguments);
-        this._ensureStructure();
+        updateWidget(this, () => this._ensureStructure());
         await this._loadAndRender();
+    },
+
+    /**
+     * @override
+     */
+    destroy() {
+        updateWidget(this, () => clearRenderedContent(this.el));
+        this._super(...arguments);
     },
 
     // ------------------------------------------------------------------
@@ -50,12 +59,12 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
     async _loadAndRender() {
         const ds = this.el.dataset;
         if (!ds.modelName) {
-            this._renderPlaceholder();
+            updateWidget(this, () => this._renderPlaceholder());
             return;
         }
         if (isAnonymousVisitor()) {
             // The data route requires a logged-in user (auth='user').
-            this._renderLoginRequired();
+            updateWidget(this, () => this._renderLoginRequired());
             return;
         }
 
@@ -72,12 +81,12 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
                 threshold_danger: parseFloat(ds.thresholdDanger) || 25,
                 previous_value: parseFloat(ds.previousValue) || 0,
             });
-            this._renderStat(result);
+            updateWidget(this, () => this._renderStat(result));
         } catch (err) {
             if (isLoginRequiredError(err)) {
-                this._renderLoginRequired();
+                updateWidget(this, () => this._renderLoginRequired());
             } else {
-                this._renderError(err);
+                updateWidget(this, () => this._renderError(err));
             }
         }
     },
@@ -120,7 +129,7 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
         const ds = this.el.dataset;
         const customTitle = displayTitle(ds);
         const operation = ds.operation || 'count';
-        const modelName = (ds.modelName || '').replace(/\./g, ' ');
+        const modelName = result.model_label || (ds.modelName || '').replace(/\./g, ' ');
         const label = this._escapeHtml(
             customTitle || this._defaultLabel(operation, modelName)
         );
@@ -149,7 +158,7 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
     },
 
     /**
-     * Label of a card without a title, e.g. "Count of website page".
+     * Label of a card without a title, e.g. "Count of Page".
      */
     _defaultLabel(operation, modelName) {
         switch (operation) {
@@ -263,7 +272,8 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
 
     _formatNumber(num) {
         if (num === undefined || num === null) return '0';
-        const n = typeof num === 'number' ? num : parseFloat(num);
+        // Dates are sent as text and shown as they are.
+        const n = typeof num === 'number' ? num : Number(num || NaN);
         if (isNaN(n)) return String(num);
         if (Number.isInteger(n)) return n.toLocaleString();
         return n.toLocaleString(undefined, {

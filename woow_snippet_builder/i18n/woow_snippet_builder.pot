@@ -265,6 +265,8 @@ msgid "Contacts"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Count"
 msgstr ""
@@ -982,6 +984,9 @@ msgid "Name"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
+#: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 msgid "No"
@@ -994,6 +999,8 @@ msgid "No records found"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "None"
@@ -1087,6 +1094,11 @@ msgstr ""
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Progress Bar"
+msgstr ""
+
+#. module: woow_snippet_builder
+#: model:ir.model,name:woow_snippet_builder.model_ir_qweb_field_html
+msgid "Qweb Field HTML"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -1307,6 +1319,11 @@ msgid "Value Field"
 msgstr ""
 
 #. module: woow_snippet_builder
+#: model:ir.model,name:woow_snippet_builder.model_ir_ui_view
+msgid "View"
+msgstr ""
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "WS Status"
 msgstr ""
@@ -1322,14 +1339,60 @@ msgid "Website Snippet Filter"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Card"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Compact"
+msgstr ""
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.snippets
 msgid "WoOW Dynamic"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Hero Card"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW List"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Table"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Timeline"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
+#: code:addons/woow_snippet_builder/models/website_snippet_filter.py:0
+#: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 msgid "Yes"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "You do not have access to this data."
 msgstr ""
 
 #. module: woow_snippet_builder

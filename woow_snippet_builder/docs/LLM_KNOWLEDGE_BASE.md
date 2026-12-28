@@ -400,6 +400,7 @@ Returns only models that (a) are in the whitelist AND (b) exist in `request.env`
 ```json
 {
   "value": 42,
+  "model_label": "Product",
   "sub_type": "default",
   "breakdown": [
     {"label": "Category A", "value": 10},
@@ -454,7 +455,7 @@ Returns only models that (a) are in the whitelist AND (b) exist in `request.env`
 ```json
 {
   "labels": ["Draft", "Sent", "Done"],
-  "datasets": [{"label": "amount_total", "data": [1000, 2500, 8000]}],
+  "datasets": [{"label": "Total", "data": [1000, 2500, 8000]}],
   "chart_type": "bar",
   "gauge_max": 100
 }
@@ -529,6 +530,11 @@ Returns only models that (a) are in the whitelist AND (b) exist in `request.env`
 - `many2one` → `.display_name`
 - `many2many` / `one2many` → `', '.join(val.mapped('display_name'))`
 
+**Value rendering for other fields** (same rules in Dynamic Content):
+- `selection` / `boolean` → text in the page language
+- `datetime` → visitor's time zone and language format (`ir.qweb.field.datetime`); the Stat Card does the same for `min` / `max`
+- `date` → unchanged (`YYYY-MM-DD`)
+
 **Empty input handling:** If `field_names` is empty or none resolve to valid fields, returns `{'columns': [], 'rows': [], 'total': 0}`.
 
 ---
@@ -543,6 +549,20 @@ Returns only models that (a) are in the whitelist AND (b) exist in `request.env`
 | `publicWidget.registry.s_woow_stat` | `s_woow_stat/000.js` | `web.assets_frontend` | `publicWidget.Widget` |
 | `publicWidget.registry.s_woow_chart` | `s_woow_chart/000.js` | `web.assets_frontend` | `publicWidget.Widget` |
 | `publicWidget.registry.s_woow_data_table` | `s_woow_data_table/000.js` | `web.assets_frontend` | `publicWidget.Widget` |
+
+### 5.1.1 Rendered content is not saved
+
+A stored block holds its configuration and an **empty content element**:
+
+| Block | Content element |
+|-------|-----------------|
+| Stat Card / Chart / Data Table | `.woow_stat_content` / `.woow_chart_content` / `.woow_data_table_content` |
+| Dynamic Content | `.s_woow_dynamic_content .dynamic_snippet_template` |
+
+- `woow_snippet_content.js`: `clearRenderedContent()` runs in the widgets' `destroy()` and in the options' `cleanForSave()`; `updateWidget()` draws without recording an edition and ignores an answer that arrives after the widget was stopped.
+- `tools/snippet_content.py`: `strip_rendered_content()` is applied by `ir.ui.view` `create()` / `write()` and by `ir.qweb.field.html` `from_html()`.
+- `clean_stored_content(env)` cleans what a database already holds (views in every language, website copies, saved blocks, `arch_prev`, all stored html fields). It runs on the upgrade to 18.0.2.0.4, can be run again from `odoo shell`, and logs numbers only. Editing histories (`html_field_history`) are patches and are not changed; copies outside the database (backups, caches, search engines) are not reachable.
+- A new widget that draws into the page must use its own content element and be added to both files.
 
 ### 5.2 Widget: s_woow_dynamic_content (000.js)
 
@@ -698,7 +718,7 @@ See Section 7 for complete chart type reference.
 3. `selectDataAttribute()` → on `modelName` change, fetch `/woow_snippet/model_fields` → store as `this.modelFields` → `_rerenderXML()` + `_refreshPublicWidgets()`
 4. Other attribute changes → `_refreshPublicWidgets()` only
 
-**Dynamic Content options:** Sets `modelNameFilter: undefined` to remove the native single-model restriction, allowing all `website.snippet.filter` records regardless of model.
+**Dynamic Content options:** Sets `modelNameFilter: undefined` to remove the native single-model restriction, allowing all `website.snippet.filter` records regardless of model. `_fetchDynamicFilterTemplates()` offers the native templates of the filter's model followed by the six WoOW templates (by name), so a model without a native template works too.
 
 **Field type filtering per option class:**
 
@@ -1279,7 +1299,7 @@ The data endpoints are `auth='user'` (anonymous visitors get a session-expired e
 |----------|------|-----------|---------|
 | `/woow_snippet/available_models` | user | (none) | `[{model, name}]` |
 | `/woow_snippet/model_fields` | user | `model_name` | `[{name, string, type}]` |
-| `/woow_snippet/stat` | user | `model_name, operation, field_name, group_by, domain, sub_type, target_value, threshold_warning, threshold_danger, previous_value` | `{value, sub_type, breakdown[], ...}` |
+| `/woow_snippet/stat` | user | `model_name, operation, field_name, group_by, domain, sub_type, target_value, threshold_warning, threshold_danger, previous_value` | `{value, model_label, sub_type, breakdown[], ...}` |
 | `/woow_snippet/chart` | user | `model_name, chart_type, label_field, value_field, domain, gauge_max, series_field` | `{labels[], datasets[], chart_type, gauge_max}` |
 | `/woow_snippet/data_table` | user | `model_name, field_names, domain, offset, limit, sort_field, sort_order, search_term` | `{columns[], rows[], total, offset, limit}` |
 

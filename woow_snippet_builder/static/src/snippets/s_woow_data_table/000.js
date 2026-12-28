@@ -3,6 +3,7 @@ import publicWidget from "@web/legacy/js/public/public_widget";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 import { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { clearRenderedContent, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
 import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 
 /**
@@ -20,13 +21,22 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
 
     async start() {
         await this._super(...arguments);
-        this._ensureStructure();
+        updateWidget(this, () => this._ensureStructure());
         this._currentOffset = 0;
         this._sortField = '';
         this._sortOrder = 'asc';
         this._searchTerm = '';
         this._searchTimeout = null;
         await this._loadAndRender();
+    },
+
+    /**
+     * @override
+     */
+    destroy() {
+        clearTimeout(this._searchTimeout);
+        updateWidget(this, () => clearRenderedContent(this.el));
+        this._super(...arguments);
     },
 
     // ------------------------------------------------------------------
@@ -89,12 +99,12 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
     async _loadAndRender() {
         const ds = this.el.dataset;
         if (!ds.modelName || !ds.fieldNames) {
-            this._renderPlaceholder();
+            updateWidget(this, () => this._renderPlaceholder());
             return;
         }
         if (isAnonymousVisitor()) {
             // The data route requires a logged-in user (auth='user').
-            this._renderLoginRequired();
+            updateWidget(this, () => this._renderLoginRequired());
             return;
         }
 
@@ -109,12 +119,12 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
                 sort_order: this._sortOrder,
                 search_term: this._searchTerm,
             });
-            this._renderTable(result, ds);
+            updateWidget(this, () => this._renderTable(result, ds));
         } catch (err) {
             if (isLoginRequiredError(err)) {
-                this._renderLoginRequired();
+                updateWidget(this, () => this._renderLoginRequired());
             } else {
-                this._renderError(err);
+                updateWidget(this, () => this._renderError(err));
             }
         }
     },

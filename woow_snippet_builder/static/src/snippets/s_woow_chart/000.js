@@ -3,6 +3,7 @@ import publicWidget from "@web/legacy/js/public/public_widget";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 import { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { clearRenderedContent, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
 import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 import { loadJS } from "@web/core/assets";
 
@@ -23,12 +24,15 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
 
     async start() {
         await this._super(...arguments);
-        this._ensureStructure();
+        updateWidget(this, () => this._ensureStructure());
         await this._loadAndRender();
     },
 
     destroy() {
-        this._destroyChart();
+        updateWidget(this, () => {
+            this._destroyChart();
+            clearRenderedContent(this.el);
+        });
         this._super(...arguments);
     },
 
@@ -58,12 +62,12 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
     async _loadAndRender() {
         const ds = this.el.dataset;
         if (!ds.modelName || !ds.labelField || !ds.valueField) {
-            this._renderPlaceholder();
+            updateWidget(this, () => this._renderPlaceholder());
             return;
         }
         if (isAnonymousVisitor()) {
             // The data route requires a logged-in user (auth='user').
-            this._renderLoginRequired();
+            updateWidget(this, () => this._renderLoginRequired());
             return;
         }
 
@@ -80,9 +84,9 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
             await this._renderChart(result);
         } catch (err) {
             if (isLoginRequiredError(err)) {
-                this._renderLoginRequired();
+                updateWidget(this, () => this._renderLoginRequired());
             } else {
-                this._renderError(err);
+                updateWidget(this, () => this._renderError(err));
             }
         }
     },
@@ -126,6 +130,20 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
     },
 
     async _renderChart(result) {
+        // Ensure Chart.js is loaded
+        if (typeof Chart === 'undefined') {
+            await loadJS('/web/static/lib/Chart/Chart.js');
+        }
+        updateWidget(this, () => {
+            if (typeof Chart === 'undefined') {
+                this._renderError({message: _t("Chart.js library not available")});
+            } else {
+                this._drawChart(result);
+            }
+        });
+    },
+
+    _drawChart(result) {
         const container = this.el.querySelector('.woow_chart_content');
         if (!container) return;
 
@@ -134,15 +152,6 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
         // Apply chart height from data attribute
         const height = parseInt(ds.chartHeight, 10) || 400;
         container.style.height = height + 'px';
-
-        // Ensure Chart.js is loaded
-        if (typeof Chart === 'undefined') {
-            await loadJS('/web/static/lib/Chart/Chart.js');
-        }
-        if (typeof Chart === 'undefined') {
-            this._renderError({message: _t("Chart.js library not available")});
-            return;
-        }
 
         this._destroyChart();
         container.innerHTML = '<canvas></canvas>';

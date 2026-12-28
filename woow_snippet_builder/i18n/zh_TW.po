@@ -171,7 +171,7 @@ msgstr "各網域的平均狀態"
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "Avg of %s"
-msgstr "%s 的平均"
+msgstr "%s的平均"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
@@ -266,6 +266,8 @@ msgid "Contacts"
 msgstr "聯絡人"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Count"
 msgstr "計數"
@@ -279,7 +281,7 @@ msgstr "不重複計數"
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "Count of %s"
-msgstr "%s 的數量"
+msgstr "%s的數量"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -389,7 +391,7 @@ msgstr "顯示"
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "Distinct count of %s"
-msgstr "%s 的不重複數量"
+msgstr "%s的不重複數量"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
@@ -932,7 +934,7 @@ msgstr "最大數值狀態"
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "Max of %s"
-msgstr "%s 的最大值"
+msgstr "%s的最大值"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -950,7 +952,7 @@ msgstr "最小數值狀態"
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "Min of %s"
-msgstr "%s 的最小值"
+msgstr "%s的最小值"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -983,6 +985,9 @@ msgid "Name"
 msgstr "名稱"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
+#: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 msgid "No"
@@ -995,6 +1000,8 @@ msgid "No records found"
 msgstr "找不到記錄"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "None"
@@ -1089,6 +1096,11 @@ msgstr "上期數值"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Progress Bar"
 msgstr "進度條"
+
+#. module: woow_snippet_builder
+#: model:ir.model,name:woow_snippet_builder.model_ir_qweb_field_html
+msgid "Qweb Field HTML"
+msgstr "Qweb HTML欄位"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
@@ -1197,7 +1209,7 @@ msgstr "加總"
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "Sum of %s"
-msgstr "%s 的加總"
+msgstr "%s的加總"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
@@ -1308,6 +1320,11 @@ msgid "Value Field"
 msgstr "數值欄位"
 
 #. module: woow_snippet_builder
+#: model:ir.model,name:woow_snippet_builder.model_ir_ui_view
+msgid "View"
+msgstr "檢視"
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "WS Status"
 msgstr "WebSocket 狀態"
@@ -1323,15 +1340,61 @@ msgid "Website Snippet Filter"
 msgstr "網站元件篩選器"
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Card"
+msgstr "WoOW 卡片"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Compact"
+msgstr "WoOW 精簡"
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.snippets
 msgid "WoOW Dynamic"
 msgstr "WoOW 動態元件"
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Hero Card"
+msgstr "WoOW 大圖卡片"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW List"
+msgstr "WoOW 清單"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Table"
+msgstr "WoOW 表格"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js:0
+msgid "WoOW Timeline"
+msgstr "WoOW 時間軸"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
+#: code:addons/woow_snippet_builder/models/website_snippet_filter.py:0
+#: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 msgid "Yes"
 msgstr "是"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "You do not have access to this data."
+msgstr "您沒有檢視這些資料的權限。"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_compact
@@ -1428,7 +1491,8 @@ msgstr "數值欄位"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.woow_snippets_list
 msgid "woow, chart, graph, bar, line, pie, doughnut, radar"
 msgstr ""
-"woow, 圖表, 長條圖, 折線圖, 圓餅圖, 甜甜圈圖, 雷達圖, chart, graph, bar, line, pie, doughnut, radar"
+"woow, 圖表, 長條圖, 折線圖, 圓餅圖, 甜甜圈圖, 雷達圖, chart, graph, bar, line, pie, doughnut, "
+"radar"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.woow_snippets_list

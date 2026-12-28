@@ -1,6 +1,7 @@
 /** @odoo-module */
 import options from "@web_editor/js/editor/snippets.options";
 import { rpc } from "@web/core/network/rpc";
+import { clearRenderedContent } from "@woow_snippet_builder/snippets/woow_snippet_content";
 
 /**
  * Editor options for the WoOW Stat Card snippet.
@@ -18,6 +19,13 @@ options.registry.woow_stat = options.Class.extend({
         const _super = this._super.bind(this);
         this.availableModels = await rpc('/woow_snippet/available_models');
         this.modelFields = [];
+        // A block that is already configured shows the names of its fields.
+        const modelName = this.$target[0].dataset.modelName;
+        if (this.availableModels.some((m) => m.model === modelName)) {
+            this.modelFields = await rpc('/woow_snippet/model_fields', {
+                model_name: modelName,
+            });
+        }
         return _super(...arguments);
     },
 
@@ -106,6 +114,13 @@ options.registry.woow_stat = options.Class.extend({
                 }
             }
         }
+    },
+
+    /**
+     * @override
+     */
+    cleanForSave() {
+        clearRenderedContent(this.$target[0]);
     },
 });
 

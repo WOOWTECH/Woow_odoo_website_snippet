@@ -915,6 +915,7 @@ Response (200) - default sub_type:
 {
     "result": {
         "value": 125000,
+        "model_label": "Sales Order",
         "sub_type": "default",
         "breakdown": [
             {"label": "Quotation", "value": 12},
@@ -927,6 +928,7 @@ Response (200) - progress sub_type:
 {
     "result": {
         "value": 37500,
+        "model_label": "Sales Order",
         "sub_type": "progress",
         "breakdown": [...],
         "target": 50000,
@@ -938,6 +940,7 @@ Response (200) - trend sub_type:
 {
     "result": {
         "value": 42000,
+        "model_label": "Sales Order",
         "sub_type": "trend",
         "breakdown": [...],
         "delta": 7000,
@@ -949,6 +952,7 @@ Response (200) - threshold sub_type:
 {
     "result": {
         "value": 15000,
+        "model_label": "Sales Order",
         "sub_type": "threshold",
         "breakdown": [...],
         "target": 50000,
@@ -984,7 +988,7 @@ Response (200) - Single series:
     "result": {
         "labels": ["Draft", "Confirmed", "Done"],
         "datasets": [
-            {"label": "amount_total", "data": [5000, 25000, 95000]}
+            {"label": "Total", "data": [5000, 25000, 95000]}
         ],
         "chart_type": "bar",
         "gauge_max": 100

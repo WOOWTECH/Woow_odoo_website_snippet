@@ -1,6 +1,7 @@
 /** @odoo-module */
 import options from "@web_editor/js/editor/snippets.options";
 import { rpc } from "@web/core/network/rpc";
+import { clearRenderedContent } from "@woow_snippet_builder/snippets/woow_snippet_content";
 
 /**
  * Editor options for the WoOW Data Table snippet.
@@ -59,6 +60,13 @@ options.registry.woow_data_table = options.Class.extend({
             return;
         }
         await this._super(...arguments);
+    },
+
+    /**
+     * @override
+     */
+    cleanForSave() {
+        clearRenderedContent(this.$target[0]);
     },
 });
 
