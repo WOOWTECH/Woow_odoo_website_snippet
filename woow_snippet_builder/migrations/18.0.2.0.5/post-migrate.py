@@ -1,5 +1,5 @@
-"""Correct the widgets of edited copies of /ha-dashboard, and remove numbers
-that nobody entered from the blocks of older versions (see
+"""Correct the widgets of edited copies of /ha-dashboard, and remove target
+values that nobody entered from the cards of older versions (see
 ``tools/snippet_shipped.py``).  Never stops the upgrade."""
 import logging
 

@@ -17,7 +17,6 @@ from .snippet_content import (
 _logger = logging.getLogger(__name__)
 
 _BLOCKS = ('s_woow_stat', 's_woow_chart', 's_woow_data_table')
-_DEFAULT_NUMBERS = {'s_woow_stat': 'data-target-value', 's_woow_chart': 'data-gauge-max'}
 _LABELED = "[('label_ids','!=',False)]"
 
 
@@ -105,23 +104,21 @@ def correct_shipped_widgets(markup):
     return _TOKEN.sub(correct, markup)
 
 
-def clear_default_numbers(markup):
-    """Remove the 100 that blocks of older versions hold as target value and as
-    maximum of a gauge.
+def clear_default_targets(markup):
+    """Remove the target value of 100 that the Stat Cards of older versions hold.
 
-    It was the start value of every new block.  The input in the editor did not
-    store what was entered, so it is no number that somebody chose.  The editor
-    asks for the number now.
+    It was the start value of every new card.  The input in the editor did not
+    store what was entered, so it is no target that somebody chose.  The editor
+    asks for the number now.  The maximum of 100 of a gauge is kept: it is the
+    scale, no data, and right for percentages.
     """
     def clear(tag):
-        if not tag['tag'] or tag['close']:
+        if not tag['tag'] or tag['close'] or 's_woow_stat' not in _classes(tag['attrs']):
             return tag[0]
-        classes = _classes(tag['attrs'])
-        names = [name for block, name in _DEFAULT_NUMBERS.items() if block in classes]
         return _ATTRIBUTE.sub(
-            lambda match: f'{match[1]}=""' if match[1] in names
+            lambda match: f'{match[1]}=""' if match[1] == 'data-target-value'
                           and (match[2] or '').strip('"\'') == '100' else match[0],
-            tag[0]) if names else tag[0]
+            tag[0])
 
     return _TOKEN.sub(clear, markup)
 
@@ -133,7 +130,7 @@ def correct_stored_pages(env):
     :return: number of changed records
     """
     def correct(markup):
-        return clear_default_numbers(correct_shipped_widgets(markup))
+        return clear_default_targets(correct_shipped_widgets(markup))
 
     env.flush_all()
     total = 0

@@ -9,7 +9,7 @@ from odoo.tools.misc import file_open, file_path
 
 from odoo.addons.woow_snippet_builder.tools import snippet_shipped
 from odoo.addons.woow_snippet_builder.tools.snippet_shipped import (
-    _AREA_CORRECTIONS, _CORRECTIONS, clear_default_numbers, correct_shipped_widgets,
+    _AREA_CORRECTIONS, _CORRECTIONS, clear_default_targets, correct_shipped_widgets,
     correct_stored_pages,
 )
 
@@ -76,16 +76,15 @@ class TestShippedPages(TransactionCase):
                     missing = widget({**{'data-snippet': ''}, **{k: v for k, v in old.items() if k != name}})
                     self.assertEqual(correct_shipped_widgets(missing), missing)
 
-    def test_default_numbers(self):
-        for name, attribute in (('s_woow_stat', 'data-target-value'), ('s_woow_chart', 'data-gauge-max')):
-            with self.subTest(block=name):
-                old = widget({'data-snippet': name, attribute: '100', 'data-title': '100'})
-                self.assertEqual(clear_default_numbers(old), old.replace(f'{attribute}="100"', f'{attribute}=""'))
-                for kept in (widget({'data-snippet': name, attribute: '1000'}),
-                             f'<div {attribute}="100"></div>',
-                             f'<p>{attribute}="100"</p>',
-                             f'<!-- {old} -->'):
-                    self.assertEqual(clear_default_numbers(kept), kept)
+    def test_default_target(self):
+        name = 'data-target-value="100"'
+        old = widget({'data-snippet': 's_woow_stat', 'data-target-value': '100', 'data-title': '100'})
+        self.assertEqual(clear_default_targets(old), old.replace(name, 'data-target-value=""'))
+        for kept in (widget({'data-snippet': 's_woow_stat', 'data-target-value': '1000'}),
+                     # the scale of a gauge is no data: the gauge keeps working
+                     widget({'data-snippet': 's_woow_chart', 'data-chart-type': 'gauge', 'data-gauge-max': '100'}),
+                     f'<div {name}></div>', f'<p>{name}</p>', f'<!-- {old} -->'):
+            self.assertEqual(clear_default_targets(kept), kept)
 
     def _migrate(self, version):
         spec = spec_from_file_location('woow_post_migrate_18_0_2_0_5', file_path(
@@ -99,8 +98,9 @@ class TestShippedPages(TransactionCase):
         own = {**OLD[0], 'data-title': 'My own labels'}
         page = '<t t-name="x"><p>%s</p>' + widget(own) + '{}</t>'
         before = page.replace('{}', ''.join(map(widget, old)))
-        after = clear_default_numbers(page.replace('{}', ''.join(map(widget, new))))
-        self.assertNotIn('"100"', after)
+        after = clear_default_targets(page.replace('{}', ''.join(map(widget, new))))
+        self.assertNotIn('data-target-value="100"', after)
+        self.assertIn('data-gauge-max="100"', after)
         view = self.env['ir.ui.view'].create({
             'name': 'WoowSec copy', 'type': 'qweb', 'key': 'website.woowsec_copy', 'arch': '<div/>'})
         view.flush_recordset()
@@ -141,7 +141,7 @@ class TestShippedPages(TransactionCase):
         self._migrate('18.0.2.0.4')
         for website, (_old, new) in content.items():
             with self.subTest(website=website.name):
-                expected = html.fromstring(clear_default_numbers(f"<div>{''.join(map(widget, new))}</div>"))
+                expected = html.fromstring(clear_default_targets(f"<div>{''.join(map(widget, new))}</div>"))
                 stored = html.fromstring(views[website].arch)
                 self.assertEqual([dict(el.attrib) for el in stored.iter('section')],
                                  [dict(el.attrib) for el in expected.iter('section')])

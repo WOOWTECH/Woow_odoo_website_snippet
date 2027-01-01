@@ -697,6 +697,13 @@ msgid "HTTP Routing"
 msgstr "HTTP 路由"
 
 #. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
+msgid ""
+"Highest value of the scale. Gauges of older versions have 100 until it is "
+"changed, which suits percentages."
+msgstr "刻度的最大值。舊版的儀表未改過時是 100，適合百分比。"
+
+#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
 msgid "History Count by Domain (Bar)"
