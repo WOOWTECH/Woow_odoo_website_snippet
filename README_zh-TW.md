@@ -542,7 +542,7 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 | Model（模型）| 是 | 選擇要查詢的資料模型 |
 | Operation（運算）| 是 | count / sum / avg / min / max |
 | Field（欄位）| sum/avg/min/max 時需要 | 要聚合的數字欄位 |
-| Group By（分組）| 否 | 按欄位分組顯示明細 |
+| Group By（分組）| 否 | 按欄位分組顯示明細，明細與卡片使用相同的運算 |
 | Style（樣式）| 否 | default / progress / trend / threshold |
 | Target Value | progress/threshold 時需要 | 目標值。預設空白，輸入前只顯示數字 |
 | Previous Value | trend 時需要 | 前期比較值。預設空白 |
@@ -560,7 +560,7 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 | Model（模型）| 是 | 選擇要查詢的資料模型 |
 | Chart Type（圖表類型）| 是 | 10 種圖表類型 |
 | Label Field（標籤欄位）| 是 | X 軸分類欄位 |
-| Value Field（數值欄位）| 是 | Y 軸數值欄位 |
+| Value Field（數值欄位）| 是 | Y 軸數值欄位，或選「筆數」計算記錄筆數 |
 | Series Field（系列欄位）| 否 | 多系列分組欄位 |
 | Gauge Max | gauge 類型時需要 | 儀表板最大值。預設空白 |
 | Domain（條件）| 否 | Odoo Domain 過濾語法 |
@@ -599,6 +599,10 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 <p align="center"><em>動態內容使用卡片版型 — 透過通用欄位映射渲染聯絡人</em></p>
 
 > **提示：** Dynamic Content 使用 Odoo 原生的 Filter 機制。模組安裝後預設提供「Contacts」和「Companies」兩個 Filter。若需查詢其他模型，可在後台「技術 → 網站 → 片段過濾器」中新增。
+
+#### 自動更新
+
+統計卡片、圖表與資料表格可每 30 或 60 秒重新讀取資料（最短 30 秒；以前存成 5 或 10 秒的區塊以 30 秒執行）。在網站編輯器裡、瀏覽器分頁隱藏時、區塊不在畫面內或有人正在區塊裡打字時不會更新。
 
 #### 沒有資料可顯示時
 

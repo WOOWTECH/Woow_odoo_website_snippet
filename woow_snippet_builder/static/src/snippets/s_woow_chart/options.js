@@ -46,6 +46,12 @@ options.registry.woow_chart = options.Class.extend({
         const valueSelect = uiFragment.querySelector('[data-name="value_field_opt"]');
         const seriesSelect = uiFragment.querySelector('[data-name="series_field_opt"]');
 
+        // Older blocks may hold the other name of the record count
+        if (valueSelect && this.$target[0].dataset.valueField === '__count') {
+            valueSelect.querySelector('[data-select-data-attribute="id"]')
+                .dataset.selectDataAttribute = '__count';
+        }
+
         if (this.modelFields && this.modelFields.length) {
             for (const f of this.modelFields) {
                 // Label field — categorical types
@@ -58,8 +64,9 @@ options.registry.woow_chart = options.Class.extend({
                     labelSelect.appendChild(btn);
                 }
 
-                // Value field — numeric types
-                if (valueSelect &&
+                // Value field — numeric types (the id only counts records:
+                // it is the "Count" of the template)
+                if (valueSelect && f.name !== 'id' &&
                     ['integer', 'float', 'monetary'].includes(f.type)) {
                     const btn = document.createElement('we-button');
                     btn.dataset.selectDataAttribute = f.name;

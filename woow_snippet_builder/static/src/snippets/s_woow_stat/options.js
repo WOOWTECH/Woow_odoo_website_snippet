@@ -102,8 +102,11 @@ options.registry.woow_stat = options.Class.extend({
 
         if (this.modelFields && this.modelFields.length) {
             for (const f of this.modelFields) {
-                // Field select — only numeric fields for aggregation
-                if (fieldSelect && ['integer', 'float', 'monetary'].includes(f.type)) {
+                // Field select — only numeric fields for aggregation; the id
+                // is no quantity (an older block may still hold it)
+                if (fieldSelect &&
+                    (f.name !== 'id' || this.$target[0].dataset.statField === 'id') &&
+                    ['integer', 'float', 'monetary'].includes(f.type)) {
                     const btn = document.createElement('we-button');
                     btn.dataset.selectDataAttribute = f.name;
                     btn.textContent = f.string;

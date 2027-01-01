@@ -596,7 +596,7 @@ Click the snippet on the page to open the **CUSTOMIZE** panel on the right. Each
 | **Model** | Select from 28 whitelisted models |
 | **Operation** | `Count`, `Sum`, `Average`, `Min`, `Max`, `Count Distinct` |
 | **Field** | Numeric field for aggregation (not needed for Count) |
-| **Group By** | Optional breakdown field |
+| **Group By** | Optional breakdown field. The lines use the same operation as the card |
 | **Style** | `Default`, `Progress Bar`, `Trend`, `Threshold` |
 | **Target Value** | Target for progress bar / threshold styles. Starts empty: the card shows the plain number until it is entered |
 | **Previous Value** | Comparison value for trend style. Starts empty |
@@ -614,7 +614,7 @@ Click the snippet on the page to open the **CUSTOMIZE** panel on the right. Each
 | **Model** | Select from 28 whitelisted models |
 | **Chart Type** | `Bar`, `Line`, `Pie`, `Doughnut`, `Radar`, `Polar Area`, `Horizontal Bar`, `Stacked Bar`, `Gauge`, `Funnel` |
 | **Label Field** | Categorical field for X-axis / slices |
-| **Value Field** | Numeric field for Y-axis / values |
+| **Value Field** | Numeric field for Y-axis / values, or `Count` for the number of records |
 | **Series Field** | Optional second grouping for multi-series charts |
 | **Gauge Max** | Maximum value for gauge chart type. Starts empty |
 | **Domain** | Optional Odoo domain filter |
@@ -639,6 +639,13 @@ Click the snippet on the page to open the **CUSTOMIZE** panel on the right. Each
   <img src="docs/screenshots/showcase_data_table.png" alt="Data Table configured with res.partner model -- showing Name, Email, City columns with search and pagination" width="720"/>
 </p>
 <p align="center"><em>Data Table configured for res.partner -- search, sort, and paginate through records</em></p>
+
+#### Auto Refresh
+
+Stat Card, Chart and Data Table can load their data again every 30 or 60
+seconds (30 is the shortest; blocks saved with 5 or 10 seconds use 30). Nothing
+is loaded in the website editor, in a hidden browser tab, for a block scrolled
+out of view or while somebody types in it.
 
 #### When there is nothing to show
 

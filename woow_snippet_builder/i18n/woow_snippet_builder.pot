@@ -259,6 +259,7 @@ msgstr ""
 #. module: woow_snippet_builder
 #. odoo-python
 #: code:addons/woow_snippet_builder/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Count"
 msgstr ""
@@ -505,20 +506,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
-msgid "Every 10s"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Every 30s"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
-msgid "Every 5s"
 msgstr ""
 
 #. module: woow_snippet_builder

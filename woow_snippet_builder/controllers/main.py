@@ -235,13 +235,24 @@ class WoowSnippetController(http.Controller):
         if group_by:
             check_field(Model, group_by, purpose=_('group by'),
                         types=GROUPABLE_TYPES)
-            groups = Model.read_group(parsed_domain, [], [group_by],
-                                      limit=_MAX_GROUPS)
+            # The lines show the same figure as the card.
+            use_count = operation == 'count' or not field_name
+            groups = Model.read_group(
+                parsed_domain,
+                [] if use_count else [f'woow_value:{operation}({field_name})'],
+                [group_by], limit=_MAX_GROUPS)
             for g in groups:
-                count = g.get(f'{group_by}_count', g.get('__count', 0))
+                if use_count:
+                    number = g.get(f'{group_by}_count', g.get('__count', 0))
+                else:
+                    number = g['woow_value']
+                    if number is None or number is False:
+                        number = '—'  # no record of the group has a value
+                    elif isinstance(number, datetime):
+                        number = datetime_label(request.env, number)
                 breakdown.append({
                     'label': group_label(Model, group_by, g.get(group_by)),
-                    'value': count,
+                    'value': number,
                 })
 
         target_value = to_float(target_value, 100) or 100

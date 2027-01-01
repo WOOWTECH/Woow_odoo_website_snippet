@@ -260,14 +260,15 @@ msgstr "聯絡人"
 #. module: woow_snippet_builder
 #. odoo-python
 #: code:addons/woow_snippet_builder/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Count"
-msgstr "計數"
+msgstr "筆數"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Count Distinct"
-msgstr "不重複計數"
+msgstr "不重複筆數"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
@@ -506,21 +507,8 @@ msgstr "實體清單"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
-msgid "Every 10s"
-msgstr "每 10 秒"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Every 30s"
 msgstr "每 30 秒"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
-msgid "Every 5s"
-msgstr "每 5 秒"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options

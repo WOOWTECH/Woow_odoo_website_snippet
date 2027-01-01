@@ -45,3 +45,39 @@ export function updateWidget(widget, update) {
         editor?.observerActive("woow_snippet");
     }
 }
+
+/** Shortest interval between two automatic updates of a block, in seconds. */
+const MIN_REFRESH_SECONDS = 30;
+
+/**
+ * Load the data of a block again at the interval chosen in its options.
+ * A turn is skipped while nobody can see the block (other browser tab, block
+ * scrolled out of view), while somebody is typing in it, while the previous
+ * turn is not finished, and once the visitor has to sign in.
+ *
+ * @param {Object} widget public widget
+ * @param {Function} load async
+ * @returns {Function} stops the updates
+ */
+export function startAutoRefresh(widget, load) {
+    const el = widget.el;
+    const seconds = parseInt(el.dataset.refreshInterval, 10) || 0;
+    if (seconds <= 0 || widget.editableMode || widget.isDestroyed()) {
+        return () => {};
+    }
+    let isLoading = false;
+    const timer = setInterval(async () => {
+        const { top, bottom } = el.getBoundingClientRect();
+        if (isLoading || document.hidden || bottom <= 0 || top >= window.innerHeight
+                || el.contains(document.activeElement) || el.querySelector(".woow_login_required")) {
+            return;
+        }
+        isLoading = true;
+        try {
+            await load();
+        } finally {
+            isLoading = false;
+        }
+    }, Math.max(MIN_REFRESH_SECONDS, seconds) * 1000);
+    return () => clearInterval(timer);
+}

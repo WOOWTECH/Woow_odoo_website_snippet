@@ -92,7 +92,6 @@
                            data-attribute-name="refreshInterval"
                            data-no-preview="true">
                     <we-button data-select-data-attribute="0">Off</we-button>
-                    <we-button data-select-data-attribute="10">Every 10s</we-button>
                     <we-button data-select-data-attribute="30">Every 30s</we-button>
                     <we-button data-select-data-attribute="60">Every 60s</we-button>
                 </we-select>

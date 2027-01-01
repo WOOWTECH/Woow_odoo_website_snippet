@@ -3,7 +3,7 @@ import publicWidget from "@web/legacy/js/public/public_widget";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 import { describeEmpty, describeError, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice } from "@woow_snippet_builder/snippets/woow_snippet_access";
-import { clearRenderedContent, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
+import { clearRenderedContent, startAutoRefresh, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
 import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 
 /**
@@ -28,12 +28,14 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
         this._searchTerm = '';
         this._searchTimeout = null;
         await this._loadAndRender();
+        this._stopRefresh = startAutoRefresh(this, () => this._loadAndRender());
     },
 
     /**
      * @override
      */
     destroy() {
+        this._stopRefresh?.();
         clearTimeout(this._searchTimeout);
         updateWidget(this, () => clearRenderedContent(this.el));
         this._super(...arguments);

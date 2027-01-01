@@ -3,7 +3,7 @@ import publicWidget from "@web/legacy/js/public/public_widget";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 import { describeEmpty, describeError, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice } from "@woow_snippet_builder/snippets/woow_snippet_access";
-import { clearRenderedContent, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
+import { clearRenderedContent, startAutoRefresh, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
 import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 import { loadJS } from "@web/core/assets";
 
@@ -26,9 +26,11 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
         await this._super(...arguments);
         updateWidget(this, () => this._ensureStructure());
         await this._loadAndRender();
+        this._stopRefresh = startAutoRefresh(this, () => this._loadAndRender());
     },
 
     destroy() {
+        this._stopRefresh?.();
         updateWidget(this, () => {
             this._destroyChart();
             clearRenderedContent(this.el);
@@ -207,6 +209,8 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
             config.options = config.options || {};
             config.options.plugins = config.options.plugins || {};
             config.options.plugins.legend = { display: false };
+        } else if (showLegend === '1' && !['gauge', 'funnel'].includes(chartType)) {
+            config.options.plugins.legend = { display: true };
         }
 
         this._chartInstance = new Chart(ctx, config);

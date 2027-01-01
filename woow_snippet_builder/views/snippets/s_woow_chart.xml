@@ -63,6 +63,7 @@
                            data-attribute-name="valueField"
                            data-no-preview="true">
                     <we-button data-select-data-attribute="">— Select Field —</we-button>
+                    <we-button data-select-data-attribute="id">Count</we-button>
                 </we-select>
                 <we-input string="Filter (Domain)"
                           data-select-data-attribute=""
@@ -139,8 +140,6 @@
                            data-attribute-name="refreshInterval"
                            data-no-preview="true">
                     <we-button data-select-data-attribute="0">Off</we-button>
-                    <we-button data-select-data-attribute="5">Every 5s</we-button>
-                    <we-button data-select-data-attribute="10">Every 10s</we-button>
                     <we-button data-select-data-attribute="30">Every 30s</we-button>
                     <we-button data-select-data-attribute="60">Every 60s</we-button>
                 </we-select>
