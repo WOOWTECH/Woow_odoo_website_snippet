@@ -38,6 +38,7 @@ export const WoowBlockOptionMixin = {
      * @returns {boolean} false when the filter must not be stored
      */
     async _acceptsFilter(domain) {
+        this._closeFilterProblem?.();
         const modelName = this.$target[0].dataset.modelName;
         if (!modelName || !domain) {
             return true;
@@ -49,7 +50,8 @@ export const WoowBlockOptionMixin = {
             problem = _t("The filter could not be checked. Check your connection and try again.");
         }
         if (problem) {
-            this.bindService("notification").add(problem, {
+            // Shown until the next check, or until the dialog is closed.
+            this._closeFilterProblem = this.bindService("notification").add(problem, {
                 title: _t("This filter was not applied"),
                 type: "danger",
                 sticky: true,
@@ -97,6 +99,7 @@ export const WoowBlockOptionMixin = {
                 },
             }, { onClose: resolve });
         });
+        this._closeFilterProblem?.();
         await this._refreshPublicWidgets();
     },
 

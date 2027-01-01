@@ -79,6 +79,9 @@ registerWebsitePreviewTour("woow_snippet_pickers", {
         trigger: ".modal footer .btn-primary",
         run: "click",
     }, {
+        content: "The reason is not shown any more",
+        trigger: "body:not(:has(.o_notification_bar))",
+    }, {
         content: "The table shows the page that the filter finds",
         trigger: `${table}[data-domain*="/woowsec-pickers"] td:contains(/woowsec-pickers)`,
     },
