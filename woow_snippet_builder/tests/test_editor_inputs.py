@@ -1,4 +1,4 @@
-from lxml import etree
+from lxml import etree, html
 
 from odoo.tests import new_test_user, tagged
 from odoo.tools import file_open
@@ -38,7 +38,9 @@ class TestEditorInputs(WoowSnippetHttpCase):
                       groups='base.group_user,website.group_website_designer')
         self.start_tour(website.get_client_action_url('/woowsec-inputs', True),
                         'woow_snippet_inputs', login='woowsec_inputs', timeout=180)
-        [table] = etree.fromstring(view.arch_db).xpath('//section')
+        # Saving makes a copy of the view for the website: read the page itself.
+        self.authenticate(None, None)
+        [table] = html.fromstring(self.url_open('/woowsec-inputs').text).find_class('s_woow_data_table')
         self.assertEqual(table.get('data-title'), 'Title from panel')
         self.assertEqual(table.get('data-field-names'), 'url,is_published')
         self.assertEqual(table.get('data-domain'), "[('url','=','/woowsec-nothing')]")

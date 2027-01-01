@@ -24,18 +24,24 @@ class TestPageLanguage(WoowSnippetHttpCase):
         cls.website.write({'language_ids': [(6, 0, [zh_TW.id, en_US.id])],
                            'default_lang_id': zh_TW.id})
 
-    def _content(self, url):
+    def _content(self, url, lang):
+        # Without a language in the address the website goes by the cookie that
+        # the last page left, and sends the visitor to /en/...
+        self.authenticate(None, None)  # new cookies
+        self.opener.cookies['frontend_lang'] = lang
         response = self.url_open(url)
         self.assertEqual(response.status_code, 200)
-        [wrap] = html.fromstring(response.text).xpath('//div[@id="wrap"]')
+        page = html.fromstring(response.text)
+        self.assertEqual(page.get('lang'), lang.replace('_', '-'))
+        [wrap] = page.xpath('//div[@id="wrap"]')
         return wrap
 
     def test_dashboard_in_both_languages(self):
         """No text of one language on the page of the other."""
-        wrap = self._content('/en/ha-dashboard')
+        wrap = self._content('/en/ha-dashboard', 'en_US')
         self.assertIn('Device Analytics', wrap.text_content())
         self.assertFalse(CHINESE.findall(html.tostring(wrap, encoding='unicode')))
-        wrap = self._content('/ha-dashboard')
+        wrap = self._content('/ha-dashboard', 'zh_TW')
         for heading in wrap.xpath('.//h1 | .//h2'):
             with self.subTest(heading=heading.text_content()):
                 self.assertTrue(CHINESE.search(heading.text_content()))

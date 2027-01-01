@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-from lxml import etree
+from lxml import html
 
 from odoo.tests import new_test_user, tagged
 
@@ -62,7 +62,8 @@ class TestColumnPicker(WoowSnippetHttpCase):
                       groups='base.group_user,website.group_website_designer')
         self.start_tour(website.get_client_action_url('/woowsec-pickers', True),
                         'woow_snippet_pickers', login='woowsec_pickers', timeout=180)
-        [table] = etree.fromstring(view.arch_db).xpath('//section')
+        self.authenticate(None, None)
+        [table] = html.fromstring(self.url_open('/woowsec-pickers').text).find_class('s_woow_data_table')
         self.assertEqual(table.get('data-title'), 'Typed title')
         self.assertEqual(table.get('data-field-names'), 'url,is_published')
         self.assertIn('/woowsec-pickers', table.get('data-domain'))
