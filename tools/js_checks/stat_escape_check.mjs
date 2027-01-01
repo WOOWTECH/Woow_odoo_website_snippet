@@ -4,14 +4,17 @@
 // stubbed Odoo imports and fails (exit 1) when the payload reaches innerHTML
 // unescaped.
 import fs from 'node:fs';
+import path from 'node:path';
 const src = fs.readFileSync(process.argv[2], 'utf8')
   .replace(/^import .*$/mg, '')
   .replace('export default publicWidget.registry.s_woow_stat;', '');
 let captured;
 const publicWidget = { registry: {}, Widget: { extend(o) { captured = o; return o; } } };
 const rpc = async () => {};
-new Function('publicWidget', 'rpc', '_t', 'displayTitle', 'errorText', src)(
-  publicWidget, rpc, (s) => s, (ds) => ds.title, (err) => err.message);
+let notice;
+new Function('publicWidget', 'rpc', '_t', 'displayTitle', 'describeError', 'renderNotice', src)(
+  publicWidget, rpc, (s) => s, (ds) => ds.title, (err) => ({ text: err.message, detail: err.message }),
+  (target, values) => { notice = values; });
 const payload = '<img src=x onerror=alert(1)>';
 const el = { innerHTML: '' };
 const self = Object.assign(Object.create(captured), {
@@ -22,6 +25,8 @@ self._renderStat({ value: 3, sub_type: 'default', breakdown: [{ label: payload, 
 const bad = el.innerHTML.includes('<img');
 console.log(bad ? 'VULNERABLE: raw <img> in innerHTML' : 'SAFE: payload escaped');
 self._renderError({ message: payload });
-const badError = el.innerHTML.includes('<img');
+// Messages are drawn by renderNotice, with DOM APIs only
+const access = fs.readFileSync(new URL('../woow_snippet_access.js', `file://${path.resolve(process.argv[2])}`), 'utf8');
+const badError = el.innerHTML.includes('<img') || notice.text !== payload || /innerHTML|insertAdjacentHTML/.test(access);
 console.log(badError ? 'VULNERABLE: error message not escaped' : 'SAFE: error escaped');
 process.exit(bad || badError ? 1 : 0);

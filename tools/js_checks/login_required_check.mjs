@@ -4,8 +4,11 @@
 //   node tools/js_checks/login_required_check.mjs woow_snippet_builder/static/src/snippets
 // For each widget: (1) an anonymous visitor (session.is_website_user) gets the
 // sign-in notice and no RPC is sent; (2) a session-expired RPC error also
-// renders the notice instead of the red error; (3) other errors still render
-// the regular error.  Exit 1 on any failure.
+// renders the notice instead of the red error; (3) other errors render as an
+// error: visitors read a plain sentence, the website editor also shows the
+// explanation of the server; (4) an answer without data or in another format
+// is explained; (5) the title of the block is always kept.  Exit 1 on any
+// failure.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -18,6 +21,7 @@ const strip = (src) => src
 // Minimal DOM stub
 class El {
   constructor(tag) { this.tag = tag; this.children = []; this.className = ''; this.textContent = ''; this._html = ''; }
+  get classList() { return { add: (c) => { this.className += ` ${c}`; } }; }
   append(...c) { this.children.push(...c); }
   replaceChildren(...c) { this.children = c; this._html = ''; }
   set innerHTML(v) { this._html = v; this.children = []; }
@@ -32,15 +36,15 @@ const session = { is_website_user: true };
 const accessSrc = strip(fs.readFileSync(path.join(dir, 'woow_snippet_access.js'), 'utf8'));
 const _t = (s) => s;
 const access = new Function('session', '_t',
-  `${accessSrc}; return { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired };`,
+  `${accessSrc}; return { describeEmpty, describeError, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice };`,
 )(session, _t);
 
 const rendering = new Function(`${strip(fs.readFileSync(path.join(dir, 'woow_snippet_content.js'), 'utf8'))}; return { clearRenderedContent, updateWidget };`)();
 
 const widgets = {
-  s_woow_stat: { content: '.woow_stat_content', ds: { modelName: 'website.page' } },
-  s_woow_chart: { content: '.woow_chart_content', ds: { modelName: 'website.page', labelField: 'url', valueField: 'id' } },
-  s_woow_data_table: { content: '.woow_data_table_content', ds: { modelName: 'website.page', fieldNames: 'url' } },
+  s_woow_stat: { content: '.woow_stat_content', ds: { title: 'My title', modelName: 'website.page' } },
+  s_woow_chart: { content: '.woow_chart_content', ds: { title: 'My title', modelName: 'website.page', labelField: 'url', valueField: 'id' } },
+  s_woow_data_table: { content: '.woow_data_table_content', ds: { title: 'My title', modelName: 'website.page', fieldNames: 'url' } },
 };
 
 let failures = 0;
@@ -53,15 +57,14 @@ for (const [name, conf] of Object.entries(widgets)) {
   let calls = 0;
   let rpcImpl = async () => { calls++; return {}; };
   const rpc = (...a) => rpcImpl(...a);
-  new Function('publicWidget', 'rpc', 'loadJS', '_t', 'errorText', 'isAnonymousVisitor', 'isLoginRequiredError', 'renderLoginRequired', 'clearRenderedContent', 'updateWidget', src)(
-    publicWidget, rpc, async () => {}, _t, access.errorText, access.isAnonymousVisitor, access.isLoginRequiredError, access.renderLoginRequired,
-    rendering.clearRenderedContent, rendering.updateWidget);
+  new Function('publicWidget', 'rpc', 'loadJS', '_t', ...Object.keys(access), ...Object.keys(rendering), 'displayTitle', src)(
+    publicWidget, rpc, async () => {}, _t, ...Object.values(access), ...Object.values(rendering), (ds) => ds.title || '');
 
-  const make = () => {
+  const make = (editableMode = false) => {
     const content = new El('div');
     const self = Object.assign(Object.create(captured), {
       el: { dataset: { ...conf.ds }, querySelector: (s) => (s === conf.content ? content : null) },
-      isDestroyed: () => false,
+      isDestroyed: () => false, editableMode,
       _currentOffset: 0, _sortField: '', _sortOrder: 'asc', _searchTerm: '',
     });
     return { self, content };
@@ -75,6 +78,7 @@ for (const [name, conf] of Object.entries(widgets)) {
   check(calls === 0, `${name}: no RPC for anonymous visitor`);
   check(content.classes.includes('woow_login_required') && content.text.includes('Sign in'),
     `${name}: sign-in notice for anonymous visitor`);
+  check(content.text.includes('My title'), `${name}: title kept in the sign-in notice`);
 
   // (2) logged in but the session expired meanwhile
   session.is_website_user = false;
@@ -85,20 +89,53 @@ for (const [name, conf] of Object.entries(widgets)) {
     `${name}: session-expired error renders the sign-in notice`);
 
   // (3) other errors keep the regular error rendering
-  rpcImpl = async () => { const e = new Error('Model not allowed'); e.code = 200; e.data = { name: 'odoo.exceptions.UserError' }; throw e; };
-  ({ self, content } = make());
+  rpcImpl = async () => { const e = new Error('Model not allowed'); e.code = 200; e.data = { name: 'odoo.exceptions.UserError', message: e.message }; throw e; };
+  ({ self, content } = make(true));
   await self._loadAndRender();
   check(!content.classes.includes('woow_login_required')
     && (content.innerHTML.includes('Model not allowed') || content.text.includes('Model not allowed')),
     `${name}: other errors still shown as errors`);
+  ({ self, content } = make());
+  await self._loadAndRender();
+  check(content.classes.includes('text-danger') && content.text.includes('My title')
+    && content.text.includes('cannot be shown right now') && !content.text.includes('Model not allowed'),
+    `${name}: visitors read a plain sentence below the title`);
+
+  // (4) answers the widget cannot draw
+  for (const answer of [null, {}, { columns: null, labels: null }]) {
+    rpcImpl = async () => answer;
+    ({ self, content } = make());
+    await self._loadAndRender();
+    check(content.text.includes('cannot be shown right now'),
+      `${name}: answer ${JSON.stringify(answer)} is an error, not an empty block`);
+  }
+  // no data (a stat card counts: it shows the zero, see below)
+  rpcImpl = async () => ({ value: 0, labels: [], datasets: [], columns: [{ name: 'url', string: 'Url' }], rows: [], empty: 'no_entity_group' });
+  ({ self, content } = make());
+  await self._loadAndRender();
+  check((content.text + content.innerHTML).includes('devices are shared with you')
+    && !(content.text + content.innerHTML).includes('entity group'),
+    `${name}: an empty result is explained`);
+  ({ self, content } = make(true));
+  await self._loadAndRender();
+  check((content.text + content.innerHTML).includes('entity group'),
+    `${name}: the website editor says what to do about it`);
 }
 
-// (4) refused requests: the server's explanation, never core's generic text
+// (5) refused requests: the server's explanation is for the editor only, and
+// core's generic text or the address of a route for nobody
 const serverError = (name, message) => Object.assign(new Error('Odoo Server Error'), { data: { name, message } });
-check(access.errorText(serverError('odoo.exceptions.UserError', 'Field is not stored')) === 'Field is not stored',
-  'errorText: explanation of a refused configuration');
-check(access.errorText(serverError('odoo.exceptions.AccessError', 'internal details')) === 'You do not have access to this data.',
-  'errorText: no details for missing access rights');
-check(access.errorText(serverError('builtins.ValueError', 'internal details')) === 'Odoo Server Error',
-  'errorText: no details for an unexpected failure');
+const describe = (err) => Object.values(access.describeError(err)).join(' ');
+check(access.describeError(serverError('odoo.exceptions.UserError', 'Field is not stored')).detail === 'Field is not stored',
+  'describeError: explanation of a refused configuration');
+check(!access.describeError(serverError('odoo.exceptions.UserError', 'Field is not stored')).text.includes('Field'),
+  'describeError: no explanation for visitors');
+check(describe(serverError('odoo.exceptions.AccessError', 'internal details')).startsWith('You do not have access to this data.')
+  && !describe(serverError('odoo.exceptions.AccessError', 'internal details')).includes('internal'),
+  'describeError: no details for missing access rights');
+check(!/internal|Odoo Server Error/.test(describe(serverError('builtins.ValueError', 'internal details'))),
+  'describeError: no details for an unexpected failure');
+const lost = Object.assign(new Error('Connection to "/woow_snippet/stat" could not be established'), { url: '/woow_snippet/stat' });
+check(describe(lost).includes('Check your connection') && !describe(lost).includes('woow_snippet'),
+  'describeError: a lost connection in plain words');
 process.exit(failures ? 1 : 0);

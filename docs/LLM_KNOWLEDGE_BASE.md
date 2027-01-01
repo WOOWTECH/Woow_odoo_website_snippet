@@ -778,10 +778,10 @@ See Section 7 for complete chart type reference.
 | `data-group-by` | `""` |
 | `data-domain` | `"[]"` |
 | `data-sub-type` | `"default"` |
-| `data-target-value` | `"100"` |
+| `data-target-value` | `""` |
 | `data-threshold-warning` | `"50"` |
 | `data-threshold-danger` | `"25"` |
-| `data-previous-value` | `"0"` |
+| `data-previous-value` | `""` |
 
 **Options template ID:** `woow_snippet_builder.s_woow_stat_options`
 **Inherits:** `website.snippet_options`
@@ -816,7 +816,7 @@ See Section 7 for complete chart type reference.
 | `data-label-field` | `""` |
 | `data-value-field` | `""` |
 | `data-domain` | `"[]"` |
-| `data-gauge-max` | `"100"` |
+| `data-gauge-max` | `""` |
 | `data-series-field` | `""` |
 
 **Options template ID:** `woow_snippet_builder.s_woow_chart_options`
@@ -1131,7 +1131,7 @@ Set `data-series-field` (via the "Series Field" dropdown in CUSTOMIZE panel) to 
 | `static/src/snippets/s_woow_chart/000.js` | Frontend widget for charts; Chart.js integration; 3 config builders |
 | `static/src/snippets/s_woow_chart/options.js` | Editor options; dynamic model/label/value/series field selects |
 | `static/src/snippets/s_woow_data_table/000.js` | Frontend widget for data table; pagination, search, sort |
-| `static/src/snippets/s_woow_data_table/options.js` | Editor options; dynamic model select; auto-populates first 5 fields |
+| `static/src/snippets/s_woow_data_table/options.js` | Editor options; dynamic model select; fills in the default columns of the model |
 | `data/woow_dynamic_filter_templates.xml` | 6 QWeb templates for Dynamic Content layouts |
 | `demo/woow_snippet_filter_demo.xml` | Demo ir.filters + website.snippet.filter records (noupdate=1) |
 | `views/snippets/snippets.xml` | Registers WoOW Dynamic group + 4 snippets in BLOCKS panel |
@@ -1308,10 +1308,10 @@ The data endpoints are `auth='user'` (anonymous visitors get a session-expired e
 | `data-group-by` | `groupBy` | string | `""` |
 | `data-domain` | `domain` | string | `"[]"` |
 | `data-sub-type` | `subType` | enum | `"default"` |
-| `data-target-value` | `targetValue` | number | `"100"` |
+| `data-target-value` | `targetValue` | number | `""` |
 | `data-threshold-warning` | `thresholdWarning` | number | `"50"` |
 | `data-threshold-danger` | `thresholdDanger` | number | `"25"` |
-| `data-previous-value` | `previousValue` | number | `"0"` |
+| `data-previous-value` | `previousValue` | number | `""` |
 
 **s_woow_chart:**
 
@@ -1322,7 +1322,7 @@ The data endpoints are `auth='user'` (anonymous visitors get a session-expired e
 | `data-label-field` | `labelField` | string | `""` |
 | `data-value-field` | `valueField` | string | `""` |
 | `data-domain` | `domain` | string | `"[]"` |
-| `data-gauge-max` | `gaugeMax` | number | `"100"` |
+| `data-gauge-max` | `gaugeMax` | number | `""` |
 | `data-series-field` | `seriesField` | string | `""` |
 
 **s_woow_data_table:**

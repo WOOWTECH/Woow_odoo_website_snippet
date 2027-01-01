@@ -60,6 +60,12 @@ class TestSnippetGuard(TransactionCase):
             "[('currency_id', '=', 'EUR')]",
             # like needs text values
             "[('code', 'like', 1)]",
+            # values PostgreSQL cannot compare
+            "[('id', '>', %d)]" % 10 ** 40,
+            "[('phone_code', 'in', [1, %d])]" % 2 ** 31,
+            "[('currency_id', '=', %d)]" % -2 ** 40,
+            "[('create_date', '=', 0)]",
+            r"[('code', '=', 'a\x00')]",
             # oversized
             "[" + ",".join(["('code', '=', 'TW')"] * 100) + "]",
             "[('code', 'in', [%s])]" % ",".join(["'x'"] * 600),

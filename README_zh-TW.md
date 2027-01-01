@@ -193,7 +193,7 @@ WoOW Snippet Builder 為 Odoo 18 網站提供 **4 種動態資料元件**，完�
 - **欄位排序** — 點擊欄位標題切換升序/降序
 - **分頁瀏覽** — 最多顯示 10 個頁碼，每頁 1~100 筆可調
 - **XSS 防護** — 所有輸出值經過 HTML 轉義處理
-- **自動填充** — 切換模型時自動帶入前 5 個欄位名稱
+- **自動填充** — 切換模型時自動帶入為該模型挑選的欄位
 
 **RPC 端點：** `/woow_snippet/data_table`
 
@@ -544,8 +544,8 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 | Field（欄位）| sum/avg/min/max 時需要 | 要聚合的數字欄位 |
 | Group By（分組）| 否 | 按欄位分組顯示明細 |
 | Style（樣式）| 否 | default / progress / trend / threshold |
-| Target Value | progress/threshold 時需要 | 目標值 |
-| Previous Value | trend 時需要 | 前期比較值 |
+| Target Value | progress/threshold 時需要 | 目標值。預設空白，輸入前只顯示數字 |
+| Previous Value | trend 時需要 | 前期比較值。預設空白 |
 | Domain（條件）| 否 | Odoo Domain 過濾語法 |
 
 <p align="center">
@@ -562,7 +562,7 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 | Label Field（標籤欄位）| 是 | X 軸分類欄位 |
 | Value Field（數值欄位）| 是 | Y 軸數值欄位 |
 | Series Field（系列欄位）| 否 | 多系列分組欄位 |
-| Gauge Max | gauge 類型時需要 | 儀表板最大值 |
+| Gauge Max | gauge 類型時需要 | 儀表板最大值。預設空白 |
 | Domain（條件）| 否 | Odoo Domain 過濾語法 |
 
 <p align="center">
@@ -599,6 +599,23 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 <p align="center"><em>動態內容使用卡片版型 — 透過通用欄位映射渲染聯絡人</em></p>
 
 > **提示：** Dynamic Content 使用 Odoo 原生的 Filter 機制。模組安裝後預設提供「Contacts」和「Companies」兩個 Filter。若需查詢其他模型，可在後台「技術 → 網站 → 片段過濾器」中新增。
+
+#### 沒有資料可顯示時
+
+每個區塊都會保留標題，並說明為什麼是空的。訪客看到一般的句子；在網站編輯器裡還會看到處理方式。
+
+| 情況 | 訪客看到的文字 |
+|------|----------------|
+| 未登入、登入過期 | 請登入以檢視此內容。 |
+| 沒有存取權限 | 您沒有檢視這些資料的權限。 |
+| 沒有 HA 連線 | 尚未連接任何 Home Assistant。 |
+| 沒有實體群組 | 目前沒有分享給您的 Home Assistant 裝置，請向管理員申請權限。 |
+| 沒有資料 | 目前沒有可顯示的資料。 |
+| 斷線 | 資料載入失敗，請檢查網路連線後重新整理頁面。 |
+| 設定不正確、伺服器錯誤 | 目前無法顯示這項內容。 |
+| 載入中、程式沒有執行 | 資料載入中…若一直沒有出現，請重新整理頁面。 |
+
+動態內容在編輯器裡找不到記錄時會顯示範例，並標上「示意」；訪客看不到範例。
 
 ### 片段過濾器記錄（後台）
 
@@ -651,11 +668,11 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 | **資料讀取** | 資料端點與動態內容都以目前使用者的環境查詢（不使用 `sudo()`），ACL 與記錄規則都生效（例如入口網站使用者只看得到已發佈產品） |
 | **動態內容篩選器** | `security/ir.model.access.csv` 給 `website.group_website_designer` 管理 `website.snippet.filter` 的完整權限；不給公開讀取權限（core 以 `sudo()` 渲染篩選器）。只有系統管理員（`base.group_system`）能把篩選器綁到尚未被任何篩選器使用的伺服器動作（`action_server_id`），因為 core 會替匿名訪客以 `sudo()` 執行它 |
 | **模型存取控制** | 白名單機制 — 僅 `_get_allowed_models()` 內的模型可透過資料端點查詢 |
-| **欄位** | 欄位必須存在、不可帶 `groups` 限制；用於 domain、分組、聚合、排序時必須是 stored 欄位 |
+| **欄位** | 欄位必須存在、不可帶 `groups` 限制；用於 domain、分組、聚合、排序時必須是 stored 欄位。技術性欄位不作為網站內容 |
 | **Domain 解析** | 只用 `ast.literal_eval`；只接受 `(欄位, 運算子, 值)` 與 `&`、`|`、`!`；禁止點號路徑；運算子限 `= != > >= < <= in not in ilike like`；關聯欄位只能比對 id |
 | **動態內容** | 訪客的 `search_domain` 只能用 filter 的 `field_names`；比照 core 加上網站、公司、`is_published` 限制；封存的 `ir.filters` 不再對外提供 |
 | **上限** | 分組最多 50 組、每頁最多 100 筆；數值參數會驗證（忽略 `nan`／`inf`） |
-| **儲存的頁面** | 區塊只儲存設定（`data-*` 屬性、class 與周圍的文字），元件顯示的內容不會存進頁面。編輯器停止元件時會清空內容，伺服器儲存檢視與 HTML 欄位時套用同一規則；升級到 18.0.2.0.4 時會把既有頁面整理成相同狀態 |
+| **儲存的頁面** | 區塊只儲存設定（`data-*` 屬性、class 與周圍的文字），元件顯示的內容不會存進頁面。編輯器停止元件時會清空內容，伺服器儲存檢視與 HTML 欄位時套用同一規則；升級到 18.0.2.0.4 時會把既有頁面整理成相同狀態。升級到 18.0.2.0.5 時，編輯過的 `/ha-dashboard` 副本裡有七個無法顯示資料的元件，設定若與出貨時完全相同就會更正 |
 | **端點分離** | 編輯器端點需 `website.group_website_restricted_editor`；資料端點 `auth='user'` + `readonly=True` |
 | **XSS 防護** | 統計卡、資料表格、圖表寫入 DOM 的值全部轉義（`_escapeHtml()`／`textContent`） |
 | **擴展機制** | 可覆寫 `_get_allowed_models()` 方法自訂白名單 |
@@ -844,9 +861,13 @@ POST /woow_snippet/data_table
   ],
   "total": 150,
   "offset": 0,
-  "limit": 25
+  "limit": 25,
+  "hidden_columns": [],
+  "empty": false
 }
 ```
+
+`hidden_columns` 列出略過的欄位。三個資料端點都會回傳 `empty`：`false`，或沒有資料可顯示的原因（`no_instance`、`no_entity_group`、`no_data`）。
 
 ---
 

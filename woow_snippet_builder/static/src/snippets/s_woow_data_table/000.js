@@ -2,7 +2,7 @@
 import publicWidget from "@web/legacy/js/public/public_widget";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
-import { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { describeEmpty, describeError, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice } from "@woow_snippet_builder/snippets/woow_snippet_access";
 import { clearRenderedContent, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
 import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 
@@ -119,6 +119,9 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
                 sort_order: this._sortOrder,
                 search_term: this._searchTerm,
             });
+            if (!result || !Array.isArray(result.columns) || !Array.isArray(result.rows)) {
+                throw new Error("Unexpected answer");
+            }
             updateWidget(this, () => this._renderTable(result, ds));
         } catch (err) {
             if (isLoginRequiredError(err)) {
@@ -130,36 +133,46 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
     },
 
     _renderLoginRequired() {
-        renderLoginRequired(this.el.querySelector('.woow_data_table_content'), 'fa-table');
+        renderLoginRequired(
+            this.el.querySelector('.woow_data_table_content'), 'fa-table', displayTitle(this.el.dataset));
     },
 
-    _renderPlaceholder() {
-        const el = this.el.querySelector('.woow_data_table_content');
-        if (el) {
-            const text = _t("Configure this data table in the Customize panel →");
-            el.innerHTML = `
-                <div class="text-center text-muted py-4">
-                    <i class="fa fa-table fa-3x mb-2 d-block opacity-50"></i>
-                    ${this._escapeHtml(text)}
-                </div>`;
-        }
+    /**
+     * Visitors read a plain sentence, the person who edits the page also what
+     * can be done about it.
+     */
+    _renderNotice({ text, detail }, isError = false) {
+        renderNotice(this.el.querySelector('.woow_data_table_content'), {
+            icon: 'fa-table',
+            title: displayTitle(this.el.dataset),
+            text,
+            detail: this.editableMode ? detail : '',
+            isError,
+        });
+    },
+
+    _renderPlaceholder(hint) {
+        this._renderNotice({
+            text: this.editableMode
+                ? hint || _t("Configure this data table in the Customize panel →")
+                : _t("This content has not been set up yet."),
+        });
     },
 
     _renderError(err) {
-        const el = this.el.querySelector('.woow_data_table_content');
-        if (el) {
-            const text = errorText(err, _t("Error loading table data"));
-            el.innerHTML = `
-                <div class="text-center text-danger py-4">
-                    <i class="fa fa-exclamation-triangle fa-2x mb-2 d-block"></i>
-                    <small>${this._escapeHtml(text)}</small>
-                </div>`;
-        }
+        this._renderNotice(describeError(err), true);
     },
 
     _renderTable(result, ds) {
         const el = this.el.querySelector('.woow_data_table_content');
         if (!el) return;
+
+        const hidden = result.hidden_columns || [];
+        if (!(result.columns || []).length) {
+            this._renderPlaceholder(hidden.length
+                ? _t("These columns cannot be shown on a website: %s", hidden.join(', ')) : '');
+            return;
+        }
 
         const searchable = ds.searchable !== '0';
         const sortable = ds.sortable !== '0';
@@ -193,7 +206,7 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
         // Header
         html += '<thead class="table-light"><tr>';
         for (const col of columns) {
-            if (sortable) {
+            if (sortable && col.sortable !== false) {
                 let icon = 'fa-sort';
                 if (this._sortField === col.name) {
                     icon = this._sortOrder === 'asc' ? 'fa-sort-asc' : 'fa-sort-desc';
@@ -212,7 +225,9 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
         // Body
         html += '<tbody>';
         if (rows.length === 0) {
-            const emptyText = _t("No records found");
+            const empty = result.empty && describeEmpty(result.empty);
+            const emptyText = !empty ? _t("No records found")
+                : [empty.text, this.editableMode ? empty.detail : ''].join(' ').trim();
             html += `<tr><td colspan="${columns.length}" class="text-center text-muted py-3">
                 ${this._escapeHtml(emptyText)}</td></tr>`;
         }
@@ -249,6 +264,11 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
                 </li>`;
             }
             html += '</ul></nav>';
+        }
+
+        if (this.editableMode && hidden.length) {
+            const hiddenText = _t("These columns cannot be shown on a website: %s", hidden.join(', '));
+            html += `<div class="text-muted small">${this._escapeHtml(hiddenText)}</div>`;
         }
 
         // Record count

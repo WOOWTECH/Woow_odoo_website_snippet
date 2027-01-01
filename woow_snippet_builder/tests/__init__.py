@@ -5,3 +5,7 @@ from . import test_access_rights
 from . import test_i18n
 from . import test_rendered_content
 from . import test_ha_dashboard
+from . import test_technical_fields
+from . import test_empty_results
+from . import test_shipped_pages
+from . import test_editor_inputs

@@ -46,9 +46,7 @@ msgid "10"
 msgstr "10"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "100"
 msgstr "100"
 
@@ -85,14 +83,16 @@ msgid "600px"
 msgstr "600px"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "API URL"
-msgstr "API URL"
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "Add a Home Assistant instance in the Home Assistant app of Odoo."
+msgstr "請到 Odoo 的 Home Assistant 應用程式新增 HA 連線。"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Active"
-msgstr "啟用"
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "Add the user to an entity group in the Home Assistant app of Odoo."
+msgstr "請到 Odoo 的 Home Assistant 應用程式，把這位使用者加入實體群組。"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
@@ -102,9 +102,17 @@ msgid "Advanced"
 msgstr "進階"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Area"
-msgstr "區域"
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_chart/000.js:0
+msgid "All values are zero."
+msgstr "所有數值都是 0。"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"An administrator can give you the access rights to the model of this block."
+msgstr "請系統管理員開放這個區塊所用模型的存取權限。"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
@@ -112,20 +120,10 @@ msgid "Area Analytics"
 msgstr "區域分析"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Area ID"
-msgstr "區域 ID"
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
 msgid "Area List"
 msgstr "區域清單"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Areas"
-msgstr "區域"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
@@ -142,28 +140,24 @@ msgstr "平均"
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Avg Entities per Area"
 msgstr "每個區域的平均實體數"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Avg Entities per Group"
 msgstr "每個群組的平均實體數"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Avg Numeric State"
 msgstr "平均數值狀態"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Avg State by Domain"
 msgstr "各網域的平均狀態"
 
@@ -185,10 +179,14 @@ msgid "Boolean fields need boolean values"
 msgstr "布林欄位只能用布林值"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.woow_snippets_list
 msgid "Chart"
 msgstr "圖表"
+
+#. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart
+msgid "Chart (example)"
+msgstr "圖表（示意）"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
@@ -206,25 +204,19 @@ msgid "Chart Type"
 msgstr "圖表類型"
 
 #. module: woow_snippet_builder
-#. odoo-javascript
-#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_chart/000.js:0
-msgid "Chart.js library not available"
-msgstr "無法載入 Chart.js 程式庫"
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
+msgid "Column A (example)"
+msgstr "欄位 A（示意）"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
-msgid "Column A"
-msgstr "欄位 A"
+msgid "Column B (example)"
+msgstr "欄位 B（示意）"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
-msgid "Column B"
-msgstr "欄位 B"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
-msgid "Column C"
-msgstr "欄位 C"
+msgid "Column C (example)"
+msgstr "欄位 C（示意）"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
@@ -308,16 +300,6 @@ msgstr "日期值必須是文字"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Description"
-msgstr "說明"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Device"
-msgstr "裝置"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Device Analytics"
 msgstr "裝置分析"
 
@@ -328,56 +310,44 @@ msgid "Device List"
 msgstr "裝置清單"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Devices"
-msgstr "裝置"
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Area"
 msgstr "各區域的裝置"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Area (Bar)"
 msgstr "各區域的裝置（長條圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Manufacturer"
 msgstr "各製造商的裝置"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Manufacturer (H-Bar)"
 msgstr "各製造商的裝置（橫條圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Manufacturer (Pie)"
 msgstr "各製造商的裝置（圓餅圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Model (Doughnut)"
 msgstr "各型號的裝置（甜甜圈圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices per Label (Bar)"
 msgstr "各標籤的裝置（長條圖）"
 
@@ -392,11 +362,6 @@ msgstr "顯示"
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "Distinct count of %s"
 msgstr "%s的不重複數量"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Domain"
-msgstr "篩選條件"
 
 #. module: woow_snippet_builder
 #. odoo-python
@@ -415,70 +380,74 @@ msgid "Dynamic Content"
 msgstr "動態內容"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Entities"
-msgstr "實體"
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
+msgid "Enter a target value to show the progress."
+msgstr "請輸入目標值，才能顯示進度。"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_chart/000.js:0
+msgid "Enter the maximum of the gauge in the Customize panel →"
+msgstr "在自訂面板中輸入儀表板的最大值 →"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
+msgid "Enter the previous value to show the trend."
+msgstr "請輸入前期數值，才能顯示趨勢。"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities by Area"
 msgstr "各區域的實體"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities by Area (Bar)"
 msgstr "各區域的實體（長條圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities by Domain"
 msgstr "各網域的實體"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities by Domain (Pie)"
 msgstr "各網域的實體（圓餅圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities per Area (Bar)"
 msgstr "各區域的實體數（長條圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities per Area (H-Bar)"
 msgstr "各區域的實體數（橫條圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities per Device"
 msgstr "各裝置的實體數"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities per Group (Bar)"
 msgstr "各群組的實體數（長條圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities per Label (Pie)"
 msgstr "各標籤的實體數（圓餅圖）"
 
@@ -488,28 +457,20 @@ msgid "Entity Analytics"
 msgstr "實體分析"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Entity Count"
-msgstr "實體數量"
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entity Domain (Polar Area)"
 msgstr "實體網域（極區圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entity Domain Distribution (Doughnut)"
 msgstr "實體網域分布（甜甜圈圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entity Domain Radar"
 msgstr "實體網域雷達圖"
 
@@ -527,7 +488,6 @@ msgstr "實體群組清單"
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entity Groups"
 msgstr "實體群組"
 
@@ -537,38 +497,10 @@ msgid "Entity History Analytics"
 msgstr "實體歷史紀錄分析"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Entity ID"
-msgstr "實體 ID"
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
 msgid "Entity List"
 msgstr "實體清單"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Entity Name"
-msgstr "實體名稱"
-
-#. module: woow_snippet_builder
-#. odoo-javascript
-#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_chart/000.js:0
-msgid "Error loading chart data"
-msgstr "載入圖表資料時發生錯誤"
-
-#. module: woow_snippet_builder
-#. odoo-javascript
-#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
-msgid "Error loading data"
-msgstr "載入資料時發生錯誤"
-
-#. module: woow_snippet_builder
-#. odoo-javascript
-#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
-msgid "Error loading table data"
-msgstr "載入表格資料時發生錯誤"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
@@ -596,6 +528,16 @@ msgstr "每 5 秒"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Every 60s"
 msgstr "每 60 秒"
+
+#. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_card
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_compact
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_hero
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_list
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_table
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_timeline
+msgid "Example"
+msgstr "示意"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -640,11 +582,6 @@ msgid "Filter (Domain)"
 msgstr "篩選條件（Domain）"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Floor"
-msgstr "樓層"
-
-#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 msgid "Funnel"
 msgstr "漏斗圖"
@@ -667,7 +604,6 @@ msgstr "群組依據"
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Group Distribution (Pie)"
 msgstr "群組分布（圓餅圖）"
 
@@ -690,7 +626,6 @@ msgstr "HA 連線清單"
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "HA Instances"
 msgstr "HA 連線"
 
@@ -700,35 +635,26 @@ msgid "HTTP Routing"
 msgstr "HTTP 路由"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "HW Version"
-msgstr "硬體版本"
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History Count by Domain (Bar)"
 msgstr "各網域的歷史紀錄數（長條圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History Domain Distribution (Doughnut)"
 msgstr "歷史紀錄網域分布（甜甜圈圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History Domain x State (Stacked)"
 msgstr "歷史紀錄網域 × 狀態（堆疊）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History Records"
 msgstr "歷史紀錄"
 
@@ -741,28 +667,24 @@ msgstr "歷史紀錄（完整）"
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History Trend (Line)"
 msgstr "歷史趨勢（折線圖）"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History by Domain"
 msgstr "各網域的歷史紀錄"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History by State"
 msgstr "各狀態的歷史紀錄"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History by State (Pie)"
 msgstr "各狀態的歷史紀錄（圓餅圖）"
 
@@ -777,21 +699,14 @@ msgid "Horizontal Bar"
 msgstr "橫條圖"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Icon"
-msgstr "圖示"
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Instance Area Count"
 msgstr "連線的區域數量"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Instance Entity Count"
 msgstr "連線的實體數量"
 
@@ -854,11 +769,6 @@ msgid "Label Field"
 msgstr "標籤欄位"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Label ID"
-msgstr "標籤 ID"
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
 msgid "Label List"
@@ -867,45 +777,26 @@ msgstr "標籤清單"
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Labeled Areas"
 msgstr "有標籤的區域"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Labeled Devices"
 msgstr "有標籤的裝置"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Labeled Entities"
 msgstr "有標籤的實體"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Labels"
 msgstr "標籤"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Last Changed"
-msgstr "上次變更"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Last Sync"
-msgstr "最後同步"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Last Updated"
-msgstr "最後更新"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
@@ -919,14 +810,8 @@ msgid "Line"
 msgstr "折線圖"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Manufacturer"
-msgstr "製造商"
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Max Numeric State"
 msgstr "最大數值狀態"
 
@@ -944,7 +829,6 @@ msgstr "最大值"
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Min Numeric State"
 msgstr "最小數值狀態"
 
@@ -960,7 +844,6 @@ msgid "Minimum"
 msgstr "最小值"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -980,11 +863,6 @@ msgid "Model %(model)s is not allowed"
 msgstr "不允許使用模型 %(model)s"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Name"
-msgstr "名稱"
-
-#. module: woow_snippet_builder
 #. odoo-python
 #: code:addons/woow_snippet_builder/controllers/main.py:0
 #: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
@@ -992,6 +870,28 @@ msgstr "名稱"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 msgid "No"
 msgstr "否"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"No Home Assistant devices are shared with you yet. Ask your administrator "
+"for access."
+msgstr "目前沒有分享給您的 Home Assistant 裝置，請向管理員申請權限。"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "No Home Assistant is connected yet."
+msgstr "尚未連接任何 Home Assistant。"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"No record matches the model and the filter of this block, or the field has "
+"no values."
+msgstr "沒有資料符合這個區塊的模型與篩選條件，或所選欄位沒有數值。"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
@@ -1008,21 +908,10 @@ msgid "None"
 msgstr "無"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Numeric"
-msgstr "數值"
-
-#. module: woow_snippet_builder
 #. odoo-python
 #: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
 msgid "Numeric fields need numeric values"
 msgstr "數值欄位只能用數值"
-
-#. module: woow_snippet_builder
-#. odoo-javascript
-#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
-msgid "Odoo Server Error"
-msgstr "Odoo 伺服器錯誤"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
@@ -1120,11 +1009,6 @@ msgid "Relational fields can only be compared to ids"
 msgstr "關聯欄位只能和 ID 比較"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "SW Version"
-msgstr "軟體版本"
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
 msgid "Search..."
@@ -1191,11 +1075,6 @@ msgid "Stat Card"
 msgstr "統計卡片"
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "State"
-msgstr "狀態"
-
-#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Style"
 msgstr "樣式"
@@ -1239,6 +1118,47 @@ msgid "Text fields need text values"
 msgstr "文字欄位只能用文字值"
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"The data could not be loaded. Check your connection and reload the page."
+msgstr "資料載入失敗，請檢查網路連線後重新整理頁面。"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"The server sent no usable answer. Check the settings of this block; the "
+"cause is in the server log."
+msgstr "伺服器沒有回傳可用的資料。請檢查這個區塊的設定；詳細原因請看伺服器紀錄。"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "There is no data to show yet."
+msgstr "目前沒有可顯示的資料。"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
+msgid "These columns cannot be shown on a website: %s"
+msgstr "這些欄位不能在網站上顯示：%s"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "This content cannot be shown right now."
+msgstr "目前無法顯示這項內容。"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_chart/000.js:0
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
+msgid "This content has not been set up yet."
+msgstr "這項內容尚未設定。"
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Threshold"
 msgstr "閾值"
@@ -1265,35 +1185,30 @@ msgstr "篩選條件裡的值太多"
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Total Areas"
 msgstr "區域總數"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Total Devices"
 msgstr "裝置總數"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Total Entities"
 msgstr "實體總數"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Total Entities across Areas"
 msgstr "所有區域的實體總數"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Total Grouped Entities"
 msgstr "群組內的實體總數"
 
@@ -1323,11 +1238,6 @@ msgstr "數值欄位"
 #: model:ir.model,name:woow_snippet_builder.model_ir_ui_view
 msgid "View"
 msgstr "檢視"
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "WS Status"
-msgstr "WebSocket 狀態"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -1419,6 +1329,17 @@ msgstr "封面"
 #: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
 msgid "domain field"
 msgstr "篩選條件欄位"
+
+#. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
+msgid "e.g. 100"
+msgstr "例如 100"
+
+#. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
+msgid "e.g. 80"
+msgstr "例如 80"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options

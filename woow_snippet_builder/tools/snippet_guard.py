@@ -5,7 +5,8 @@ Everything in here works on values that come straight from an anonymous
 website visitor, so the rules are deliberately strict:
 
 * fields must exist on the model, must not start with ``_``, must not be
-  restricted by ``groups`` and (when used in a domain, a group-by, an
+  restricted by ``groups``, must not be a technical field of
+  ``SENSITIVE_FIELDS`` and (when used in a domain, a group-by, an
   aggregate or an ORDER BY) must be stored;
 * domains are parsed with :func:`ast.literal_eval` (never ``safe_eval``),
   may only contain ``'&'``, ``'|'``, ``'!'`` and ``(field, operator, value)``
@@ -19,6 +20,7 @@ server error).
 """
 import ast
 import math
+import re
 
 from odoo import fields as odoo_fields
 from odoo.exceptions import UserError
@@ -52,8 +54,28 @@ BLOCKED_TYPES = frozenset({
 })
 
 
+# Technical fields that are never content of a website, whatever the model and
+# the rights of the reader: keys, addresses of internal systems, identifiers.
+SENSITIVE_FIELDS = frozenset({
+    'access_token', 'api_url', 'ws_url', 'last_api_url', 'ha_instance_uuid',
+    'serial_number', 'configuration_url', 'attributes_str',
+})
+_SENSITIVE_NAME = re.compile(
+    r'token|passw|secret|credential|api_?key|private_?key', re.IGNORECASE)
+
+# Range of the integer columns and record ids in PostgreSQL.
+_INT_MIN, _INT_MAX = -2 ** 31, 2 ** 31 - 1
+
+
 def _reject(message):
     raise UserError(message)
+
+
+def is_sensitive(field):
+    """Whether ``field`` (or a field it is the copy of) is in the list above."""
+    related = field.related if isinstance(field.related, str) else ''
+    return any(name in SENSITIVE_FIELDS or _SENSITIVE_NAME.search(name)
+               for name in (field.name, *related.split('.')) if name)
 
 
 def check_field(model, fname, *, stored=True, types=None, purpose=None):
@@ -75,7 +97,7 @@ def check_field(model, fname, *, stored=True, types=None, purpose=None):
     if field.groups:
         _reject(_('Field %(field)s is restricted and cannot be used',
                   field=repr(fname)))
-    if field.type in BLOCKED_TYPES:
+    if field.type in BLOCKED_TYPES or is_sensitive(field):
         _reject(_('Field %(field)s cannot be used', field=repr(fname)))
     if stored and not field.store:
         _reject(_('Field %(field)s is not stored and cannot be used as %(purpose)s',
@@ -86,8 +108,18 @@ def check_field(model, fname, *, stored=True, types=None, purpose=None):
     return field
 
 
+def is_text(value):
+    """Whether ``value`` is a text that PostgreSQL can store."""
+    try:
+        return isinstance(value, str) and b'\0' not in value.encode()
+    except UnicodeEncodeError:
+        return False
+
+
 def _is_scalar(value):
-    if value is None or isinstance(value, (bool, int, str)):
+    if isinstance(value, str):
+        return is_text(value)
+    if value is None or isinstance(value, (bool, int)):
         return True
     return isinstance(value, float) and math.isfinite(value)
 
@@ -118,12 +150,14 @@ def _check_value(env, field, operator, value):
                           operator=repr(operator)))
             if isinstance(val, str) or isinstance(val, float):
                 _reject(_('Relational fields can only be compared to ids'))
+            if val is not None and not _INT_MIN <= val <= _INT_MAX:
+                _reject(_('Unsupported value in domain'))
         elif operator in _LIKE_OPERATORS:
             if field.type not in TEXT_TYPES or not isinstance(val, str):
                 _reject(_('Operator %(operator)s needs a text field and value',
                           operator=repr(operator)))
         elif field.type in ('date', 'datetime'):
-            if val in (None, False):
+            if val is None or val is False:
                 continue
             if not isinstance(val, str):
                 _reject(_('Date values must be strings'))
@@ -137,6 +171,9 @@ def _check_value(env, field, operator, value):
         elif field.type in NUMERIC_TYPES:
             if isinstance(val, str):
                 _reject(_('Numeric fields need numeric values'))
+            if isinstance(val, int) and not _INT_MIN <= val <= _INT_MAX \
+                    and (field.type == 'integer' or abs(val) >= 10 ** 300):
+                _reject(_('Unsupported value in domain'))
         elif field.type == 'boolean':
             if not isinstance(val, bool) and val is not None:
                 _reject(_('Boolean fields need boolean values'))

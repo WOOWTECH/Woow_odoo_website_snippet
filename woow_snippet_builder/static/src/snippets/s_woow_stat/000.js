@@ -2,7 +2,7 @@
 import publicWidget from "@web/legacy/js/public/public_widget";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
-import { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { describeEmpty, describeError, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice } from "@woow_snippet_builder/snippets/woow_snippet_access";
 import { clearRenderedContent, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
 import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 
@@ -68,6 +68,15 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
             return;
         }
 
+        // Without the number to compare with, there is no progress or trend.
+        const style = ds.subType || 'default';
+        this._missing = '';
+        if (['progress', 'threshold'].includes(style) && !(parseFloat(ds.targetValue) > 0)) {
+            this._missing = _t("Enter a target value to show the progress.");
+        } else if (style === 'trend' && !parseFloat(ds.previousValue)) {
+            this._missing = _t("Enter the previous value to show the trend.");
+        }
+
         try {
             const result = await rpc('/woow_snippet/stat', {
                 model_name: ds.modelName,
@@ -75,12 +84,15 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
                 field_name: ds.statField || '',
                 group_by: ds.groupBy || '',
                 domain: ds.domain || '[]',
-                sub_type: ds.subType || 'default',
+                sub_type: this._missing ? 'default' : style,
                 target_value: parseFloat(ds.targetValue) || 100,
                 threshold_warning: parseFloat(ds.thresholdWarning) || 50,
                 threshold_danger: parseFloat(ds.thresholdDanger) || 25,
                 previous_value: parseFloat(ds.previousValue) || 0,
             });
+            if (!result || result.value === undefined) {
+                throw new Error("Unexpected answer");
+            }
             updateWidget(this, () => this._renderStat(result));
         } catch (err) {
             if (isLoginRequiredError(err)) {
@@ -92,43 +104,54 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
     },
 
     _renderLoginRequired() {
-        renderLoginRequired(this.el.querySelector('.woow_stat_content'), 'fa-bar-chart');
+        renderLoginRequired(
+            this.el.querySelector('.woow_stat_content'), 'fa-bar-chart', displayTitle(this.el.dataset));
     },
 
-    _renderPlaceholder() {
-        const el = this.el.querySelector('.woow_stat_content');
-        if (el) {
-            const text = _t("Configure this stat card in the Customize panel →");
-            el.innerHTML = `
-                <div class="text-center text-muted py-4">
-                    <i class="fa fa-bar-chart fa-3x mb-2 d-block opacity-50"></i>
-                    ${this._escapeHtml(text)}
-                </div>`;
-        }
+    /**
+     * Visitors read a plain sentence, the person who edits the page also what
+     * can be done about it.
+     */
+    _renderNotice({ text, detail }, isError = false) {
+        renderNotice(this.el.querySelector('.woow_stat_content'), {
+            icon: 'fa-bar-chart',
+            title: displayTitle(this.el.dataset),
+            text,
+            detail: this.editableMode ? detail : '',
+            isError,
+        });
+    },
+
+    _renderPlaceholder(hint) {
+        this._renderNotice({
+            text: this.editableMode
+                ? hint || _t("Configure this stat card in the Customize panel →")
+                : _t("This content has not been set up yet."),
+        });
     },
 
     _renderError(err) {
-        const el = this.el.querySelector('.woow_stat_content');
-        if (el) {
-            const text = errorText(err, _t("Error loading data"));
-            el.innerHTML = `
-                <div class="text-center text-danger py-4">
-                    <i class="fa fa-exclamation-triangle fa-2x mb-2 d-block"></i>
-                    <small>${this._escapeHtml(text)}</small>
-                </div>`;
-        }
+        this._renderNotice(describeError(err), true);
     },
 
     _renderStat(result) {
         const el = this.el.querySelector('.woow_stat_content');
         if (!el) return;
 
+        const ds = this.el.dataset;
+        const operation = ds.operation || 'count';
+        const isCount = ['count', 'count_distinct'].includes(operation);
+        const empty = result.empty && describeEmpty(result.empty);
+        if (empty && !isCount) {
+            // The sum or average of nothing is not a number.
+            this._renderNotice(empty);
+            return;
+        }
+
         // Every value interpolated into the HTML below is escaped: labels
         // come from database values (group-by labels) or data-* attributes.
         const value = this._escapeHtml(this._formatNumber(result.value));
-        const ds = this.el.dataset;
         const customTitle = displayTitle(ds);
-        const operation = ds.operation || 'count';
         const modelName = result.model_label || (ds.modelName || '').replace(/\./g, ' ');
         const label = this._escapeHtml(
             customTitle || this._defaultLabel(operation, modelName)
@@ -152,6 +175,18 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
         // Append breakdown if present
         if (result.breakdown && result.breakdown.length) {
             html += this._renderBreakdown(result.breakdown);
+        }
+
+        // A zero that is due to the setup, and what is missing in the editor
+        const hints = [];
+        if (empty && result.empty !== 'no_data') {
+            hints.push(empty.text);
+        }
+        if (this.editableMode) {
+            hints.push(empty ? empty.detail : '', this._missing);
+        }
+        for (const hint of hints.filter(Boolean)) {
+            html += `<div class="text-center text-muted small">${this._escapeHtml(hint)}</div>`;
         }
 
         el.innerHTML = html;
@@ -188,7 +223,7 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
     _renderProgress(value, result, label) {
         const pct = this._toPercent(result.percent);
         const progressText = _t("%(percent)s of %(target)s", {
-            percent: `${pct}%`,
+            percent: `${this._formatNumber(result.percent)}%`,
             target: this._formatNumber(result.target),
         });
         return `
@@ -228,7 +263,7 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
         const status = result.status || 'success';
         const colorMap = {success: 'bg-success', warning: 'bg-warning', danger: 'bg-danger'};
         const barClass = colorMap[status] || 'bg-primary';
-        const progressText = _t("%(percent)s of target", { percent: `${pct}%` });
+        const progressText = _t("%(percent)s of target", { percent: `${this._formatNumber(result.percent)}%` });
         return `
             <div class="text-center py-3">
                 <div class="display-4 fw-bold text-primary">${value}</div>

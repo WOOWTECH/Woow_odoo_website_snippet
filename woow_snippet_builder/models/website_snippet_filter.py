@@ -7,7 +7,7 @@ from odoo import _, api, models
 from odoo.exceptions import AccessError, MissingError, UserError
 from odoo.osv import expression
 
-from ..tools.snippet_guard import parse_domain, to_int
+from ..tools.snippet_guard import is_sensitive, parse_domain, to_int
 from ..tools.snippet_labels import datetime_label, selection_label
 
 _logger = logging.getLogger(__name__)
@@ -102,7 +102,8 @@ class WebsiteSnippetFilter(models.Model):
         )._woow_prepare_values(limit=limit, search_domain=search_domain)
         is_sample = with_sample and not records
         if is_sample:
-            records = self._prepare_sample(limit)
+            records = self.with_context(
+                woow_generic_mapping=True)._prepare_sample(limit)
 
         content = self.env['ir.qweb'].with_context(
             inherit_branding=False,
@@ -274,6 +275,8 @@ class WebsiteSnippetFilter(models.Model):
                 if not field_meta or not field_meta.is_accessible(visitor_env):
                     # never render group-restricted fields to visitors
                     # who could not read them themselves
+                    continue
+                if is_sensitive(field_meta):
                     continue
                 if field_meta.type in ('binary', 'image'):
                     if is_sample:

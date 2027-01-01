@@ -26,52 +26,122 @@ export function isLoginRequiredError(err) {
 }
 
 /**
- * Text shown for a failed RPC.  A refused configuration is explained by the
- * server in the language of the page.  Other failures come with core's generic
- * message in English only, so it is translated here.
+ * What to tell about a failed request.  ``text`` is for everybody and never
+ * holds technical terms; ``detail`` helps the person who edits the page.
  *
  * @param {Error} err
- * @param {string} fallback translated text used when the error has no message
+ * @returns {{text: string, detail: string}}
  */
-export function errorText(err, fallback) {
+export function describeError(err) {
     const name = (err && err.data && err.data.name) || "";
     if (name === "odoo.exceptions.AccessError") {
-        return _t("You do not have access to this data.");
+        return {
+            text: _t("You do not have access to this data."),
+            detail: _t("An administrator can give you the access rights to the model of this block."),
+        };
     }
-    if (["odoo.exceptions.UserError", "odoo.exceptions.ValidationError"].includes(name)
-            && err.data.message) {
-        return err.data.message;
+    if (err && err.url && !err.data) {  // ConnectionLostError
+        return {
+            text: _t("The data could not be loaded. Check your connection and reload the page."),
+            detail: "",
+        };
     }
-    const message = err && err.message;
-    if (message === "Odoo Server Error") {
-        return _t("Odoo Server Error");
-    }
-    return message || fallback;
+    const isExplained = ["odoo.exceptions.UserError", "odoo.exceptions.ValidationError"].includes(name);
+    return {
+        text: _t("This content cannot be shown right now."),
+        detail: (isExplained && err.data.message)
+            || _t("The server sent no usable answer. Check the settings of this block; the cause is in the server log."),
+    };
 }
 
 /**
- * Replace the content of ``el`` with a muted sign-in notice.  Built with
- * DOM APIs only (no HTML parsing of any value).
+ * Why there is nothing to show (``empty`` of the data routes).
+ *
+ * @param {string} reason
+ * @returns {{text: string, detail: string}}
+ */
+export function describeEmpty(reason) {
+    switch (reason) {
+        case "no_instance":
+            return {
+                text: _t("No Home Assistant is connected yet."),
+                detail: _t("Add a Home Assistant instance in the Home Assistant app of Odoo."),
+            };
+        case "no_entity_group":
+            return {
+                text: _t("No Home Assistant devices are shared with you yet. Ask your administrator for access."),
+                detail: _t("Add the user to an entity group in the Home Assistant app of Odoo."),
+            };
+        default:
+            return {
+                text: _t("There is no data to show yet."),
+                detail: _t("No record matches the model and the filter of this block, or the field has no values."),
+            };
+    }
+}
+
+/**
+ * Replace the content of ``el`` with a message, below the title of the block.
+ * Built with DOM APIs only (no HTML parsing of any value).
  *
  * @param {HTMLElement} el
- * @param {string} iconClass e.g. 'fa-bar-chart'
+ * @param {Object} notice
+ * @param {string} [notice.icon] e.g. 'fa-bar-chart'
+ * @param {string} [notice.title]
+ * @param {string} notice.text
+ * @param {string} [notice.detail] only given in the website editor
+ * @param {boolean} [notice.isError]
+ * @returns {HTMLElement|undefined} the element of the message
  */
-export function renderLoginRequired(el, iconClass) {
+export function renderNotice(el, { icon, title, text, detail, isError }) {
     if (!el) {
         return;
     }
+    const parts = [];
+    const add = (tag, className, content) => {
+        const node = document.createElement(tag);
+        node.className = className;
+        node.textContent = content;
+        parts.push(node);
+    };
+    if (title) {
+        add("h5", "fw-bold mb-3", title);
+    }
+    add("i", isError
+        ? "fa fa-exclamation-triangle fa-2x mb-2 d-block"
+        : `fa ${icon || "fa-info-circle"} fa-2x mb-2 d-block opacity-50`, "");
+    add("div", "woow_notice_text", text);
+    if (detail) {
+        add("small", "woow_notice_detail d-block mt-1", detail);
+    }
     const wrapper = document.createElement("div");
-    wrapper.className = "woow_login_required text-center text-muted py-4";
-    const icon = document.createElement("i");
-    icon.className = `fa ${iconClass || "fa-lock"} fa-2x mb-2 d-block opacity-50`;
-    const text = document.createElement("small");
-    text.className = "d-block";
-    text.textContent = _t("Sign in to view this content.");
+    wrapper.className = `woow_notice text-center py-4 ${isError ? "text-danger" : "text-muted"}`;
+    wrapper.append(...parts);
+    el.replaceChildren(wrapper);
+    return wrapper;
+}
+
+/**
+ * Replace the content of ``el`` with a muted sign-in notice.
+ *
+ * @param {HTMLElement} el
+ * @param {string} iconClass e.g. 'fa-bar-chart'
+ * @param {string} [title] title of the block
+ */
+export function renderLoginRequired(el, iconClass, title) {
+    const wrapper = renderNotice(el, {
+        icon: iconClass || "fa-lock",
+        title,
+        text: _t("Sign in to view this content."),
+    });
+    if (!wrapper) {
+        return;
+    }
+    wrapper.classList.add("woow_login_required");
     const link = document.createElement("a");
     link.className = "small";
     const redirect = window.location.pathname + window.location.search;
     link.href = `/web/login?redirect=${encodeURIComponent(redirect)}`;
     link.textContent = _t("Sign in");
-    wrapper.append(icon, text, link);
-    el.replaceChildren(wrapper);
+    wrapper.append(link);
 }

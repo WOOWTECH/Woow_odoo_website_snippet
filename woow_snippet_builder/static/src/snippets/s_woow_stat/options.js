@@ -34,8 +34,15 @@ options.registry.woow_stat = options.Class.extend({
      * Field / Group By dropdowns.
      */
     async selectDataAttribute(previewMode, widgetValue, params) {
+        const previousModel = this.$target[0].dataset.modelName;
         await this._super(...arguments);
         if (params.attributeName === 'modelName' && !previewMode) {
+            if (widgetValue !== previousModel) {
+                // The fields and the filter belong to the previous model.
+                for (const name of ['statField', 'groupBy', 'domain']) {
+                    this.$target[0].dataset[name] = name === 'domain' ? '[]' : '';
+                }
+            }
             if (widgetValue) {
                 this.modelFields = await rpc('/woow_snippet/model_fields', {
                     model_name: widgetValue,

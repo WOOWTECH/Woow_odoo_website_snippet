@@ -14,6 +14,7 @@
            data-number-of-elements-sm="1"
            data-thumb="/woow_snippet_builder/static/src/img/snippets_thumbs/s_woow_dynamic_content.svg">
             <div class="card h-100 shadow-sm border-0">
+                <span t-if="is_sample" class="badge text-bg-secondary align-self-start me-2">Example</span>
                 <img t-if="data.get('image')" class="card-img-top"
                      style="height:180px; object-fit:cover;"
                      t-att-src="data['image']" alt="cover"
@@ -35,6 +36,7 @@
            data-number-of-elements-sm="1"
            data-thumb="/woow_snippet_builder/static/src/img/snippets_thumbs/s_woow_dynamic_content.svg">
             <div class="d-flex flex-wrap align-items-center p-2 border-bottom">
+                <span t-if="is_sample" class="badge text-bg-secondary align-self-start me-2">Example</span>
                 <img t-if="data.get('image')"
                      class="rounded-circle me-3 flex-shrink-0"
                      style="width:36px; height:36px; object-fit:cover;"
@@ -55,6 +57,7 @@
            data-number-of-elements-sm="1"
            data-thumb="/woow_snippet_builder/static/src/img/snippets_thumbs/s_woow_dynamic_content.svg">
             <div class="card h-100 shadow border-0 overflow-hidden">
+                <span t-if="is_sample" class="badge text-bg-secondary align-self-start me-2">Example</span>
                 <div class="position-relative">
                     <img t-if="data.get('image')" class="card-img-top"
                          style="height:200px; object-fit:cover;"
@@ -79,6 +82,7 @@
            data-number-of-elements-sm="1"
            data-thumb="/woow_snippet_builder/static/src/img/snippets_thumbs/s_woow_dynamic_content.svg">
             <div class="d-flex align-items-center p-2 border-bottom">
+                <span t-if="is_sample" class="badge text-bg-secondary align-self-start me-2">Example</span>
                 <img t-if="data.get('image')"
                      class="rounded-circle me-3 flex-shrink-0"
                      style="width:40px; height:40px; object-fit:cover;"
@@ -99,6 +103,7 @@
            data-number-of-elements-sm="1"
            data-thumb="/woow_snippet_builder/static/src/img/snippets_thumbs/s_woow_dynamic_content.svg">
             <div class="d-flex align-items-center py-2 border-bottom small">
+                <span t-if="is_sample" class="badge text-bg-secondary align-self-start me-2">Example</span>
                 <div class="col-4 fw-bold text-truncate pe-2"
                      t-out="data.get('field_0', '')"/>
                 <div class="col-4 text-muted text-truncate pe-2"
@@ -116,6 +121,7 @@
            data-number-of-elements-sm="1"
            data-thumb="/woow_snippet_builder/static/src/img/snippets_thumbs/s_woow_dynamic_content.svg">
             <div class="d-flex mb-3">
+                <span t-if="is_sample" class="badge text-bg-secondary align-self-start me-2">Example</span>
                 <div class="flex-shrink-0 me-3 text-center" style="width:60px;">
                     <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center text-white"
                          style="width:32px; height:32px; font-size:14px;">

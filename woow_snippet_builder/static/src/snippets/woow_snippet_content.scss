@@ -1,0 +1,19 @@
+// What a block shows until its widget has drawn something: while the data is
+// loading, and for as long as the page is open when the script did not start.
+// Plain text in CSS, because in that case nothing else can explain the gap.
+.s_woow_stat .woow_stat_content,
+.s_woow_chart .woow_chart_content,
+.s_woow_data_table .woow_data_table_content {
+    &:empty::before {
+        content: "Loading data\2026  If nothing appears, please reload the page.";
+        display: block;
+        padding: 1.5rem 0;
+        text-align: center;
+        opacity: .65;
+    }
+
+    &:empty:lang(zh)::before {
+        // 資料載入中…若一直沒有出現，請重新整理頁面。
+        content: "\8cc7 \6599 \8f09 \5165 \4e2d \2026 \82e5 \4e00 \76f4 \6c92 \6709 \51fa \73fe \ff0c \8acb \91cd \65b0 \6574 \7406 \9801 \9762 \3002";
+    }
+}

@@ -14,7 +14,6 @@ options.registry.woow_data_table = options.Class.extend({
     async willStart() {
         const _super = this._super.bind(this);
         this.availableModels = await rpc('/woow_snippet/available_models');
-        this.modelFields = [];
         return _super(...arguments);
     },
 
@@ -31,17 +30,18 @@ options.registry.woow_data_table = options.Class.extend({
     },
 
     async selectDataAttribute(previewMode, widgetValue, params) {
+        const previousModel = this.$target[0].dataset.modelName;
         await this._super(...arguments);
         if (params.attributeName === 'modelName' && !previewMode) {
-            if (widgetValue) {
-                this.modelFields = await rpc('/woow_snippet/model_fields', {
-                    model_name: widgetValue,
-                });
-                // Auto-populate fields_opt with first 5 field names as hint
-                const hint = this.modelFields.slice(0, 5).map(f => f.name).join(',');
-                this.$target[0].dataset.fieldNames = hint;
-            } else {
-                this.modelFields = [];
+            if (widgetValue !== previousModel) {
+                // The fields and the filter belong to the previous model.
+                for (const name of ['domain']) {
+                    this.$target[0].dataset[name] = name === 'domain' ? '[]' : '';
+                }
+            }
+            if (widgetValue !== previousModel) {
+                const model = this.availableModels.find((m) => m.model === widgetValue);
+                this.$target[0].dataset.fieldNames = model ? model.default_fields : '';
             }
             this.rerender = true;
             await this.updateUI();
