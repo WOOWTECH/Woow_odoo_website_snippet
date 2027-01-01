@@ -663,6 +663,12 @@ sentence; the website editor also shows what can be done about it.
 | Wrong settings, server error | This content cannot be shown right now. |
 | Still loading, script blocked | Loading data… If nothing appears, please reload the page. |
 
+Blocks with Home Assistant data show "Data may be outdated, last updated …"
+when an instance is not connected or has sent nothing for an hour. Its status
+in a table then reads "Connected (data may be outdated)". From version
+18.0.7.14, odoo_ha_addon itself decides what is outdated (5 minutes by default,
+configurable); the hour is for older versions.
+
 Samples that Dynamic Content shows in the editor while no record is found are
 marked "Example"; they are never shown to visitors.
 
@@ -973,7 +979,9 @@ Returns paginated table data for the Data Table snippet.
 
 `hidden_columns` lists the requested fields that are left out. All three data
 endpoints return `empty`: `false`, or the reason why there is nothing to show
-(`no_instance`, `no_entity_group` or `no_data`).
+(`no_instance`, `no_entity_group` or `no_data`), and `stale`: `false`, or
+`{"updated": "01/02/2027 04:30:00"}` for Home Assistant data that may be
+outdated (`updated` is `false` when the time is not known).
 
 ---
 

@@ -619,6 +619,8 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 | 設定不正確、伺服器錯誤 | 目前無法顯示這項內容。 |
 | 載入中、程式沒有執行 | 資料載入中…若一直沒有出現，請重新整理頁面。 |
 
+Home Assistant 沒有連線，或超過一小時沒有送來資料時，區塊下方會顯示「資料可能過期，最後更新於 …」，表格裡的連線狀態也會顯示「已連線（資料可能過期）」。odoo_ha_addon 18.0.7.14 起由該模組判斷新舊（預設 5 分鐘，可設定）；一小時是較舊版本的判斷方式。
+
 動態內容在編輯器裡找不到記錄時會顯示範例，並標上「示意」；訪客看不到範例。
 
 ### 片段過濾器記錄（後台）
@@ -871,7 +873,7 @@ POST /woow_snippet/data_table
 }
 ```
 
-`hidden_columns` 列出略過的欄位。三個資料端點都會回傳 `empty`：`false`，或沒有資料可顯示的原因（`no_instance`、`no_entity_group`、`no_data`）。
+`hidden_columns` 列出略過的欄位。三個資料端點都會回傳 `empty`：`false`，或沒有資料可顯示的原因（`no_instance`、`no_entity_group`、`no_data`）；以及 `stale`：`false`，或 Home Assistant 資料可能過期時的 `{"updated": "…"}`（不知道時間時 `updated` 為 `false`）。
 
 ---
 

@@ -10,3 +10,5 @@ from . import test_empty_results
 from . import test_shipped_pages
 from . import test_editor_inputs
 from . import test_stat_breakdown
+from . import test_stale_data
+from . import test_page_language

@@ -2,7 +2,7 @@
 import publicWidget from "@web/legacy/js/public/public_widget";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
-import { describeEmpty, describeError, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { describeEmpty, describeError, describeStale, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice } from "@woow_snippet_builder/snippets/woow_snippet_access";
 import { clearRenderedContent, startAutoRefresh, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
 import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 import { loadJS } from "@web/core/assets";
@@ -176,7 +176,12 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
         container.style.height = height + 'px';
 
         this._destroyChart();
-        container.innerHTML = '<canvas></canvas>';
+        container.innerHTML = `
+            <div class="d-flex flex-column h-100">
+                <div class="position-relative flex-grow-1" style="min-height:0;"><canvas></canvas></div>
+                <div class="woow_stale text-center text-danger small"></div>
+            </div>`;
+        container.querySelector('.woow_stale').textContent = describeStale(result.stale);
         const canvas = container.querySelector('canvas');
         const ctx = canvas.getContext('2d');
         const chartType = result.chart_type || 'bar';

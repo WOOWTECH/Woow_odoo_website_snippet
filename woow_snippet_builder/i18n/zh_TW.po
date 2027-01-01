@@ -35,6 +35,12 @@ msgid "%(start)s–%(end)s of %(total)s"
 msgstr "第 %(start)s–%(end)s 筆，共 %(total)s 筆"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
+msgid "%(status)s (data may be outdated)"
+msgstr "%(status)s（資料可能過期）"
+
+#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
 msgid "... (%s pages)"
@@ -292,6 +298,18 @@ msgstr "資料來源"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.woow_snippets_list
 msgid "Data Table"
 msgstr "資料表格"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "Data may be outdated, last updated %s"
+msgstr "資料可能過期，最後更新於 %s"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "Data may be outdated, the time of the last update is not known"
+msgstr "資料可能過期，最後更新時間不明"
 
 #. module: woow_snippet_builder
 #. odoo-python

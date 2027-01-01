@@ -36,7 +36,7 @@ const session = { is_website_user: true };
 const accessSrc = strip(fs.readFileSync(path.join(dir, 'woow_snippet_access.js'), 'utf8'));
 const _t = (s) => s;
 const access = new Function('session', '_t',
-  `${accessSrc}; return { describeEmpty, describeError, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice };`,
+  `${accessSrc}; return { describeEmpty, describeError, describeStale, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice };`,
 )(session, _t);
 
 const rendering = new Function(`${strip(fs.readFileSync(path.join(dir, 'woow_snippet_content.js'), 'utf8'))}; return { clearRenderedContent, updateWidget };`)();
@@ -121,6 +121,12 @@ for (const [name, conf] of Object.entries(widgets)) {
   check((content.text + content.innerHTML).includes('entity group'),
     `${name}: the website editor says what to do about it`);
 }
+
+// data that may be old
+check(access.describeStale(false) === '' && access.describeStale(undefined) === '',
+  'describeStale: nothing while the data is current');
+check(access.describeStale({ updated: '01/02/2027 04:30:00' }).startsWith('Data may be outdated, last updated')
+  && access.describeStale({ updated: false }).includes('not known'), 'describeStale: may be outdated');
 
 // (5) refused requests: the server's explanation is for the editor only, and
 // core's generic text or the address of a route for nobody

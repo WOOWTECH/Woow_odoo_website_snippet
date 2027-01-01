@@ -13,7 +13,7 @@ from ..tools.snippet_guard import (
     check_field, is_sensitive, is_text, parse_domain, to_float, to_int,
 )
 from ..tools.snippet_labels import datetime_label, group_key, group_label, selection_label
-from ..tools.snippet_status import empty_reason
+from ..tools.snippet_status import empty_reason, stale_instances, stale_notice
 
 _logger = logging.getLogger(__name__)
 
@@ -266,6 +266,7 @@ class WoowSnippetController(http.Controller):
             'sub_type': sub_type,
             'breakdown': breakdown,
             'empty': empty,
+            'stale': stale_notice(request.env, model_name),
         }
         if sub_type == 'progress':
             result['target'] = target_value
@@ -358,6 +359,7 @@ class WoowSnippetController(http.Controller):
                 'chart_type': chart_type,
                 'gauge_max': gauge_max,
                 'empty': not labels and empty_reason(request.env, model_name),
+                'stale': stale_notice(request.env, model_name),
             }
 
         # Single series
@@ -377,6 +379,7 @@ class WoowSnippetController(http.Controller):
             'chart_type': chart_type,
             'gauge_max': gauge_max,
             'empty': not labels and empty_reason(request.env, model_name),
+            'stale': stale_notice(request.env, model_name),
         }
 
     @http.route('/woow_snippet/data_table', type='json', auth='user',
@@ -455,6 +458,13 @@ class WoowSnippetController(http.Controller):
             for fname in valid_fields:
                 row[fname] = self._display_value(rec, fname)
             rows.append(row)
+        if model_name == 'ha.instance' and 'websocket_status' in valid_fields:
+            # An open connection alone does not mean that data arrives.
+            stale = stale_instances(records)
+            for record, row in zip(records, rows):
+                if record.id in stale and record.websocket_status == 'connected':
+                    row['websocket_status'] = _(
+                        '%(status)s (data may be outdated)', status=row['websocket_status'])
 
         return {
             'columns': columns,
@@ -465,6 +475,7 @@ class WoowSnippetController(http.Controller):
             'hidden_columns': hidden_columns,
             'empty': not total and not search_term
                      and empty_reason(request.env, model_name),
+            'stale': stale_notice(request.env, model_name),
         }
 
     def _display_value(self, record, fname):

@@ -81,6 +81,21 @@ export function describeEmpty(reason) {
 }
 
 /**
+ * Sentence for data that may be old (``stale`` of the data routes).
+ *
+ * @param {{updated: string|false}|false} [stale]
+ * @returns {string} empty while the data is current
+ */
+export function describeStale(stale) {
+    if (!stale) {
+        return "";
+    }
+    return stale.updated
+        ? _t("Data may be outdated, last updated %s", stale.updated)
+        : _t("Data may be outdated, the time of the last update is not known");
+}
+
+/**
  * Replace the content of ``el`` with a message, below the title of the block.
  * Built with DOM APIs only (no HTML parsing of any value).
  *

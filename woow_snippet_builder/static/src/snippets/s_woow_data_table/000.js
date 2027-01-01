@@ -2,7 +2,7 @@
 import publicWidget from "@web/legacy/js/public/public_widget";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
-import { describeEmpty, describeError, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { describeEmpty, describeError, describeStale, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice } from "@woow_snippet_builder/snippets/woow_snippet_access";
 import { clearRenderedContent, startAutoRefresh, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
 import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 
@@ -282,6 +282,11 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
         html += `<div class="text-muted small text-center">
             ${this._escapeHtml(countText)}
         </div>`;
+
+        const staleText = describeStale(result.stale);
+        if (staleText) {
+            html += `<div class="woow_stale text-center text-danger small">${this._escapeHtml(staleText)}</div>`;
+        }
 
         el.innerHTML = html;
     },

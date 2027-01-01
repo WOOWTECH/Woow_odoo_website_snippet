@@ -85,8 +85,8 @@ let chart;
 const configs = [];
 const canvas = { getContext: () => ({}) };
 const registry = { registry: {}, Widget: { extend(o) { chart = o; return o; } } };
-new Function('publicWidget', 'Chart', 'displayTitle', read('s_woow_chart', '000.js'))(
-  registry, class { constructor(ctx, config) { configs.push(config); } destroy() {} }, () => '');
+new Function('publicWidget', 'Chart', 'displayTitle', 'describeStale', read('s_woow_chart', '000.js'))(
+  registry, class { constructor(ctx, config) { configs.push(config); } destroy() {} }, () => '', () => '');
 const legend = (chartType, showLegend, series = 1) => {
   const container = { style: {}, querySelector: () => canvas };
   Object.assign(Object.create(chart), { el: { dataset: { showLegend }, querySelector: () => container } })._drawChart({
