@@ -29,6 +29,12 @@ registerWebsitePreviewTour("woow_snippet_pickers", {
         trigger: `${columns} we-select.o_we_add_list_item we-toggler`,
         run: "click",
     }, {
+        // Leaving the input stored the title, after which the panel is updated
+        // and the list built anew: nothing on the page tells when it is done.
+        content: "The list stays open when the panel is updated",
+        trigger: `${table}[data-title="Typed title"]`,
+        run: () => new Promise((resolve) => setTimeout(resolve, 1000)),
+    }, {
         content: "Add a column",
         trigger: `${columns} we-button[data-add-option="is_published"]`,
         run: "click",

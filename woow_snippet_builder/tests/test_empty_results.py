@@ -58,7 +58,8 @@ class TestEmptyResults(WoowSnippetHttpCase):
         """Not the same as a refused or a failed request."""
         self.patch(WoowSnippetController, '_get_allowed_models',
                    lambda controller: {'website.page', 'woowsec.model'})
-        self._login('base.group_user')
+        # only a designer can read website.page when no other app is installed
+        self._login('base.group_user,website.group_website_designer')
         self.assertEqual(self._reasons('woowsec.model'), ['no_module'] * 4)
         self.assertEqual(self._reasons('website.page'), [False] * 4)
         for model in ('woowsec.other', 'res.users', False, ['website.page']):

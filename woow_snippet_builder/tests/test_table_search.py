@@ -49,5 +49,7 @@ class TestTableSearch(WoowSnippetHttpCase):
                 </div></t></t>'''})
         self.env['website.page'].create({
             'url': '/woowsec-search', 'view_id': view.id, 'website_id': website.id, 'is_published': True})
-        new_test_user(self.env, login='woowsec_search', lang='en_US', groups='base.group_user')
+        # only a designer can read website.page when no other app is installed
+        new_test_user(self.env, login='woowsec_search', lang='en_US',
+                      groups='base.group_user,website.group_website_designer')
         self.browser_js('/woowsec-search', TYPE_WHILE_LOADING, login='woowsec_search')

@@ -167,13 +167,18 @@ def _marked(column, markers=_MARKERS):
                [f'%{marker}%' for marker in markers])
 
 
-def _clean_column(cr, table, column, is_json, clean=strip_rendered_content, markers=_MARKERS):
+def _clean_column(cr, table, column, is_json, clean=None, markers=_MARKERS):
     """Clean one column; returns the number of changed and of failed records."""
+    clean = clean or strip_rendered_content
     where = _marked(column, markers)
     if (table, column) == ('ir_ui_view', 'arch_db'):
-        # The untouched views of this module hold a preview, never data.
-        where = SQL("%s AND NOT (COALESCE(arch_fs, '') LIKE %s AND arch_updated IS NOT TRUE)",
-                    where, 'woow_snippet_builder/%')
+        # The untouched views of this module hold a preview, never data.  A
+        # copy of a view does hold data: it also keeps the name of the file
+        # (``arch_fs``), but has no external identifier.
+        where = SQL("""%s AND NOT (arch_updated IS NOT TRUE AND id IN (
+                           SELECT res_id FROM ir_model_data
+                            WHERE model = 'ir.ui.view' AND module = 'woow_snippet_builder'))""",
+                    where)
     table_sql, column_sql = SQL.identifier(table), SQL.identifier(column)
     cr.execute(SQL('SELECT id FROM %s WHERE %s ORDER BY id', table_sql, where))
     changed = failed = 0

@@ -9,7 +9,7 @@ from odoo.tools.misc import file_open, file_path
 
 from odoo.addons.woow_snippet_builder.tools import snippet_shipped
 from odoo.addons.woow_snippet_builder.tools.snippet_shipped import (
-    _AREA_CORRECTIONS, _CORRECTIONS, clear_default_targets, correct_shipped_widgets,
+    _AREA_CORRECTIONS, _CORRECTIONS, _TABLE_CORRECTIONS, clear_default_targets, correct_shipped_widgets,
     correct_stored_pages,
 )
 
@@ -24,6 +24,8 @@ OLD = [old for old, _new in _CORRECTIONS]
 NEW = [{**old, **new} for old, new in _CORRECTIONS]
 OLD_AREA = [old for old, _new in _AREA_CORRECTIONS]
 NEW_AREA = [{**old, **new} for old, new in _AREA_CORRECTIONS]
+OLD_TABLE = [old for old, _new in _TABLE_CORRECTIONS]
+NEW_TABLE = [{**old, **new} for old, new in _TABLE_CORRECTIONS]
 
 
 @tagged('post_install', '-at_install', 'woow_snippet_builder')
@@ -60,8 +62,15 @@ class TestShippedPages(TransactionCase):
                     self.assertIn('display_area_id', names)
                     self.assertNotIn('area_id', names)
 
+    def test_table_of_the_instances(self):
+        with file_open('woow_snippet_builder/views/ha_dashboard.xml', 'rb') as xml_file:
+            shipped = {el.get('data-title'): dict(el.attrib) for el in
+                       etree.parse(xml_file).iterfind('.//section[@data-model-name]')}
+        [new] = NEW_TABLE
+        self.assertEqual(new, {name: shipped[new['data-title']][name] for name in new})
+
     def test_only_untouched_widgets_are_corrected(self):
-        for old, new in zip(OLD + OLD_AREA, NEW + NEW_AREA):
+        for old, new in zip(OLD + OLD_AREA + OLD_TABLE, NEW + NEW_AREA + NEW_TABLE):
             with self.subTest(title=old['data-title']):
                 self.assertEqual(correct_shipped_widgets(widget(old)), widget(new))
                 self.assertEqual(correct_shipped_widgets(widget(new)), widget(new))
@@ -94,7 +103,7 @@ class TestShippedPages(TransactionCase):
         script.migrate(self.env.cr, version)
 
     def test_stored_pages(self):
-        old, new = OLD + OLD_AREA, NEW + NEW_AREA
+        old, new = OLD + OLD_AREA + OLD_TABLE, NEW + NEW_AREA + NEW_TABLE
         own = {**OLD[0], 'data-title': 'My own labels'}
         page = '<t t-name="x"><p>%s</p>' + widget(own) + '{}</t>'
         before = page.replace('{}', ''.join(map(widget, old)))
@@ -160,3 +169,46 @@ class TestShippedPages(TransactionCase):
         self._migrate('18.0.2.0.4')
         self.env.cr.execute('SELECT website_description::text FROM res_partner WHERE id = %s', [partner.id])
         self.assertNotIn('100', self.env.cr.fetchone()[0])
+
+    def test_copies_of_the_website(self):
+        """A website gets its own copy of the page when it is changed there: by
+        its settings (the copy still counts as not modified) or in the editor
+        (attributes in another order, and more of them)."""
+        shipped = self.env.ref('woow_snippet_builder.ha_dashboard_page')
+        old, new = OLD + OLD_AREA + OLD_TABLE, NEW + NEW_AREA + NEW_TABLE
+        before = ''.join(widget(dict(reversed(values.items())), 'data-name="Block" data-anchor="true"')
+                         for values in old)
+        copies = []
+        for in_editor in (False, True):
+            website = self.env['website'].create({'name': 'WoowSec copy'})
+            view = shipped.with_context(website_id=website.id)
+            if in_editor:
+                view.save(f'<div id="wrap" class="oe_structure oe_empty">{before}</div>',
+                          xpath='/t[1]/t[1]/div[1]')
+            else:
+                view.write({'name': 'WoowSec settings'})
+            copy = self.env['ir.ui.view'].search([
+                ('key', '=', shipped.key), ('website_id', '=', website.id)])
+            self.assertTrue(copy.arch_fs.startswith('woow_snippet_builder/'))
+            self.assertEqual(copy.arch_updated, in_editor)
+            if not in_editor:
+                copy.flush_recordset()
+                self.env.cr.execute('UPDATE ir_ui_view SET arch_db = %s WHERE id = %s', [
+                    Json({'en_US': f'<t t-name="x"><div>{before}</div></t>'}), copy.id])
+                copy.invalidate_recordset()
+            copies.append(copy)
+        shipped_arch = shipped.arch_db
+        self._migrate('18.0.2.0.2')
+        for copy in copies:
+            with self.subTest(arch_updated=copy.arch_updated):
+                widgets = {el.get('data-title'): el.attrib for el in
+                           etree.fromstring(copy.arch_db).iterfind('.//section[@data-model-name]')}
+                self.assertEqual(len(widgets), len(new))
+                for values in new:
+                    stored = widgets[values['data-title']]
+                    expected = {**values, **({'data-target-value': ''}
+                                             if values.get('data-target-value') == '100' else {})}
+                    self.assertEqual({name: stored[name] for name in expected}, expected)
+                    self.assertEqual(stored['data-anchor'], 'true')
+        self.assertEqual(shipped.arch_db, shipped_arch)
+        self.assertEqual(correct_stored_pages(self.env), 0)

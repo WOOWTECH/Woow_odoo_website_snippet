@@ -6,7 +6,8 @@ record is displayed, which the database cannot do, and never showed anything.
 They are corrected in the copies when their whole configuration is still the
 one that was shipped; a widget with any change of its own is left alone.
 So are four widgets that showed the area set on an entity, which most entities
-take from their device.
+take from their device, and the table of the instances, which listed a column
+that is not shown any more.
 """
 import logging
 
@@ -85,6 +86,15 @@ _AREA_CORRECTIONS = (
                   'entity_id,name,entity_state,area_id,last_changed'),
 )
 
+# The table of the instances, shipped up to 18.0.2.0.4.
+_TABLE_CORRECTIONS = (
+    ({'data-snippet': 's_woow_data_table', 'data-model-name': 'ha.instance',
+      'data-field-names': 'name,api_url,area_count,entity_count,last_sync_date,websocket_status',
+      'data-domain': '[]', 'data-page-size': '10', 'data-searchable': '1', 'data-sortable': '1',
+      'data-title': 'HA Instance List', 'data-refresh-interval': '60'},
+     {'data-field-names': 'name,area_count,entity_count,last_sync_date,websocket_status'}),
+)
+
 
 def correct_shipped_widgets(markup):
     """Return ``markup`` with the widgets described above corrected.  Only the
@@ -94,7 +104,7 @@ def correct_shipped_widgets(markup):
             return tag[0]
         attributes = {match[1]: (match[2] or '')[1:-1]
                       for match in _ATTRIBUTE.finditer(tag['attrs'])}
-        for old, new in _CORRECTIONS + _AREA_CORRECTIONS:
+        for old, new in _CORRECTIONS + _AREA_CORRECTIONS + _TABLE_CORRECTIONS:
             if all(attributes.get(name) == value for name, value in old.items()):
                 return _ATTRIBUTE.sub(
                     lambda match: f'{match[1]}="{new[match[1]]}"' if match[1] in new else match[0],

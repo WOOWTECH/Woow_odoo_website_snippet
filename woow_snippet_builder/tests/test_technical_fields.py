@@ -65,6 +65,24 @@ class TestTechnicalFields(WoowSnippetHttpCase):
                     '/woow_snippet/data_table', model_name=model, field_names=name))
                 self.assertEqual((table['columns'], table['rows']), ([], []))
 
+    def test_tables_of_older_versions(self):
+        """Also for a reader who may not see the field in the backend."""
+        if 'ha.instance' not in self.env:
+            self.skipTest('odoo_ha_addon is not installed')
+        new_test_user(self.env, login='woowsec_reader', groups='base.group_user,odoo_ha_addon.group_ha_user')
+        for login in ('woowsec_technical', 'woowsec_reader'):
+            self.authenticate(login, login)
+            for model, names, hidden in (
+                ('ha.instance', 'name,api_url,area_count,entity_count,last_sync_date,websocket_status', ['api_url']),
+                ('ha.entity', 'access_token,name,attributes_str', ['access_token', 'attributes_str']),
+            ):
+                with self.subTest(login=login, model=model):
+                    table = self.assertResult(self._rpc(
+                        '/woow_snippet/data_table', model_name=model, field_names=names))
+                    self.assertEqual([column['name'] for column in table['columns']],
+                                     [name for name in names.split(',') if name not in hidden])
+                    self.assertEqual(table['hidden_columns'], hidden)
+
     def test_not_usable_otherwise(self):
         for model, name in self._cases():
             if not self.env[model]._fields[name].store:

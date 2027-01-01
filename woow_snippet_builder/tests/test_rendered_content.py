@@ -183,6 +183,18 @@ class TestStoredContent(TransactionCase):
         self.assertEqual(self._read(partner, 'comment'), EMPTY_PAGE + '<p>not closed')
         self.assertEqual(clean_stored_content(self.env), {})
 
+    def test_copy_of_a_shipped_view_is_cleaned(self):
+        """A copy keeps the file name of the shipped view, which is left alone."""
+        shipped = self.env.ref('woow_snippet_builder.ha_dashboard_page')
+        copy = shipped.copy({'website_id': self.env['website'].create({'name': 'WoowSec'}).id})
+        self.assertTrue(copy.arch_fs.startswith('woow_snippet_builder/'))
+        self.assertFalse(copy.arch_updated)
+        for view in (shipped, copy):
+            self._write(view, 'arch_db', {'en_US': RENDERED_PAGE})
+        clean_stored_content(self.env)
+        self.assertEqual(self._read(copy, 'arch_db'), {'en_US': EMPTY_PAGE})
+        self.assertEqual(self._read(shipped, 'arch_db'), {'en_US': RENDERED_PAGE})
+
     def test_failure_does_not_stop_the_upgrade(self):
         view = self._create_view(EMPTY_PAGE)
         self._write(view, 'arch_prev', RENDERED_PAGE)

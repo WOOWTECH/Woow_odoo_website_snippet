@@ -118,7 +118,15 @@ options.registry.woow_data_table = options.Class.extend(WoowBlockOptionMixin, {
             await this._rerenderXML();
             return;
         }
+        // The list of columns is built anew.  A click on "Add Column" also
+        // leaves the input used before, whose change ends up here: the menu
+        // that was just opened stays open.
+        const toggler = '[data-name="columns_opt"] .o_we_add_list_item we-toggler';
+        const isOpen = this.$el[0].querySelector(toggler)?.classList.contains('active');
         await this._super(...arguments);
+        if (isOpen) {
+            this.$el[0].querySelector(toggler)?.classList.add('active');
+        }
     },
 
     /**
