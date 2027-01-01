@@ -2,6 +2,7 @@
 import options from "@web_editor/js/editor/snippets.options";
 import { rpc } from "@web/core/network/rpc";
 import { clearRenderedContent } from "@woow_snippet_builder/snippets/woow_snippet_content";
+import { WoowBlockOptionMixin } from "@woow_snippet_builder/snippets/woow_snippet_options";
 
 /**
  * Editor options for the WoOW Stat Card snippet.
@@ -10,7 +11,7 @@ import { clearRenderedContent } from "@woow_snippet_builder/snippets/woow_snippe
  * /woow_snippet/available_models and /woow_snippet/model_fields endpoints.
  * Implements conditional visibility for style-dependent fields.
  */
-options.registry.woow_stat = options.Class.extend({
+options.registry.woow_stat = options.Class.extend(WoowBlockOptionMixin, {
 
     /**
      * Fetch available models before the option panel renders.
@@ -36,6 +37,10 @@ options.registry.woow_stat = options.Class.extend({
     async selectDataAttribute(previewMode, widgetValue, params) {
         const previousModel = this.$target[0].dataset.modelName;
         await this._super(...arguments);
+        if (params.attributeName === 'title') {
+            await this._refreshTitle(previewMode);
+            return;
+        }
         if (params.attributeName === 'modelName' && !previewMode) {
             if (widgetValue !== previousModel) {
                 // The fields and the filter belong to the previous model.
@@ -56,7 +61,7 @@ options.registry.woow_stat = options.Class.extend({
         }
         if (['operation', 'statField', 'groupBy', 'subType', 'targetValue',
              'previousValue', 'thresholdWarning', 'thresholdDanger',
-             'domain', 'title', 'refreshInterval'].includes(params.attributeName)) {
+             'domain', 'refreshInterval'].includes(params.attributeName)) {
             await this._refreshPublicWidgets();
         }
     },
@@ -74,6 +79,9 @@ options.registry.woow_stat = options.Class.extend({
      * Hide the "Field" select when operation is "count" (no field needed).
      */
     _computeWidgetVisibility(widgetName) {
+        if (this._isWaitingForModel(widgetName)) {
+            return false;
+        }
         if (widgetName === 'field_opt') {
             const operation = this.$target[0].dataset.operation || 'count';
             return operation !== 'count';

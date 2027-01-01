@@ -629,11 +629,14 @@ Click the snippet on the page to open the **CUSTOMIZE** panel on the right. Each
 | Option | Description |
 |:-------|:------------|
 | **Model** | Select from 28 whitelisted models |
-| **Fields** | Comma-separated field names (filled in with a selection made for the model when it is chosen). Columns that cannot be shown on a website are left out of the table |
+| **Columns** | Chosen from a list, dragged into order (filled in with a selection made for the model when it is chosen). Columns that cannot be shown on a website are left out of the table |
 | **Page Size** | `10`, `25`, `50`, or `100` rows per page |
 | **Searchable** | Enable / disable the search bar |
 | **Sortable** | Enable / disable column header sorting |
-| **Domain** | Optional Odoo domain filter |
+| **Domain** | Optional Odoo domain filter, typed or built with **Choose Filter…** (also in the Stat Card and the Chart) |
+
+A table of Home Assistant entities starts with the name, current value, unit,
+status, area and time of the last change.
 
 <p align="center">
   <img src="docs/screenshots/showcase_data_table.png" alt="Data Table configured with res.partner model -- showing Name, Email, City columns with search and pagination" width="720"/>

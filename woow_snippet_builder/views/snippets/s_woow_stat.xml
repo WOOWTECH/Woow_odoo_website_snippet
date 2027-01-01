@@ -32,8 +32,7 @@
               inherit_id="website.snippet_options">
         <xpath expr="." position="inside">
             <div data-js="woow_stat"
-                 data-selector=".s_woow_stat"
-                 data-no-preview="true">
+                 data-selector=".s_woow_stat">
 
                 <!-- ═══ Data Source ═══ -->
                 <we-title>Data Source</we-title>
@@ -65,6 +64,10 @@
                            data-no-preview="true">
                     <we-button data-select-data-attribute="">None</we-button>
                 </we-select>
+                <we-button data-name="filter_opt"
+                           data-edit-filter="true"
+                           data-no-preview="true"
+                           class="o_we_bg_brand_primary">Choose Filter…</we-button>
                 <we-input string="Filter (Domain)"
                           data-select-data-attribute=""
                           data-attribute-name="domain"
@@ -76,7 +79,6 @@
                 <we-input string="Title"
                           data-select-data-attribute=""
                           data-attribute-name="title"
-                          data-no-preview="true"
                           placeholder="e.g. Total Sales"/>
                 <we-select string="Style"
                            data-name="sub_type_opt"

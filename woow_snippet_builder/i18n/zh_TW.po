@@ -90,6 +90,12 @@ msgstr "600px"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/options.js:0
+msgid "Add Column"
+msgstr "新增欄位"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
 msgid "Add a Home Assistant instance in the Home Assistant app of Odoo."
 msgstr "請到 Odoo 的 Home Assistant 應用程式新增 HA 連線。"
@@ -210,6 +216,13 @@ msgid "Chart Type"
 msgstr "圖表類型"
 
 #. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
+msgid "Choose Filter…"
+msgstr "選擇篩選條件…"
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
 msgid "Column A (example)"
 msgstr "欄位 A（示意）"
@@ -223,6 +236,11 @@ msgstr "欄位 B（示意）"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
 msgid "Column C (example)"
 msgstr "欄位 C（示意）"
+
+#. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
+msgid "Column Names"
+msgstr "欄位技術名稱"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
@@ -281,6 +299,12 @@ msgstr "不重複筆數"
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "Count of %s"
 msgstr "%s的數量"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Current value"
+msgstr "目前數值"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -581,6 +605,12 @@ msgid "Field %(field)s is restricted and cannot be used"
 msgstr "欄位 %(field)s 有權限限制，不能使用"
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_options.js:0
+msgid "Filter"
+msgstr "篩選"
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -805,6 +835,12 @@ msgid "Labels"
 msgstr "標籤"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Last change"
+msgstr "最後變動"
+
+#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
 msgid "Light History"
@@ -831,6 +867,12 @@ msgstr "%s的最大值"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Maximum"
 msgstr "最大值"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "May be outdated"
+msgstr "可能過期"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
@@ -907,6 +949,12 @@ msgstr "找不到記錄"
 
 #. module: woow_snippet_builder
 #. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "No value yet"
+msgstr "尚無數值"
+
+#. module: woow_snippet_builder
+#. odoo-python
 #: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -920,11 +968,31 @@ msgid "Numeric fields need numeric values"
 msgstr "數值欄位只能用數值"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Off"
 msgstr "關閉"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Offline"
+msgstr "離線"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "On"
+msgstr "開啟"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Online"
+msgstr "在線"
 
 #. module: woow_snippet_builder
 #. odoo-python
@@ -1081,6 +1149,12 @@ msgid "Stat Card"
 msgstr "統計卡片"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Status"
+msgstr "狀態"
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Style"
 msgstr "樣式"
@@ -1222,6 +1296,12 @@ msgstr "群組內的實體總數"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Trend (Delta)"
 msgstr "趨勢（差異）"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Unit"
+msgstr "單位"
 
 #. module: woow_snippet_builder
 #. odoo-python

@@ -303,7 +303,7 @@
                 <section class="s_woow_data_table pt16 pb16"
                          data-snippet="s_woow_data_table"
                          data-model-name="ha.entity"
-                         data-field-names="entity_id,name,domain,entity_state,area_id,device_id,last_changed"
+                         data-field-names="name,entity_state,woow_unit,woow_status,area_id,device_id,last_changed"
                          data-domain="[]" data-page-size="10"
                          data-searchable="1" data-sortable="1"
                          data-title="Entity List" data-refresh-interval="60">
@@ -314,7 +314,7 @@
                 <section class="s_woow_data_table pt8 pb16"
                          data-snippet="s_woow_data_table"
                          data-model-name="ha.entity"
-                         data-field-names="entity_id,name,entity_state,area_id,last_changed"
+                         data-field-names="name,entity_state,woow_unit,woow_status,area_id,last_changed"
                          data-domain="[('domain','=','sensor')]" data-page-size="10"
                          data-searchable="1" data-sortable="1"
                          data-title="Sensor Entities" data-refresh-interval="60">

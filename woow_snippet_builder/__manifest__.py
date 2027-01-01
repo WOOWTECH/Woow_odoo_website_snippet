@@ -51,6 +51,7 @@ navigation required.
         ],
         'website.assets_wysiwyg': [
             'woow_snippet_builder/static/src/snippets/woow_snippet_content.js',
+            'woow_snippet_builder/static/src/snippets/woow_snippet_options.js',
             'woow_snippet_builder/static/src/snippets/s_woow_dynamic_content/options.js',
             'woow_snippet_builder/static/src/snippets/s_woow_stat/options.js',
             'woow_snippet_builder/static/src/snippets/s_woow_chart/options.js',

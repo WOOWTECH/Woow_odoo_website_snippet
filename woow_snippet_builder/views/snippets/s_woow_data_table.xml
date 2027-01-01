@@ -35,8 +35,7 @@
               inherit_id="website.snippet_options">
         <xpath expr="." position="inside">
             <div data-js="woow_data_table"
-                 data-selector=".s_woow_data_table"
-                 data-no-preview="true">
+                 data-selector=".s_woow_data_table">
 
                 <!-- ═══ Data Source ═══ -->
                 <we-title>Data Source</we-title>
@@ -46,12 +45,16 @@
                            data-no-preview="true">
                     <we-button data-select-data-attribute="">— Select Model —</we-button>
                 </we-select>
-                <we-input string="Columns"
-                          data-select-data-attribute=""
-                          data-name="fields_opt"
-                          data-attribute-name="fieldNames"
-                          data-no-preview="true"
-                          placeholder="name, email, city"/>
+                <we-list string="Columns"
+                         data-name="columns_opt"
+                         data-select-columns=""
+                         data-not-editable="true"
+                         data-allow-empty="true"
+                         data-no-preview="true"/>
+                <we-button data-name="filter_opt"
+                           data-edit-filter="true"
+                           data-no-preview="true"
+                           class="o_we_bg_brand_primary">Choose Filter…</we-button>
                 <we-input string="Filter (Domain)"
                           data-select-data-attribute=""
                           data-attribute-name="domain"
@@ -63,7 +66,6 @@
                 <we-input string="Title"
                           data-select-data-attribute=""
                           data-attribute-name="title"
-                          data-no-preview="true"
                           placeholder="e.g. Customer List"/>
                 <we-select string="Page Size"
                            data-attribute-name="pageSize"
@@ -88,6 +90,12 @@
 
                 <!-- ═══ Advanced ═══ -->
                 <we-title>Advanced</we-title>
+                <we-input string="Column Names"
+                          data-select-data-attribute=""
+                          data-name="fields_opt"
+                          data-attribute-name="fieldNames"
+                          data-no-preview="true"
+                          placeholder="name, email, city"/>
                 <we-select string="Auto Refresh"
                            data-attribute-name="refreshInterval"
                            data-no-preview="true">

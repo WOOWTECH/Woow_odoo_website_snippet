@@ -12,6 +12,7 @@ from ..tools.snippet_guard import (
     GROUPABLE_TYPES, MINMAX_TYPES, NUMERIC_TYPES, BLOCKED_TYPES,
     check_field, is_sensitive, is_text, parse_domain, to_float, to_int,
 )
+from ..tools.snippet_columns import column_label, computed_columns, state_text
 from ..tools.snippet_labels import datetime_label, group_key, group_label, selection_label
 from ..tools.snippet_status import empty_reason, stale_instances, stale_notice
 
@@ -60,11 +61,14 @@ _DEFAULT_TABLE_FIELDS = {
     'ha.instance': 'name,entity_count,area_count,last_sync_date,websocket_status',
     'ha.area': 'name,entity_count,floor_id',
     'ha.device': 'name,manufacturer,model,area_id',
-    'ha.entity': 'name,entity_id,entity_state,area_id,last_changed',
+    'ha.entity': 'name,entity_state,woow_unit,woow_status,area_id,last_changed',
     'ha.entity.history': 'entity_name,entity_state,last_changed',
     'ha.entity.group': 'name,entity_count,description',
     'ha.label': 'name,device_count,entity_count,area_count',
 }
+
+# Fields of the mail and website mixins, left out of the column picker.
+_NO_COLUMN_PREFIXES = ('message_', 'activity_', 'website_message_', 'website_meta_', 'my_activity_')
 
 _VALID_SORT_ORDERS = {'asc', 'desc'}
 _VALID_OPERATIONS = {'count', 'sum', 'avg', 'min', 'max', 'count_distinct'}
@@ -117,7 +121,8 @@ class WoowSnippetController(http.Controller):
         A model that is not in the list starts with the name of its records."""
         names = [
             name for name in _DEFAULT_TABLE_FIELDS.get(model._name, '').split(',')
-            if name in model._fields and not model._fields[name].groups
+            if name in computed_columns(model)
+            or name in model._fields and not model._fields[name].groups
             and not is_sensitive(model._fields[name])
         ]
         return ','.join(names) or 'display_name'
@@ -161,11 +166,14 @@ class WoowSnippetController(http.Controller):
 
     @http.route('/woow_snippet/model_fields', type='json', auth='user',
                 website=True)
-    def get_model_fields(self, model_name):
+    def get_model_fields(self, model_name, columns=False):
         """Return the fields of *model_name* the data endpoints accept.
 
         Each entry is ``{'name': 'field_name', 'string': 'Field Label',
         'type': 'char'}``.
+
+        With ``columns`` the answer is for the column picker of the Data Table:
+        also what can be shown but not searched, ordered by label.
         """
         self._check_designer()
         self._validate_model(model_name)
@@ -173,7 +181,9 @@ class WoowSnippetController(http.Controller):
         Model = env[model_name]
         result = []
         for fname, field in sorted(Model._fields.items()):
-            if fname.startswith('_') or not field.store or field.groups:
+            if fname.startswith('_') or field.groups or not (field.store or columns):
+                continue
+            if columns and fname.startswith(_NO_COLUMN_PREFIXES):
                 continue
             # Skip relational / binary blobs that are not useful for
             # stat / chart / table display.
@@ -183,9 +193,14 @@ class WoowSnippetController(http.Controller):
                 continue
             result.append({
                 'name': fname,
-                'string': field._description_string(env) or fname,
+                'string': column_label(Model, fname) if columns
+                          else field._description_string(env) or fname,
                 'type': field.type,
             })
+        if columns:
+            result += [{'name': name, 'string': column_label(Model, name), 'type': 'char'}
+                       for name in computed_columns(Model)]
+            result.sort(key=lambda column: column['string'].lower())
         return result
 
     # ------------------------------------------------------------------
@@ -406,7 +421,13 @@ class WoowSnippetController(http.Controller):
         columns = []
         valid_fields = []
         hidden_columns = []
+        computed = computed_columns(Model)
         for fname in dict.fromkeys(fields):
+            if fname in computed:
+                columns.append({'name': fname, 'string': column_label(Model, fname),
+                                'type': 'char', 'sortable': False})
+                valid_fields.append(fname)
+                continue
             if fname in Model._fields and is_sensitive(Model._fields[fname]):
                 hidden_columns.append(fname)
                 continue
@@ -414,7 +435,7 @@ class WoowSnippetController(http.Controller):
                                 purpose=_('column'))
             columns.append({
                 'name': fname,
-                'string': field._description_string(request.env) or fname,
+                'string': column_label(Model, fname),
                 'type': field.type,
                 # x2many fields are stored in another table: no ORDER BY
                 'sortable': bool(field.store and field.column_type),
@@ -431,6 +452,8 @@ class WoowSnippetController(http.Controller):
             search_term = search_term[:_MAX_SEARCH_TERM]
             search_domains = []
             for fname in valid_fields:
+                if fname in computed:
+                    continue
                 field = Model._fields[fname]
                 if field.store and field.type in ('char', 'text', 'html'):
                     search_domains.append([(fname, 'ilike', search_term)])
@@ -452,11 +475,17 @@ class WoowSnippetController(http.Controller):
         records = Model.search(parsed_domain, offset=offset, limit=limit,
                                order=order)
 
+        stale_hosts = stale_instances(records.sudo().ha_instance_id) \
+            if 'woow_status' in computed and 'woow_status' in valid_fields else {}
         rows = []
         for rec in records:
             row = {'id': rec.id}
             for fname in valid_fields:
-                row[fname] = self._display_value(rec, fname)
+                if fname in computed:
+                    row[fname] = computed[fname](
+                        rec, rec.sudo().ha_instance_id.id in stale_hosts)
+                else:
+                    row[fname] = self._display_value(rec, fname)
             rows.append(row)
         if model_name == 'ha.instance' and 'websocket_status' in valid_fields:
             # An open connection alone does not mean that data arrives.
@@ -499,4 +528,8 @@ class WoowSnippetController(http.Controller):
             return _('Yes') if val else _('No')
         if field.type == 'datetime' and val:
             return datetime_label(record.env, val)
+        if fname == 'entity_state' and record._name.startswith('ha.'):
+            return state_text(record.env, val)
+        if field.type == 'float':
+            return round(val, 6)  # no remainder of a computation
         return val

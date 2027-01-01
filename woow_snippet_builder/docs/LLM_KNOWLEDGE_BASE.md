@@ -800,6 +800,7 @@ See Section 7 for complete chart type reference.
 | Target Value | we-input | -- | `targetValue` | -- |
 | Previous Value | we-input | -- | `previousValue` | -- |
 | Domain | we-input | -- | `domain` | -- |
+| Choose Filter… | we-button (`data-edit-filter`) | `filter_opt` | -- (writes `domain`) | -- |
 
 #### 6.2.3 s_woow_chart
 
@@ -835,6 +836,7 @@ See Section 7 for complete chart type reference.
 | Series Field | we-select | `series_field_opt` | `seriesField` | (dynamic from RPC) |
 | Gauge Max | we-input | -- | `gaugeMax` | -- |
 | Domain | we-input | -- | `domain` | -- |
+| Choose Filter… | we-button (`data-edit-filter`) | `filter_opt` | -- (writes `domain`) | -- |
 
 #### 6.2.4 s_woow_data_table
 
@@ -863,11 +865,13 @@ See Section 7 for complete chart type reference.
 | Control | Type | data-name | data-attribute-name | Static values |
 |---------|------|-----------|-------------------|--------------|
 | Model | we-select | `model_opt` | `modelName` | (dynamic from RPC) |
-| Fields | we-input | `fields_opt` | `fieldNames` | -- (placeholder: `name,email,city`) |
+| Columns | we-list (`data-select-columns`) | `columns_opt` | -- (writes `fieldNames`) | (dynamic from RPC `model_fields`, `columns: true`) |
+| Column Names | we-input | `fields_opt` | `fieldNames` | -- (placeholder: `name, email, city`) |
 | Page Size | we-select | -- | `pageSize` | 10, 25, 50, 100 |
 | Searchable | we-select | -- | `searchable` | 1 (Yes), 0 (No) |
 | Sortable | we-select | -- | `sortable` | 1 (Yes), 0 (No) |
 | Domain | we-input | -- | `domain` | -- |
+| Choose Filter… | we-button (`data-edit-filter`) | `filter_opt` | -- (writes `domain`) | -- |
 
 ### 6.3 QWeb Dynamic Filter Templates
 
@@ -1298,7 +1302,7 @@ The data endpoints are `auth='user'` (anonymous visitors get a session-expired e
 | Endpoint | Auth | Parameters | Returns |
 |----------|------|-----------|---------|
 | `/woow_snippet/available_models` | user | (none) | `[{model, name}]` |
-| `/woow_snippet/model_fields` | user | `model_name` | `[{name, string, type}]` |
+| `/woow_snippet/model_fields` | user | `model_name`, `columns` | `[{name, string, type}]` |
 | `/woow_snippet/stat` | user | `model_name, operation, field_name, group_by, domain, sub_type, target_value, threshold_warning, threshold_danger, previous_value` | `{value, model_label, sub_type, breakdown[], ...}` |
 | `/woow_snippet/chart` | user | `model_name, chart_type, label_field, value_field, domain, gauge_max, series_field` | `{labels[], datasets[], chart_type, gauge_max}` |
 | `/woow_snippet/data_table` | user | `model_name, field_names, domain, offset, limit, sort_field, sort_order, search_term` | `{columns[], rows[], total, offset, limit}` |

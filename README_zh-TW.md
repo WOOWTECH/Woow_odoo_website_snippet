@@ -575,11 +575,13 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 | 設定項目 | 必填 | 說明 |
 |----------|------|------|
 | Model（模型）| 是 | 選擇要查詢的資料模型 |
-| Fields（欄位）| 是 | 逗號分隔的技術欄位名稱 |
+| Columns（欄位）| 是 | 從清單新增、移除，拖曳調整順序 |
 | Page Size（每頁筆數）| 否 | 10 / 25 / 50 / 100 |
 | Searchable（可搜尋）| 否 | 是否顯示搜尋框 |
 | Sortable（可排序）| 否 | 是否啟用欄位排序 |
-| Domain（條件）| 否 | Odoo Domain 過濾語法 |
+| Domain（條件）| 否 | 按「選擇篩選條件…」點選，或輸入 Odoo Domain（統計卡片與圖表也有） |
+
+Home Assistant 實體的表格預設顯示名稱、目前數值、單位、狀態、區域與最後變動時間。
 
 <p align="center">
   <img src="docs/screenshots/showcase_data_table.png" alt="資料表格使用 res.partner 模型 — 顯示姓名、電子郵件、城市欄位，含搜尋與分頁功能" width="720"/>

@@ -89,6 +89,12 @@ msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/options.js:0
+msgid "Add Column"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
 msgid "Add a Home Assistant instance in the Home Assistant app of Odoo."
 msgstr ""
@@ -209,6 +215,13 @@ msgid "Chart Type"
 msgstr ""
 
 #. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
+msgid "Choose Filter…"
+msgstr ""
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
 msgid "Column A (example)"
 msgstr ""
@@ -221,6 +234,11 @@ msgstr ""
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
 msgid "Column C (example)"
+msgstr ""
+
+#. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
+msgid "Column Names"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -279,6 +297,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "Count of %s"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Current value"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -580,6 +604,12 @@ msgid "Field %(field)s is restricted and cannot be used"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_options.js:0
+msgid "Filter"
+msgstr ""
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -804,6 +834,12 @@ msgid "Labels"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Last change"
+msgstr ""
+
+#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
 msgid "Light History"
@@ -829,6 +865,12 @@ msgstr ""
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Maximum"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "May be outdated"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -906,6 +948,12 @@ msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "No value yet"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
 #: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -919,10 +967,30 @@ msgid "Numeric fields need numeric values"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Off"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Offline"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "On"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Online"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -1080,6 +1148,12 @@ msgid "Stat Card"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Status"
+msgstr ""
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Style"
 msgstr ""
@@ -1220,6 +1294,12 @@ msgstr ""
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Trend (Delta)"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Unit"
 msgstr ""
 
 #. module: woow_snippet_builder

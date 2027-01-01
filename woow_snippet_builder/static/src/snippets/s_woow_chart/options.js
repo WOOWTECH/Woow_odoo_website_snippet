@@ -2,6 +2,7 @@
 import options from "@web_editor/js/editor/snippets.options";
 import { rpc } from "@web/core/network/rpc";
 import { clearRenderedContent } from "@woow_snippet_builder/snippets/woow_snippet_content";
+import { WoowBlockOptionMixin } from "@woow_snippet_builder/snippets/woow_snippet_options";
 
 /**
  * Editor options for the WoOW Chart snippet.
@@ -10,7 +11,7 @@ import { clearRenderedContent } from "@woow_snippet_builder/snippets/woow_snippe
  * selects from backend RPC endpoints.
  * Implements conditional visibility for chart-type-dependent fields.
  */
-options.registry.woow_chart = options.Class.extend({
+options.registry.woow_chart = options.Class.extend(WoowBlockOptionMixin, {
 
     // Chart types that don't support multi-series
     _singleSeriesTypes: new Set(['pie', 'doughnut', 'gauge', 'funnel', 'polarArea']),
@@ -90,6 +91,9 @@ options.registry.woow_chart = options.Class.extend({
      * Hide Series Field for chart types that don't support multi-series.
      */
     _computeWidgetVisibility(widgetName) {
+        if (this._isWaitingForModel(widgetName)) {
+            return false;
+        }
         if (widgetName === 'series_field_opt') {
             const chartType = this.$target[0].dataset.chartType || 'bar';
             return !this._singleSeriesTypes.has(chartType);
@@ -100,6 +104,10 @@ options.registry.woow_chart = options.Class.extend({
     async selectDataAttribute(previewMode, widgetValue, params) {
         const previousModel = this.$target[0].dataset.modelName;
         await this._super(...arguments);
+        if (params.attributeName === 'title') {
+            await this._refreshTitle(previewMode);
+            return;
+        }
         if (params.attributeName === 'modelName' && !previewMode) {
             if (widgetValue !== previousModel) {
                 // The fields and the filter belong to the previous model.
@@ -125,7 +133,7 @@ options.registry.woow_chart = options.Class.extend({
             await this._refreshPublicWidgets();
         }
         if (['labelField', 'valueField', 'seriesField',
-             'gaugeMax', 'domain', 'title', 'chartHeight',
+             'gaugeMax', 'domain', 'chartHeight',
              'showLegend', 'refreshInterval'].includes(params.attributeName)) {
             await this._refreshPublicWidgets();
         }
