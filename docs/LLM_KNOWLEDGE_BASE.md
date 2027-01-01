@@ -545,7 +545,7 @@ A stored block holds its configuration and an **empty content element**:
 
 - `woow_snippet_content.js`: `clearRenderedContent()` runs in the widgets' `destroy()` and in the options' `cleanForSave()`; `updateWidget()` draws without recording an edition and ignores an answer that arrives after the widget was stopped.
 - `tools/snippet_content.py`: `strip_rendered_content()` is applied by `ir.ui.view` `create()` / `write()` and by `ir.qweb.field.html` `from_html()`.
-- `clean_stored_content(env)` cleans what a database already holds (views in every language, website copies, saved blocks, `arch_prev`, all stored html fields). It runs on the upgrade to 18.0.2.0.4, can be run again from `odoo shell`, and logs numbers only. Editing histories (`html_field_history`) are patches and are not changed; copies outside the database (backups, caches, search engines) are not reachable.
+- `clean_stored_content(env)` cleans what a database already holds (views in every language, website copies, saved blocks, `arch_prev`, all stored html fields). It runs on the upgrades to 18.0.2.0.4 and 18.0.2.0.5, can be run again from `odoo shell`, and logs numbers only. Editing histories (`html_field_history`) are patches and are not changed; copies outside the database (backups, caches, search engines) are not reachable.
 - A new widget that draws into the page must use its own content element and be added to both files.
 
 ### 5.2 Widget: s_woow_dynamic_content (000.js)
