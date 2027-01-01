@@ -110,6 +110,8 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
             return;
         }
 
+        // An answer that arrives after a newer request is out of date.
+        const request = this._request = {};
         try {
             const result = await rpc('/woow_snippet/data_table', {
                 model_name: ds.modelName,
@@ -121,11 +123,21 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
                 sort_order: this._sortOrder,
                 search_term: this._searchTerm,
             });
+            if (this._request !== request) {
+                return;
+            }
+            if (result && result.empty === 'no_module') {
+                updateWidget(this, () => this._renderNotice(describeEmpty(result.empty)));
+                return;
+            }
             if (!result || !Array.isArray(result.columns) || !Array.isArray(result.rows)) {
                 throw new Error("Unexpected answer");
             }
             updateWidget(this, () => this._renderTable(result, ds));
         } catch (err) {
+            if (this._request !== request) {
+                return;
+            }
             if (isLoginRequiredError(err)) {
                 updateWidget(this, () => this._renderLoginRequired());
             } else {
@@ -196,7 +208,7 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
         if (searchable) {
             const searchText = _t("Search...");
             html += `
-                <div class="mb-3">
+                <div class="woow_dt_search_box mb-3">
                     <input type="text" class="form-control woow_dt_search"
                            placeholder="${this._escapeHtml(searchText)}" value="${this._escapeHtml(this._searchTerm)}"/>
                 </div>`;
@@ -288,7 +300,32 @@ publicWidget.registry.s_woow_data_table = publicWidget.Widget.extend({
             html += `<div class="woow_stale text-center text-danger small">${this._escapeHtml(staleText)}</div>`;
         }
 
-        el.innerHTML = html;
+        this._replaceTable(el, html);
+    },
+
+    /**
+     * Draw the block around the search input, which stays where it is:
+     * somebody may be typing in it (a new or moved input would lose the text
+     * that was not searched yet, the focus and an unfinished composition).
+     */
+    _replaceTable(el, html) {
+        const oldBox = el.querySelector('.woow_dt_search_box');
+        const fresh = document.createElement('div');
+        fresh.innerHTML = html;
+        const newBox = oldBox && fresh.querySelector('.woow_dt_search_box');
+        if (!newBox) {
+            el.innerHTML = html;
+            return;
+        }
+        const nodes = [...fresh.childNodes];
+        const position = nodes.indexOf(newBox);
+        for (const node of [...el.childNodes]) {
+            if (node !== oldBox) {
+                node.remove();
+            }
+        }
+        oldBox.before(...nodes.slice(0, position));
+        oldBox.after(...nodes.slice(position + 1));
     },
 
     _escapeHtml(str) {

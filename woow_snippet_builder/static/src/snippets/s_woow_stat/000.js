@@ -70,6 +70,13 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
             return;
         }
 
+        if ((ds.operation || 'count') !== 'count' && !ds.statField) {
+            // The number of records is not the sum or average of anything.
+            updateWidget(this, () => this._renderPlaceholder(
+                _t("Choose the field to calculate with in the Customize panel →")));
+            return;
+        }
+
         // Without the number to compare with, there is no progress or trend.
         const style = ds.subType || 'default';
         this._missing = '';
@@ -92,6 +99,10 @@ publicWidget.registry.s_woow_stat = publicWidget.Widget.extend({
                 threshold_danger: parseFloat(ds.thresholdDanger) || 25,
                 previous_value: parseFloat(ds.previousValue) || 0,
             });
+            if (result && result.empty === 'no_module') {
+                updateWidget(this, () => this._renderNotice(describeEmpty(result.empty)));
+                return;
+            }
             if (!result || result.value === undefined) {
                 throw new Error("Unexpected answer");
             }

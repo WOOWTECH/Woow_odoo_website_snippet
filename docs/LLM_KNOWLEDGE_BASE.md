@@ -253,6 +253,7 @@ def _filter_records_to_values(self, records, is_sample=False):
 |-------|------|---------------|--------|
 | `/woow_snippet/available_models` | `user` | Website editor (CUSTOMIZE panel) | Only logged-in editors should list available models |
 | `/woow_snippet/model_fields` | `user` | Website editor (CUSTOMIZE panel) | Only logged-in editors should introspect field metadata |
+| `/woow_snippet/check_filter` | `user` | Website editor (CUSTOMIZE panel) | Checks a filter before it is stored in the block |
 | `/woow_snippet/stat` | `user` | Frontend widget (logged-in users; anonymous visitors see a sign-in notice) | Stat cards render on public pages |
 | `/woow_snippet/chart` | `user` | Frontend widget (logged-in users; anonymous visitors see a sign-in notice) | Charts render on public pages |
 | `/woow_snippet/data_table` | `user` | Frontend widget (logged-in users; anonymous visitors see a sign-in notice) | Data tables render on public pages |
@@ -1346,6 +1347,7 @@ The data endpoints are `auth='user'` (anonymous visitors get a session-expired e
 |----------|------|-----------|---------|
 | `/woow_snippet/available_models` | user | (none) | `[{model, name}]` |
 | `/woow_snippet/model_fields` | user | `model_name`, `columns` | `[{name, string, type}]` |
+| `/woow_snippet/check_filter` | user | `model_name`, `domain` | `{problem: false \| text}` |
 | `/woow_snippet/stat` | user | `model_name, operation, field_name, group_by, domain, sub_type, target_value, threshold_warning, threshold_danger, previous_value` | `{value, model_label, sub_type, breakdown[], ...}` |
 | `/woow_snippet/chart` | user | `model_name, chart_type, label_field, value_field, domain, gauge_max, series_field` | `{labels[], datasets[], chart_type, gauge_max}` |
 | `/woow_snippet/data_table` | user | `model_name, field_names, domain, offset, limit, sort_field, sort_order, search_term` | `{columns[], rows[], total, offset, limit}` |

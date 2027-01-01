@@ -633,7 +633,7 @@ Click the snippet on the page to open the **CUSTOMIZE** panel on the right. Each
 | **Page Size** | `10`, `25`, `50`, or `100` rows per page |
 | **Searchable** | Enable / disable the search bar |
 | **Sortable** | Enable / disable column header sorting |
-| **Domain** | Optional Odoo domain filter, typed or built with **Choose Filter…** (also in the Stat Card and the Chart) |
+| **Domain** | Optional Odoo domain filter, typed or built with **Choose Filter…** (also in the Stat Card and the Chart). Conditions that a website page cannot use ("is within", "does not contain", "starts with", fields of linked records) are explained and not stored |
 
 A table of Home Assistant entities starts with the name, current value, unit,
 status, area and time of the last change.
@@ -743,7 +743,7 @@ class CustomSnippetController(WoowSnippetController):
 | **Domain parsing** | `ast.literal_eval()` only; leaves `(field, operator, value)` plus `&`, `|`, `!`; no dotted paths; operators `= != > >= < <= in not in ilike like`; relational fields compare ids only |
 | **Dynamic Content** | Visitor `search_domain` restricted to the filter's `field_names`; website, company and `is_published` restrictions like core; archived `ir.filters` are not served |
 | **Limits** | At most 50 groups (stat breakdown, chart labels), 100 rows per page, numeric parameters validated (`nan`/`inf` ignored) |
-| **Saved pages** | Blocks are stored with their configuration only (`data-*` attributes, classes, surrounding text); rendered content is not saved in the page. The widgets clear it when the editor stops them, the server applies the same rule to views and html fields, and the 18.0.2.0.4 upgrade brings existing pages to that state. The 18.0.2.0.5 upgrade corrects the seven widgets of edited `/ha-dashboard` copies that could not show anything, when their settings are still the shipped ones |
+| **Saved pages** | Blocks are stored with their configuration only (`data-*` attributes, classes, surrounding text); rendered content is not saved in the page. The widgets clear it when the editor stops them, the server applies the same rule to views and html fields, and the 18.0.2.0.4 upgrade brings existing pages to that state. The 18.0.2.0.5 upgrade corrects the seven widgets of edited `/ha-dashboard` copies that could not show anything, when their settings are still the shipped ones, lets its four unchanged entity widgets show the area of the device for entities without an area of their own, and empties the target value and gauge maximum of 100 that every older block started with and the editor could not change |
 | **Editor endpoints** | `/woow_snippet/available_models` and `/woow_snippet/model_fields` require `website.group_website_restricted_editor` |
 | **XSS prevention** | Stat Card, Data Table and Chart escape every value written to the DOM (`_escapeHtml()` / `textContent`) |
 
@@ -982,7 +982,8 @@ Returns paginated table data for the Data Table snippet.
 
 `hidden_columns` lists the requested fields that are left out. All three data
 endpoints return `empty`: `false`, or the reason why there is nothing to show
-(`no_instance`, `no_entity_group` or `no_data`), and `stale`: `false`, or
+(`no_module`: the app of the model is not installed, `no_instance`,
+`no_entity_group` or `no_data`), and `stale`: `false`, or
 `{"updated": "01/02/2027 04:30:00"}` for Home Assistant data that may be
 outdated (`updated` is `false` when the time is not known).
 

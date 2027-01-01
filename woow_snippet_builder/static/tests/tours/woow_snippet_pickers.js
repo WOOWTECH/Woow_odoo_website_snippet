@@ -47,6 +47,24 @@ registerWebsitePreviewTour("woow_snippet_pickers", {
         trigger: `${panel} we-button[data-edit-filter]`,
         run: "click",
     }, {
+        content: "Choose a condition that a website page cannot use",
+        trigger: ".modal .o_tree_editor_condition select:has(option[value*='not ilike'])",
+        run: `select "not ilike"`,
+    }, {
+        content: "Confirm it",
+        trigger: ".modal footer .btn-primary",
+        run: "click",
+    }, {
+        content: "The designer reads why, and the block keeps its filter",
+        trigger: ".o_notification:contains(does not contain)",
+    }, {
+        content: "The dialog is still open",
+        trigger: ".modal .o_tree_editor_condition select:has(option[value*='not ilike'])",
+        run: `select "="`,
+    }, {
+        content: "The block still has the old filter",
+        trigger: `${table}[data-domain="[('url','=','/woowsec-nothing')]"]`,
+    }, {
         content: "Change the value of the rule",
         trigger: ".modal .o_tree_editor_condition input.o_input",
         run: "edit /woowsec-pickers && press Tab",

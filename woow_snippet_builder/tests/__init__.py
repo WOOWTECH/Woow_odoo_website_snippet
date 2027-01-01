@@ -13,3 +13,4 @@ from . import test_stat_breakdown
 from . import test_stale_data
 from . import test_page_language
 from . import test_entity_columns
+from . import test_table_search

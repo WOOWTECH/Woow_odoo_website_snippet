@@ -1,6 +1,7 @@
 /** @odoo-module */
 
 import { _t } from "@web/core/l10n/translation";
+import { rpc } from "@web/core/network/rpc";
 
 /** Pause in typing after which the block is drawn again, in milliseconds. */
 const TYPING_PAUSE = 400;
@@ -29,9 +30,33 @@ export const WoowBlockOptionMixin = {
     },
 
     /**
+     * Ask the server whether the block can use a filter.  The dialog offers
+     * more conditions than a website page accepts: say so before it is stored,
+     * visitors would only see that the block does not work.
+     *
+     * @param {string} domain
+     * @returns {boolean} false when the filter must not be stored
+     */
+    async _acceptsFilter(domain) {
+        const modelName = this.$target[0].dataset.modelName;
+        if (!modelName || !domain) {
+            return true;
+        }
+        const { problem } = await rpc("/woow_snippet/check_filter", { model_name: modelName, domain });
+        if (problem) {
+            this.bindService("notification").add(problem, {
+                title: _t("This filter was not applied"),
+                type: "danger",
+                sticky: true,
+            });
+        }
+        return !problem;
+    },
+
+    /**
      * Option method of the "Choose Filter" button: build the filter in the
-     * dialog that Odoo uses elsewhere.  The server checks it like a typed one
-     * and the block says what it does not accept.
+     * dialog that Odoo uses elsewhere.  It stays open while the block cannot
+     * use the filter.
      */
     async editFilter() {
         const target = this.$target[0];
@@ -42,8 +67,19 @@ export const WoowBlockOptionMixin = {
         // the dialog: an import would fail there.
         const { DomainSelectorDialog } = odoo.loader.modules.get(
             "@web/core/domain_selector_dialog/domain_selector_dialog");
+        const acceptsFilter = this._acceptsFilter.bind(this);
+        class FilterDialog extends DomainSelectorDialog {
+            async onConfirm() {
+                this.confirmButtonRef.el.disabled = true;
+                if (await acceptsFilter(this.state.domain)) {
+                    await super.onConfirm();
+                } else if (this.confirmButtonRef.el) {
+                    this.confirmButtonRef.el.disabled = false;
+                }
+            }
+        }
         await new Promise((resolve) => {
-            this.dialog.add(DomainSelectorDialog, {
+            this.dialog.add(FilterDialog, {
                 title: _t("Filter"),
                 resModel: target.dataset.modelName,
                 domain: target.dataset.domain || "[]",

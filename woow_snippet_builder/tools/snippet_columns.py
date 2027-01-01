@@ -48,6 +48,18 @@ def _status(record, is_stale):
     return _('Online')
 
 
+def available_field(model, name):
+    """``name``, or the field that takes its place.
+
+    An entity without an area of its own is in the area of its device;
+    ``display_area_id`` holds the area it is really in.  odoo_ha_addon versions
+    without that field only know the area of the entity itself.
+    """
+    if model._name == 'ha.entity' and name == 'display_area_id' and name not in model._fields:
+        return 'area_id'
+    return name
+
+
 _COMPUTED = {'ha.entity': {'woow_unit': _unit, 'woow_status': _status}}
 
 
@@ -67,6 +79,8 @@ def column_label(model, name, env=None):
             'woow_unit': _('Unit'),
             'woow_status': _('Status'),
             'last_changed': _('Last change'),
+            'area_id': _('Area'),
+            'display_area_id': _('Area'),
         }
         if name in labels:
             return labels[name]

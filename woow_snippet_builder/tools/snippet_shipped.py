@@ -5,17 +5,19 @@ reach.  Seven of its widgets used to add up fields that only exist while a
 record is displayed, which the database cannot do, and never showed anything.
 They are corrected in the copies when their whole configuration is still the
 one that was shipped; a widget with any change of its own is left alone.
+So are four widgets that showed the area set on an entity, which most entities
+take from their device.
 """
 import logging
 
-from psycopg2.extras import Json
-
-from odoo.tools import SQL
-
-from .snippet_content import _ATTRIBUTE, _TOKEN
+from .snippet_content import (
+    _ATTRIBUTE, _TOKEN, _classes, _clean_column, _existing_columns, _html_columns,
+)
 
 _logger = logging.getLogger(__name__)
 
+_BLOCKS = ('s_woow_stat', 's_woow_chart', 's_woow_data_table')
+_DEFAULT_NUMBERS = {'s_woow_stat': 'data-target-value', 's_woow_chart': 'data-gauge-max'}
 _LABELED = "[('label_ids','!=',False)]"
 
 
@@ -60,6 +62,31 @@ _CORRECTIONS = (
 )
 
 
+def _entity_table(title, domain, names):
+    return {
+        'data-snippet': 's_woow_data_table', 'data-model-name': 'ha.entity',
+        'data-field-names': names, 'data-domain': domain, 'data-page-size': '10',
+        'data-searchable': '1', 'data-sortable': '1', 'data-title': title,
+        'data-refresh-interval': '60',
+    }, {'data-field-names': names.replace('area_id', 'display_area_id')}
+
+
+# The same for the area of an entity, shipped up to 18.0.2.0.4.  A version of
+# odoo_ha_addon without the new field shows the old one (``available_field``).
+_AREA_CORRECTIONS = (
+    ({**_stat('Entities by Area', 'ha.entity', '', '100')[0],
+      'data-operation': 'count', 'data-group-by': 'area_id'},
+     {'data-group-by': 'display_area_id'}),
+    ({**_label_chart('Entities by Area (Bar)', 'bar', 'id', '1', 'ha.entity')[0],
+      'data-model-name': 'ha.entity', 'data-label-field': 'area_id'},
+     {'data-label-field': 'display_area_id'}),
+    _entity_table('Entity List', '[]',
+                  'entity_id,name,domain,entity_state,area_id,device_id,last_changed'),
+    _entity_table('Sensor Entities', "[('domain','=','sensor')]",
+                  'entity_id,name,entity_state,area_id,last_changed'),
+)
+
+
 def correct_shipped_widgets(markup):
     """Return ``markup`` with the widgets described above corrected.  Only the
     values of the attributes concerned are replaced; can be run again."""
@@ -68,7 +95,7 @@ def correct_shipped_widgets(markup):
             return tag[0]
         attributes = {match[1]: (match[2] or '')[1:-1]
                       for match in _ATTRIBUTE.finditer(tag['attrs'])}
-        for old, new in _CORRECTIONS:
+        for old, new in _CORRECTIONS + _AREA_CORRECTIONS:
             if all(attributes.get(name) == value for name, value in old.items()):
                 return _ATTRIBUTE.sub(
                     lambda match: f'{match[1]}="{new[match[1]]}"' if match[1] in new else match[0],
@@ -78,26 +105,51 @@ def correct_shipped_widgets(markup):
     return _TOKEN.sub(correct, markup)
 
 
-def correct_stored_pages(env):
-    """Correct the widgets in every view and language.
+def clear_default_numbers(markup):
+    """Remove the 100 that blocks of older versions hold as target value and as
+    maximum of a gauge.
 
-    :return: number of changed views
+    It was the start value of every new block.  The input in the editor did not
+    store what was entered, so it is no number that somebody chose.  The editor
+    asks for the number now.
     """
+    def clear(tag):
+        if not tag['tag'] or tag['close']:
+            return tag[0]
+        classes = _classes(tag['attrs'])
+        names = [name for block, name in _DEFAULT_NUMBERS.items() if block in classes]
+        return _ATTRIBUTE.sub(
+            lambda match: f'{match[1]}=""' if match[1] in names
+                          and (match[2] or '').strip('"\'') == '100' else match[0],
+            tag[0]) if names else tag[0]
+
+    return _TOKEN.sub(clear, markup)
+
+
+def correct_stored_pages(env):
+    """Correct the widgets in everything the database holds: views in every
+    language and html fields of any model.
+
+    :return: number of changed records
+    """
+    def correct(markup):
+        return clear_default_numbers(correct_shipped_widgets(markup))
+
     env.flush_all()
-    cr = env.cr
-    cr.execute(SQL("SELECT id FROM ir_ui_view WHERE arch_db::text LIKE ANY(%s) ORDER BY id",
-                   ['%ha.label%', '%ha.instance%']))
-    changed = 0
-    for [view_id] in cr.fetchall():
-        cr.execute(SQL("SELECT arch_db FROM ir_ui_view WHERE id = %s", view_id))
-        [arch] = cr.fetchone()
-        corrected = {lang: correct_shipped_widgets(text) if isinstance(text, str) else text
-                     for lang, text in arch.items()}
-        if corrected != arch:
-            cr.execute(SQL("UPDATE ir_ui_view SET arch_db = %s WHERE id = %s",
-                           Json(corrected), view_id))
-            changed += 1
+    total = 0
+    columns = _html_columns(env) | {('ir_ui_view', 'arch_db')}
+    for (table, column), kind in _existing_columns(env.cr, columns).items():
+        try:
+            with env.cr.savepoint(flush=False):
+                changed, failed = _clean_column(
+                    env.cr, table, column, kind == 'jsonb', correct, _BLOCKS)
+        except Exception as error:  # noqa: BLE001 never stop an upgrade
+            _logger.warning('%s.%s was not corrected (%s)', table, column, type(error).__name__)
+            continue
+        total += changed
+        if failed:
+            _logger.warning('%s.%s: %d record(s) were not corrected', table, column, failed)
     env.invalidate_all(flush=False)
     env.registry.clear_cache('templates')
-    _logger.info('Shipped Home Assistant widgets corrected in %d page(s)', changed)
-    return changed
+    _logger.info('Widgets of older versions corrected in %d record(s)', total)
+    return total

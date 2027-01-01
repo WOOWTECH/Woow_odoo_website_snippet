@@ -102,8 +102,12 @@ options.registry.woow_chart = options.Class.extend(WoowBlockOptionMixin, {
     },
 
     async selectDataAttribute(previewMode, widgetValue, params) {
+        const _super = this._super.bind(this);
         const previousModel = this.$target[0].dataset.modelName;
-        await this._super(...arguments);
+        if (params.attributeName === 'domain' && !previewMode && !await this._acceptsFilter(widgetValue)) {
+            return;
+        }
+        await _super(...arguments);
         if (params.attributeName === 'title') {
             await this._refreshTitle(previewMode);
             return;

@@ -2,7 +2,9 @@ from datetime import datetime, timedelta
 from unittest.mock import patch
 
 from odoo.tests import new_test_user, tagged
+from odoo.tools import mute_logger
 
+from odoo.addons.woow_snippet_builder.controllers import main
 from odoo.addons.woow_snippet_builder.tools import snippet_status
 from odoo.addons.woow_snippet_builder.tools.snippet_labels import datetime_label
 from odoo.addons.woow_snippet_builder.tools.snippet_status import stale_notice
@@ -42,6 +44,10 @@ class TestStaleData(WoowSnippetHttpCase):
         original = snippet_status._reported_freshness
         self.patch(snippet_status, '_reported_freshness',
                    lambda instances: self.reported and original(instances))
+        # Other connections of the database do not change the answers.
+        stale_instances = snippet_status.stale_instances
+        self.patch(snippet_status, 'stale_instances',
+                   lambda instances: stale_instances(instances & self.instance))
         self.authenticate('woowsec_stale', 'woowsec_stale')
 
     def _report(self, status, updated_at):
@@ -79,7 +85,8 @@ class TestStaleData(WoowSnippetHttpCase):
     def _status_column(self):
         [row] = self.assertResult(self._rpc(
             '/woow_snippet/data_table', model_name='ha.instance',
-            field_names='name,websocket_status'))['rows']
+            field_names='name,websocket_status',
+            domain=f"[('id', '=', {self.instance.id})]"))['rows']
         return row['websocket_status']
 
     def test_synchronisation_stopped(self):
@@ -134,6 +141,34 @@ class TestStaleData(WoowSnippetHttpCase):
         self.assertTrue(self._stale()['updated'])
         self._set_age(0, 9)
         self.assertIs(self._stale(), False)
+
+    def test_another_connection_does_not_matter(self):
+        """Of this class: the instance below is old in every test."""
+        other = self.env['ha.instance'].create({
+            'name': 'WoowSec other HA', 'api_url': 'http://127.0.0.1:9', 'api_token': 'x'})
+        self._set_age(0, 0)
+        self.assertIs(self._stale(), False)
+        self.assertEqual(self._status_column(), 'Connected')
+        self.assertIn(other.id, snippet_status._estimated_stale_instances(other))
+
+    def test_age_cannot_be_determined(self):
+        """The tables are shown; nothing is called current, the log says why."""
+        self._set_age(0, 0)
+
+        def fail(instances):
+            instances.env.cr.execute('SELECT woowsec_no_column FROM ha_instance')
+
+        self.patch(main, 'stale_instances', fail)
+        for model, fields in (('ha.instance', 'name,websocket_status'), ('ha.entity', 'name,woow_status')):
+            with self.subTest(model=model), mute_logger('odoo.sql_db'), \
+                    self.assertLogs(main.__name__, 'WARNING') as logs:
+                name = 'id' if model == 'ha.instance' else 'ha_instance_id'
+                table = self.assertResult(self._rpc(
+                    '/woow_snippet/data_table', model_name=model, field_names=fields,
+                    domain=f"[('{name}', '=', {self.instance.id})]"))
+                self.assertEqual(table['total'], 1)
+                self.assertIn('outdated', table['rows'][0][fields.split(',')[1]])
+            self.assertIn('woowsec_no_column', ''.join(logs.output))
 
     def test_other_models(self):
         self._set_age(None, None)

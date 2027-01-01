@@ -236,6 +236,40 @@ def parse_domain(domain, model, allowed_fields=None):
         _reject(_('Invalid domain'))
 
 
+def explain_domain(domain, model):
+    """``False`` when :func:`parse_domain` accepts ``domain``, otherwise the
+    reason in words for the person who builds the filter."""
+    _ = model.env._
+    try:
+        parse_domain(domain, model)
+        return False
+    except UserError as error:
+        reason = str(error)
+    if isinstance(domain, str) and len(domain) <= MAX_DOMAIN_CHARS:
+        try:
+            domain = ast.literal_eval(domain.strip())
+        except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):
+            return _('The filter is not written correctly, or it depends on the current date or '
+                     'user ("is within"). Use fixed values, for example "is between" two dates.')
+    names = {
+        'not ilike': _('does not contain'), 'not like': _('does not contain'),
+        '=ilike': _('starts with / ends with'), '=like': _('starts with / ends with'),
+        'child_of': _('child of'), 'parent_of': _('parent of'),
+        'any': _('matches'), 'not any': _('matches none of'),
+    }
+    for item in domain if isinstance(domain, (list, tuple)) else ():
+        if not isinstance(item, (list, tuple)) or len(item) != 3:
+            continue
+        fname, operator, _value = item
+        if isinstance(fname, str) and '.' in fname:
+            return _('"%(field)s" is a field of a linked record. Choose a field of the model itself.',
+                     field=fname)
+        if isinstance(operator, str) and operator in names:
+            return _('The condition "%(condition)s" cannot be used on a website page. Use for '
+                     'example "contains", "is in" or "is not in".', condition=names[operator])
+    return reason
+
+
 def to_int(value, default, minimum=None, maximum=None):
     """Convert a request value into a bounded int without raising."""
     if isinstance(value, bool):

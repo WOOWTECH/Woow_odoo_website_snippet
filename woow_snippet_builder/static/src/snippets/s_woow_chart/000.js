@@ -89,6 +89,10 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
                 gauge_max: parseFloat(ds.gaugeMax) || 100,
                 series_field: ds.seriesField || '',
             });
+            if (result && result.empty === 'no_module') {
+                updateWidget(this, () => this._renderNotice(describeEmpty(result.empty)));
+                return;
+            }
             if (!result || !Array.isArray(result.labels) || !Array.isArray(result.datasets)) {
                 throw new Error("Unexpected answer");
             }

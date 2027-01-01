@@ -54,6 +54,16 @@ class TestEmptyResults(WoowSnippetHttpCase):
                         domain=repr([('name', '=', name)])))
                     self.assertEqual((stat['value'], stat['empty']), (0, empty))
 
+    def test_app_is_not_installed(self):
+        """Not the same as a refused or a failed request."""
+        self.patch(WoowSnippetController, '_get_allowed_models',
+                   lambda controller: {'website.page', 'woowsec.model'})
+        self._login('base.group_user')
+        self.assertEqual(self._reasons('woowsec.model'), ['no_module'] * 4)
+        self.assertEqual(self._reasons('website.page'), [False] * 4)
+        for model in ('woowsec.other', 'res.users', False, ['website.page']):
+            self.assertRefused(self._rpc('/woow_snippet/stat', model_name=model))
+
     def test_home_assistant_setup(self):
         if 'ha.instance' not in self.env:
             self.skipTest('odoo_ha_addon is not installed')

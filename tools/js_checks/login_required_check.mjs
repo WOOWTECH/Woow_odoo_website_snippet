@@ -23,6 +23,7 @@ class El {
   constructor(tag) { this.tag = tag; this.children = []; this.className = ''; this.textContent = ''; this._html = ''; }
   get classList() { return { add: (c) => { this.className += ` ${c}`; } }; }
   append(...c) { this.children.push(...c); }
+  querySelector() { return null; }
   replaceChildren(...c) { this.children = c; this._html = ''; }
   set innerHTML(v) { this._html = v; this.children = []; }
   get innerHTML() { return this._html; }
@@ -120,6 +121,39 @@ for (const [name, conf] of Object.entries(widgets)) {
   await self._loadAndRender();
   check((content.text + content.innerHTML).includes('entity group'),
     `${name}: the website editor says what to do about it`);
+}
+
+// the app of the model is not installed: said to everybody, in all blocks
+for (const [name, conf] of Object.entries(widgets)) {
+  let captured;
+  const publicWidget = { registry: {}, Widget: { extend(o) { captured = o; return o; } } };
+  let calls = 0;
+  new Function('publicWidget', 'rpc', 'loadJS', '_t', ...Object.keys(access), ...Object.keys(rendering), 'displayTitle',
+    strip(fs.readFileSync(path.join(dir, name, '000.js'), 'utf8')))(
+    publicWidget, async () => { calls++; return { empty: 'no_module' }; }, async () => {}, _t,
+    ...Object.values(access), ...Object.values(rendering), (ds) => ds.title || '');
+  const draw = async (dataset, editableMode) => {
+    const content = new El('div');
+    await Object.assign(Object.create(captured), {
+      el: { dataset: { ...conf.ds, ...dataset }, querySelector: (s) => (s === conf.content ? content : null) },
+      isDestroyed: () => false, editableMode,
+    })._loadAndRender();
+    return content.text;
+  };
+  const text = await draw({}, false);
+  check(text.includes('app that provides this data is not installed') && !text.includes('odoo_ha_addon')
+    && !text.includes('cannot be shown right now'), `${name}: the app is not installed`);
+  check((await draw({}, true)).includes('odoo_ha_addon'), `${name}: the website editor names the app`);
+  if (name === 's_woow_stat') {
+    calls = 0;
+    for (const operation of ['sum', 'avg', 'min', 'max', 'count_distinct']) {
+      check((await draw({ operation }, true)).includes('Choose the field')
+        && (await draw({ operation }, false)).includes('not been set up yet'), `${name}: ${operation} without a field`);
+    }
+    check(calls === 0, `${name}: no number is asked for without a field`);
+    await draw({ operation: 'sum', statField: 'x' }, false); await draw({ operation: 'count' }, false); await draw({}, false);
+    check(calls === 3, `${name}: a field is not needed to count`);
+  }
 }
 
 // data that may be old

@@ -224,7 +224,7 @@
                 <section class="s_woow_stat pt8 pb8"
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity" data-operation="count"
-                         data-stat-field="" data-group-by="area_id" data-domain="[]"
+                         data-stat-field="" data-group-by="display_area_id" data-domain="[]"
                          data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Entities by Area"
@@ -259,7 +259,7 @@
                 <section class="s_woow_chart pt8 pb8"
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="bar"
-                         data-label-field="area_id" data-value-field="id"
+                         data-label-field="display_area_id" data-value-field="id"
                          data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Entities by Area (Bar)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
@@ -303,7 +303,7 @@
                 <section class="s_woow_data_table pt16 pb16"
                          data-snippet="s_woow_data_table"
                          data-model-name="ha.entity"
-                         data-field-names="name,entity_state,woow_unit,woow_status,area_id,device_id,last_changed"
+                         data-field-names="name,entity_state,woow_unit,woow_status,display_area_id,device_id,last_changed"
                          data-domain="[]" data-page-size="10"
                          data-searchable="1" data-sortable="1"
                          data-title="Entity List" data-refresh-interval="60">
@@ -314,7 +314,7 @@
                 <section class="s_woow_data_table pt8 pb16"
                          data-snippet="s_woow_data_table"
                          data-model-name="ha.entity"
-                         data-field-names="name,entity_state,woow_unit,woow_status,area_id,last_changed"
+                         data-field-names="name,entity_state,woow_unit,woow_status,display_area_id,last_changed"
                          data-domain="[('domain','=','sensor')]" data-page-size="10"
                          data-searchable="1" data-sortable="1"
                          data-title="Sensor Entities" data-refresh-interval="60">

@@ -72,6 +72,11 @@ export function describeEmpty(reason) {
                 text: _t("No Home Assistant devices are shared with you yet. Ask your administrator for access."),
                 detail: _t("Add the user to an entity group in the Home Assistant app of Odoo."),
             };
+        case "no_module":
+            return {
+                text: _t("The app that provides this data is not installed."),
+                detail: _t("Install the app in Odoo (for Home Assistant: odoo_ha_addon), or choose another model."),
+            };
         default:
             return {
                 text: _t("There is no data to show yet."),

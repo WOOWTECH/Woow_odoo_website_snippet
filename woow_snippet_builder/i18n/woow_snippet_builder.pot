@@ -16,6 +16,14 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid ""
+"\"%(field)s\" is a field of a linked record. Choose a field of the model "
+"itself."
+msgstr ""
+
+#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "%(percent)s of %(target)s"
@@ -126,6 +134,18 @@ msgid ""
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Area"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
+msgid "Area (only if set on the entity itself)"
+msgstr ""
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Area Analytics"
 msgstr ""
@@ -219,6 +239,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Choose Filter…"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
+msgid "Choose the field to calculate with in the Customize panel →"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -735,6 +761,14 @@ msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"Install the app in Odoo (for Home Assistant: odoo_ha_addon), or choose "
+"another model."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
 msgid "Instance Area Count"
 msgstr ""
@@ -1199,8 +1233,31 @@ msgstr ""
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "The app that provides this data is not installed."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid ""
+"The condition \"%(condition)s\" cannot be used on a website page. Use for "
+"example \"contains\", \"is in\" or \"is not in\"."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
 msgid ""
 "The data could not be loaded. Check your connection and reload the page."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid ""
+"The filter is not written correctly, or it depends on the current date or "
+"user (\"is within\"). Use fixed values, for example \"is between\" two "
+"dates."
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -1235,6 +1292,12 @@ msgstr ""
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "This content has not been set up yet."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_options.js:0
+msgid "This filter was not applied"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -1399,6 +1462,12 @@ msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "child of"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
 #: code:addons/woow_snippet_builder/controllers/main.py:0
 msgid "column"
 msgstr ""
@@ -1407,6 +1476,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_card
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_hero
 msgid "cover"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "does not contain"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -1471,14 +1546,38 @@ msgid "label field"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "matches"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "matches none of"
+msgstr ""
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 msgid "name, email, city"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "parent of"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
 #: code:addons/woow_snippet_builder/controllers/main.py:0
 msgid "series field"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "starts with / ends with"
 msgstr ""
 
 #. module: woow_snippet_builder

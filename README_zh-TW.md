@@ -518,7 +518,7 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 ./odoo-bin -d <your_database> -u woow_snippet_builder
 ```
 
-> **注意：** 升級不會影響已放置在頁面上的元件及其設定。所有設定儲存在 HTML 的 `data-*` 屬性中，升級僅更新程式碼和模板。
+> **注意：** 升級不會移除已放置在頁面上的元件，也不會改動你選過的設定。從 18.0.2.0.4 或更早版本升級時，舊區塊預設的目標值 100 與儀表最大值 100 會清空：用到進度條、門檻或儀表的區塊，請在自訂面板重新輸入數字。所有設定儲存在 HTML 的 `data-*` 屬性中，升級僅更新程式碼和模板。
 
 ---
 
@@ -579,7 +579,7 @@ cp -r woow_snippet_builder /path/to/odoo/custom-addons/
 | Page Size（每頁筆數）| 否 | 10 / 25 / 50 / 100 |
 | Searchable（可搜尋）| 否 | 是否顯示搜尋框 |
 | Sortable（可排序）| 否 | 是否啟用欄位排序 |
-| Domain（條件）| 否 | 按「選擇篩選條件…」點選，或輸入 Odoo Domain（統計卡片與圖表也有） |
+| Domain（條件）| 否 | 按「選擇篩選條件…」點選，或輸入 Odoo Domain（統計卡片與圖表也有）。網站頁面不能用的條件（「在此範圍內」、「不含」、「開首為」、關聯資料的欄位）會當場說明原因，不會存進去 |
 
 Home Assistant 實體的表格預設顯示名稱、目前數值、單位、狀態、區域與最後變動時間。
 
@@ -680,7 +680,7 @@ Home Assistant 沒有連線，或超過一小時沒有送來資料時，區塊�
 | **Domain 解析** | 只用 `ast.literal_eval`；只接受 `(欄位, 運算子, 值)` 與 `&`、`|`、`!`；禁止點號路徑；運算子限 `= != > >= < <= in not in ilike like`；關聯欄位只能比對 id |
 | **動態內容** | 訪客的 `search_domain` 只能用 filter 的 `field_names`；比照 core 加上網站、公司、`is_published` 限制；封存的 `ir.filters` 不再對外提供 |
 | **上限** | 分組最多 50 組、每頁最多 100 筆；數值參數會驗證（忽略 `nan`／`inf`） |
-| **儲存的頁面** | 區塊只儲存設定（`data-*` 屬性、class 與周圍的文字），元件顯示的內容不會存進頁面。編輯器停止元件時會清空內容，伺服器儲存檢視與 HTML 欄位時套用同一規則；升級到 18.0.2.0.4 時會把既有頁面整理成相同狀態。升級到 18.0.2.0.5 時，編輯過的 `/ha-dashboard` 副本裡有七個無法顯示資料的元件，設定若與出貨時完全相同就會更正 |
+| **儲存的頁面** | 區塊只儲存設定（`data-*` 屬性、class 與周圍的文字），元件顯示的內容不會存進頁面。編輯器停止元件時會清空內容，伺服器儲存檢視與 HTML 欄位時套用同一規則；升級到 18.0.2.0.4 時會把既有頁面整理成相同狀態。升級到 18.0.2.0.5 時，編輯過的 `/ha-dashboard` 副本裡有七個無法顯示資料的元件，設定若與出貨時完全相同就會更正。同一次升級也讓副本中沒改過的四個實體元件改用裝置的區域（實體沒有自己的區域時），並清空舊區塊預設、編輯器改不了的目標值 100 與儀表最大值 100 |
 | **端點分離** | 編輯器端點需 `website.group_website_restricted_editor`；資料端點 `auth='user'` + `readonly=True` |
 | **XSS 防護** | 統計卡、資料表格、圖表寫入 DOM 的值全部轉義（`_escapeHtml()`／`textContent`） |
 | **擴展機制** | 可覆寫 `_get_allowed_models()` 方法自訂白名單 |
@@ -875,7 +875,7 @@ POST /woow_snippet/data_table
 }
 ```
 
-`hidden_columns` 列出略過的欄位。三個資料端點都會回傳 `empty`：`false`，或沒有資料可顯示的原因（`no_instance`、`no_entity_group`、`no_data`）；以及 `stale`：`false`，或 Home Assistant 資料可能過期時的 `{"updated": "…"}`（不知道時間時 `updated` 為 `false`）。
+`hidden_columns` 列出略過的欄位。三個資料端點都會回傳 `empty`：`false`，或沒有資料可顯示的原因（`no_module`：沒有安裝模型所屬的應用程式、`no_instance`、`no_entity_group`、`no_data`）；以及 `stale`：`false`，或 Home Assistant 資料可能過期時的 `{"updated": "…"}`（不知道時間時 `updated` 為 `false`）。
 
 ---
 

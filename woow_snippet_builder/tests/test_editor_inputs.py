@@ -20,6 +20,20 @@ class TestEditorInputs(WoowSnippetHttpCase):
                 with self.subTest(block=name, option=node.get('string')):
                     self.assertIn('data-select-data-attribute', node.attrib)
 
+    def test_filter_is_checked_for_designers(self):
+        params = {'model_name': 'website.page', 'domain': "[('url', 'not ilike', 'x')]"}
+        new_test_user(self.env, login='woowsec_filter', lang='en_US', groups='base.group_user')
+        self.authenticate('woowsec_filter', 'woowsec_filter')
+        self.assertRefused(self._rpc('/woow_snippet/check_filter', **params))
+        new_test_user(self.env, login='woowsec_filter_ed', lang='en_US',
+                      groups='base.group_user,website.group_website_designer')
+        self.authenticate('woowsec_filter_ed', 'woowsec_filter_ed')
+        self.assertIn('does not contain', self.assertResult(
+            self._rpc('/woow_snippet/check_filter', **params))['problem'])
+        params['domain'] = "[('url', 'ilike', 'x')]"
+        self.assertIs(self.assertResult(self._rpc('/woow_snippet/check_filter', **params))['problem'], False)
+        self.assertRefused(self._rpc('/woow_snippet/check_filter', model_name='res.users', domain='[]'))
+
     def test_typed_settings_are_saved(self):
         self.env['res.lang']._activate_lang('en_US')
         website = self.env['website'].get_current_website()

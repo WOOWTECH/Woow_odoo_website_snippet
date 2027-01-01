@@ -17,6 +17,14 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid ""
+"\"%(field)s\" is a field of a linked record. Choose a field of the model "
+"itself."
+msgstr "「%(field)s」是關聯資料的欄位，請改選這個模型本身的欄位。"
+
+#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "%(percent)s of %(target)s"
@@ -127,6 +135,18 @@ msgid ""
 msgstr "請系統管理員開放這個區塊所用模型的存取權限。"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Area"
+msgstr "區域"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
+msgid "Area (only if set on the entity itself)"
+msgstr "區域（只限實體自己設定的）"
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Area Analytics"
 msgstr "區域分析"
@@ -221,6 +241,12 @@ msgstr "圖表類型"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Choose Filter…"
 msgstr "選擇篩選條件…"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
+msgid "Choose the field to calculate with in the Customize panel →"
+msgstr "在自訂面板中選擇要計算的欄位 →"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
@@ -736,6 +762,14 @@ msgstr "橫條圖"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"Install the app in Odoo (for Home Assistant: odoo_ha_addon), or choose "
+"another model."
+msgstr "請在 Odoo 安裝對應的應用程式（Home Assistant 是 odoo_ha_addon），或改選其他模型。"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
 msgid "Instance Area Count"
 msgstr "連線的區域數量"
@@ -1200,9 +1234,32 @@ msgstr "文字欄位只能用文字值"
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "The app that provides this data is not installed."
+msgstr "尚未安裝提供這些資料的應用程式。"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid ""
+"The condition \"%(condition)s\" cannot be used on a website page. Use for "
+"example \"contains\", \"is in\" or \"is not in\"."
+msgstr "網站頁面不能使用「%(condition)s」這個條件，可以改用「包含」、「存在於」或「非存在於」。"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
 msgid ""
 "The data could not be loaded. Check your connection and reload the page."
 msgstr "資料載入失敗，請檢查網路連線後重新整理頁面。"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid ""
+"The filter is not written correctly, or it depends on the current date or "
+"user (\"is within\"). Use fixed values, for example \"is between\" two "
+"dates."
+msgstr "篩選條件的格式不正確，或是會隨目前日期或使用者改變（例如「在此範圍內」）。請改用固定的值，例如用「介乎」指定兩個日期。"
 
 #. module: woow_snippet_builder
 #. odoo-javascript
@@ -1237,6 +1294,12 @@ msgstr "目前無法顯示這項內容。"
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "This content has not been set up yet."
 msgstr "這項內容尚未設定。"
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_options.js:0
+msgid "This filter was not applied"
+msgstr "這個篩選條件沒有套用"
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -1400,6 +1463,12 @@ msgstr "頭像"
 
 #. module: woow_snippet_builder
 #. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "child of"
+msgstr "是子項目"
+
+#. module: woow_snippet_builder
+#. odoo-python
 #: code:addons/woow_snippet_builder/controllers/main.py:0
 msgid "column"
 msgstr "欄位"
@@ -1409,6 +1478,12 @@ msgstr "欄位"
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_hero
 msgid "cover"
 msgstr "封面"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "does not contain"
+msgstr "不含"
 
 #. module: woow_snippet_builder
 #. odoo-python
@@ -1472,15 +1547,39 @@ msgid "label field"
 msgstr "標籤欄位"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "matches"
+msgstr "符合"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "matches none of"
+msgstr "不符合"
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 msgid "name, email, city"
 msgstr "name, email, city"
 
 #. module: woow_snippet_builder
 #. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "parent of"
+msgstr "是母項目"
+
+#. module: woow_snippet_builder
+#. odoo-python
 #: code:addons/woow_snippet_builder/controllers/main.py:0
 msgid "series field"
 msgstr "系列欄位"
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "starts with / ends with"
+msgstr "開首為／結尾為"
 
 #. module: woow_snippet_builder
 #. odoo-python

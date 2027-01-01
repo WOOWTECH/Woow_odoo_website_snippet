@@ -1,6 +1,6 @@
-"""Correct the widgets of edited copies of /ha-dashboard that never showed
-anything (see ``tools/snippet_shipped.py``).  Idempotent, and never stops the
-upgrade."""
+"""Correct the widgets of edited copies of /ha-dashboard, and remove numbers
+that nobody entered from the blocks of older versions (see
+``tools/snippet_shipped.py``).  Never stops the upgrade."""
 import logging
 
 from odoo import SUPERUSER_ID, api
