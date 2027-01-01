@@ -1,4 +1,9 @@
+import ast
+
+from lxml import etree
+
 from odoo.tests import new_test_user, tagged
+from odoo.tools.misc import file_open
 
 from odoo.addons.woow_snippet_builder.controllers.main import (
     _DEFAULT_TABLE_FIELDS, WoowSnippetController,
@@ -38,11 +43,31 @@ class TestTechnicalFields(WoowSnippetHttpCase):
 
     def test_recognised(self):
         fields = self.env['website.page']._fields
-        self.assertFalse([name for name, field in fields.items() if is_sensitive(field)
+        self.assertFalse([name for name, field in fields.items() if is_sensitive(field, self.env)
                           and name not in ('visibility_password', 'visibility_password_display')])
         for model, name in self._cases():
             with self.subTest(model=model, field=name):
-                self.assertTrue(is_sensitive(self.env[model]._fields[name]))
+                self.assertTrue(is_sensitive(self.env[model]._fields[name], self.env))
+
+    def test_shipped_pages_use_no_technical_field(self):
+        checked = 0
+        with file_open('woow_snippet_builder/views/ha_dashboard.xml', 'rb') as xml_file:
+            blocks = etree.parse(xml_file).findall('.//section[@data-model-name]')
+        for block in blocks:
+            model = block.get('data-model-name')
+            if model not in self.env:
+                continue
+            names = {leaf[0] for leaf in ast.literal_eval(block.get('data-domain') or '[]')
+                     if isinstance(leaf, tuple)}
+            for attribute in ('field-names', 'label-field', 'value-field', 'series-field',
+                              'stat-field', 'group-by'):
+                names.update(filter(None, (block.get(f'data-{attribute}') or '').split(',')))
+            for name in names:
+                if name in self.env[model]._fields:
+                    with self.subTest(model=model, field=name):
+                        self.assertFalse(is_sensitive(self.env[model]._fields[name], self.env))
+                        checked += 1
+        self.assertTrue(checked or 'ha.entity' not in self.env)
 
     def test_not_offered(self):
         for model, name in self._cases():
@@ -161,3 +186,67 @@ class TestTechnicalFields(WoowSnippetHttpCase):
         for domain in ("[('create_date', '!=', False)]", f"[('id', '<', {2 ** 31 - 1})]"):
             self.assertResult(self._rpc(
                 '/woow_snippet/stat', model_name='website.page', domain=domain))
+
+
+@tagged('post_install', '-at_install', 'woow_snippet_builder')
+class TestCustomFields(WoowSnippetHttpCase):
+
+    TECHNICAL = (
+        'x_license_key', 'x_pin', 'x_studio_pin_1', 'x_otp_seed', 'x_totp', 'x_hmac', 'x_salt', 'x_hash',
+        'x_signature', 'x_webhook', 'x_webhook_url', 'x_bearer', 'x_cookie', 'x_session_id', 'x_apikey',
+        'x_studio_secret')
+    CONTENT = (
+        'x_name', 'x_author_id', 'x_keyboard', 'x_keywords', 'x_pinned', 'x_shipping', 'x_hashtag',
+        'x_designature', 'x_sessions_held')
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+
+        def create(model, name, **values):
+            cls.env['ir.model.fields'].create({
+                'name': name, 'model_id': cls.env['ir.model']._get_id(model), 'ttype': 'char',
+                'field_description': name, **values})
+
+        for name in cls.TECHNICAL + cls.CONTENT:
+            create('website.menu', name)
+        create('website.track', 'x_first', related='visitor_id.access_token', store=False)
+        create('website.track', 'x_second', related='x_first', store=False)
+        create('website.track', 'x_plain', related='visitor_id.name', store=False)
+        create('website.track', 'x_computed', store=False, depends='visitor_id.access_token',
+               compute="for record in self:\n    record['x_computed'] = 'x'")
+
+    def test_names(self):
+        fields = self.env['website.menu']._fields
+        for names, expected in ((self.TECHNICAL, True), (self.CONTENT, False)):
+            for name in names:
+                with self.subTest(name=name):
+                    self.assertEqual(is_sensitive(fields[name], self.env), expected)
+        # the words are also used by fields of Odoo itself
+        fields = self.env['website.page']._fields
+        for name in ('key', 'website_meta_keywords'):
+            self.assertFalse(is_sensitive(fields[name], self.env), name)
+
+    def test_value_of_a_technical_field(self):
+        """Copies of copies, and fields computed from a technical field."""
+        fields = self.env['website.track']._fields
+        for name, expected in (('x_first', True), ('x_second', True), ('x_computed', True), ('x_plain', False)):
+            with self.subTest(name=name):
+                self.assertEqual(is_sensitive(fields[name], self.env), expected)
+        # a circle ends
+        self.patch(fields['x_plain'], 'related_field', fields['x_plain'])
+        self.assertFalse(is_sensitive(fields['x_plain'], self.env))
+
+    def test_dynamic_content_of_a_visitor(self):
+        menu = self.env['website.menu'].create({
+            'name': 'WoowSec menu', 'url': '/woowsec', 'x_pin': 'woowsec-4711', 'x_name': 'woowsec-shown'})
+        snippet = self.env['website.snippet.filter'].create({
+            'name': 'WoowSec custom', 'limit': 16, 'field_names': 'name,x_name,x_pin',
+            'filter_id': self.env['ir.filters'].create({
+                'name': 'WoowSec custom', 'model_id': 'website.menu', 'user_id': False,
+                'domain': repr([('id', '=', menu.id)])}).id})
+        html = ''.join(self.assertResult(self._rpc(
+            '/website/snippet/filters', filter_id=snippet.id, limit=16,
+            template_key='woow_snippet_builder.dynamic_filter_template_woow_card')))
+        self.assertIn('woowsec-shown', html)
+        self.assertNotIn('woowsec-4711', html)

@@ -62,6 +62,11 @@ SENSITIVE_FIELDS = frozenset({
 })
 _SENSITIVE_NAME = re.compile(
     r'token|passw|secret|credential|api_?key|private_?key', re.IGNORECASE)
+# Words that are only telling in the name of a custom field: modules of Odoo
+# also use them for other things (the ``key`` of a page).
+_SENSITIVE_CUSTOM_NAME = re.compile(
+    r'^x_(?:.*_)?(?:keys?|pin|otp|totp|hmac|salt|hash|signature|webhook|bearer|cookies?|session)(?:_|$)',
+    re.IGNORECASE)
 
 # Range of the integer columns and record ids in PostgreSQL.
 _INT_MIN, _INT_MAX = -2 ** 31, 2 ** 31 - 1
@@ -71,11 +76,23 @@ def _reject(message):
     raise UserError(message)
 
 
-def is_sensitive(field):
-    """Whether ``field`` (or a field it is the copy of) is in the list above."""
-    related = field.related if isinstance(field.related, str) else ''
-    return any(name in SENSITIVE_FIELDS or _SENSITIVE_NAME.search(name)
-               for name in (field.name, *related.split('.')) if name)
+def _is_sensitive_name(name):
+    return bool(name in SENSITIVE_FIELDS or _SENSITIVE_NAME.search(name)
+                or _SENSITIVE_CUSTOM_NAME.search(name))
+
+
+def is_sensitive(field, env):
+    """Whether ``field`` is a technical field by its name, or takes its value
+    from one: as its copy, also over several fields, or by its dependencies."""
+    seen = set()
+    while field and field not in seen:
+        seen.add(field)
+        related = field.related if isinstance(field.related, str) else ''
+        paths = (field.name, related, *env.registry.field_depends.get(field, ()))
+        if any(_is_sensitive_name(name) for path in paths for name in path.split('.')):
+            return True
+        field = field.related_field
+    return False
 
 
 def check_field(model, fname, *, stored=True, types=None, purpose=None):
@@ -97,7 +114,7 @@ def check_field(model, fname, *, stored=True, types=None, purpose=None):
     if field.groups:
         _reject(_('Field %(field)s is restricted and cannot be used',
                   field=repr(fname)))
-    if field.type in BLOCKED_TYPES or is_sensitive(field):
+    if field.type in BLOCKED_TYPES or is_sensitive(field, model.env):
         _reject(_('Field %(field)s cannot be used', field=repr(fname)))
     if stored and not field.store:
         _reject(_('Field %(field)s is not stored and cannot be used as %(purpose)s',

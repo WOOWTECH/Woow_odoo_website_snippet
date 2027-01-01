@@ -139,7 +139,7 @@ class WoowSnippetController(http.Controller):
                               _DEFAULT_TABLE_FIELDS.get(model._name, '').split(','))
             if name in computed_columns(model)
             or name in model._fields and not model._fields[name].groups
-            and not is_sensitive(model._fields[name])
+            and not is_sensitive(model._fields[name], model.env)
         ]
         return ','.join(names) or 'display_name'
 
@@ -205,7 +205,7 @@ class WoowSnippetController(http.Controller):
             # stat / chart / table display.
             if field.type == 'one2many' or field.type in BLOCKED_TYPES:
                 continue
-            if is_sensitive(field):
+            if is_sensitive(field, env):
                 continue
             string = column_label(Model, fname) if columns \
                 else field._description_string(env) or fname
@@ -465,7 +465,7 @@ class WoowSnippetController(http.Controller):
                                 'type': 'char', 'sortable': False})
                 valid_fields.append(fname)
                 continue
-            if fname in Model._fields and is_sensitive(Model._fields[fname]):
+            if fname in Model._fields and is_sensitive(Model._fields[fname], Model.env):
                 hidden_columns.append(fname)
                 continue
             field = check_field(Model, fname, stored=False,

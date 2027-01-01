@@ -129,42 +129,25 @@ _woow_prepare_values(self, limit=None, search_domain=None) → list[dict]
 2. `max_limit = max(self.limit, 16)` -- floor of 16 records
 3. `limit = min(limit, max_limit)` if limit given, else `max_limit`
 4. If no `self.filter_id` → return `[]`
-5. Get domain from `self.filter_id.sudo()._get_eval_domain()`
-6. If model has `is_published` field → AND with `[('is_published', '=', True)]`
-7. If `search_domain` → AND with search_domain
+5. If the `ir.filters` is archived, or the visitor may not read the model → return `[]`
+6. Check `search_domain` with `parse_domain` (rejected → return `[]`)
+7. Get domain from `self.filter_id.sudo()._get_eval_domain()` (only the definition of the filter is read with sudo), AND the website, the company and `is_published` where the model has these fields, AND `search_domain`
 8. Parse `filter_id.context` and `filter_id.sort` via `literal_eval`
-9. `self.env[model].sudo().search(domain, order=..., limit=limit)`
-10. Return `self._filter_records_to_values(records)`
+9. Search **as the visitor** (`self.env[model].sudo(False)`): ACL and record rules decide which records are found
+10. Return `self._filter_records_to_values(records.sudo())`
 
-**Key difference from native `_prepare_values`:** Keeps `.sudo()` throughout instead of calling `.sudo(False)`. This allows public website pages to read models like `res.partner` that have no public ACL rules.
+**Like native `_prepare_values`:** the records are searched with `.sudo(False)`; only the values of the records found are read with `.sudo()`. A model without a public ACL (e.g. `res.partner`) shows nothing to an anonymous visitor. Do not search with `.sudo()` here. `_filter_records_to_values` leaves out fields that the visitor may not read (`groups`) and technical fields (`is_sensitive` in `tools/snippet_guard.py`).
 
-**Code (complete):**
+**Code (search):**
 
 ```python
-def _woow_prepare_values(self, limit=None, search_domain=None):
-    self.ensure_one()
-    max_limit = max(self.limit, 16)
-    limit = limit and min(limit, max_limit) or max_limit
-    if not self.filter_id:
-        return []
-    filter_sudo = self.filter_id.sudo()
-    domain = filter_sudo._get_eval_domain()
-    if 'is_published' in self.env[filter_sudo.model_id]:
-        domain = expression.AND([
-            domain, [('is_published', '=', True)],
-        ])
-    if search_domain:
-        domain = expression.AND([domain, search_domain])
-    ctx = literal_eval(filter_sudo.context) if filter_sudo.context else {}
-    sort = literal_eval(filter_sudo.sort) if filter_sudo.sort else []
-    records = self.env[filter_sudo.model_id].sudo().with_context(
-        **ctx,
-    ).search(
-        domain,
-        order=','.join(sort) or None,
-        limit=limit,
-    )
-    return self._filter_records_to_values(records)
+Model = self.env[filter_sudo.model_id].sudo(False)
+if not Model.has_access('read'):
+    return []
+# ... domain = filter, website, company, is_published, search_domain
+records = Model.with_context(**ctx).search(
+    domain, order=','.join(sort) or None, limit=limit)
+return self._filter_records_to_values(records.sudo())
 ```
 
 #### 2.1.3 Method: `_filter_records_to_values`
@@ -295,7 +278,7 @@ Uses `odoo.tools.safe_eval.safe_eval` with restricted globals: `{'True': True, '
 
 ### 3.4 Data Access Pattern
 
-All public data endpoints use `.sudo()` on the target model. Access control is enforced by the model whitelist, not by Odoo ACL rules. This is a deliberate design choice because public website visitors do not have read access to most models (e.g., `res.partner`, `sale.order`).
+The data endpoints (`/woow_snippet/stat`, `/chart`, `/data_table`) are `auth='user'` and **never use `.sudo()` to search or read the data**: the ACL, record rules and field `groups` of the logged-in user apply (only the name of a linked record is read with it, like core does), and an anonymous visitor is asked to sign in. Two more limits apply on top: the model whitelist (3.2), and the technical fields that are never shown whatever the rights of the reader (`is_sensitive` in `tools/snippet_guard.py`). Do not add `.sudo()` to make a widget show something: give the reader the right, or do not show it.
 
 ---
 
@@ -1030,7 +1013,7 @@ class MyController(WoowSnippetController):
 
 1. `DynamicSnippet` JS widget sets `with_context: {woow_generic_mapping: true}` in RPC params
 2. `website.snippet.filter._render()` detects `.dynamic_filter_template_woow_` in template_key
-3. Calls `_woow_prepare_values()` which searches records with `.sudo()`
+3. Calls `_woow_prepare_values()` which searches records with the rights of the visitor (no `.sudo()`)
 4. `_filter_records_to_values()` sees `woow_generic_mapping` in context
 5. Maps fields positionally: first non-binary field → `field_0`, second → `field_1`, etc.
 6. First binary/image field → `image` (as `/web/image/...` URL)
@@ -1045,8 +1028,8 @@ class MyController(WoowSnippetController):
       → Detects '.dynamic_filter_template_woow_' in template_key
       → _woow_prepare_values(limit, search_domain)
         → filter_id.sudo()._get_eval_domain()
-        → Model.sudo().search(domain, order, limit)
-        → _filter_records_to_values(records)  [with woow_generic_mapping=True]
+        → Model.sudo(False).search(domain, order, limit)
+        → _filter_records_to_values(records.sudo())  [with woow_generic_mapping=True]
           → Returns [{field_0: ..., field_1: ..., image: ..., ...}, ...]
       → ir.qweb._render(template_key, {records: values})
       → Split HTML into list of element strings

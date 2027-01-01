@@ -276,7 +276,7 @@ class WebsiteSnippetFilter(models.Model):
                     # never render group-restricted fields to visitors
                     # who could not read them themselves
                     continue
-                if is_sensitive(field_meta):
+                if is_sensitive(field_meta, record.env):
                     continue
                 if field_meta.type in ('binary', 'image'):
                     if is_sample:
