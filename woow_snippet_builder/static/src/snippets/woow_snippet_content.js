@@ -48,11 +48,13 @@ export function updateWidget(widget, update) {
 
 /** Shortest interval between two automatic updates of a block, in seconds. */
 const MIN_REFRESH_SECONDS = 30;
+/** No automatic update this long after the last typing, in milliseconds. */
+const TYPING_TIME = 30 * 1000;
 
 /**
  * Load the data of a block again at the interval chosen in its options.
  * A turn is skipped while nobody can see the block (other browser tab, block
- * scrolled out of view), while somebody is typing in it, while the previous
+ * scrolled out of view), while somebody types in it, while the previous
  * turn is not finished, and once the visitor has to sign in.
  *
  * @param {Object} widget public widget
@@ -66,10 +68,15 @@ export function startAutoRefresh(widget, load) {
         return () => {};
     }
     let isLoading = false;
+    let lastTyped = -Infinity;
+    const onInput = () => {
+        lastTyped = Date.now();
+    };
+    el.addEventListener("input", onInput);
     const timer = setInterval(async () => {
         const { top, bottom } = el.getBoundingClientRect();
         if (isLoading || document.hidden || bottom <= 0 || top >= window.innerHeight
-                || el.contains(document.activeElement) || el.querySelector(".woow_login_required")) {
+                || Date.now() - lastTyped < TYPING_TIME || el.querySelector(".woow_login_required")) {
             return;
         }
         isLoading = true;
@@ -79,5 +86,8 @@ export function startAutoRefresh(widget, load) {
             isLoading = false;
         }
     }, Math.max(MIN_REFRESH_SECONDS, seconds) * 1000);
-    return () => clearInterval(timer);
+    return () => {
+        clearInterval(timer);
+        el.removeEventListener("input", onInput);
+    };
 }

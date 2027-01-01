@@ -1260,6 +1260,12 @@ msgid ""
 msgstr "資料載入失敗，請檢查網路連線後重新整理頁面。"
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_options.js:0
+msgid "The filter could not be checked. Check your connection and try again."
+msgstr "無法檢查篩選條件，請確認網路連線後再試一次。"
+
+#. module: woow_snippet_builder
 #. odoo-python
 #: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
 msgid ""

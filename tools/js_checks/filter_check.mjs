@@ -15,7 +15,9 @@ const OLD = "[('name','=','x')]";
 const REFUSED = "[('name', 'not ilike', 'x')]";
 const ACCEPTED = "[('name', 'ilike', 'x')]";
 const asked = [];
+let isOffline = false;
 const rpc = async (route, params) => {
+  if (isOffline) { throw new Error('Connection lost'); }
   asked.push([route, params.model_name]);
   return { problem: params.domain === REFUSED && 'In plain words' };
 };
@@ -52,6 +54,13 @@ await block.dialog.onConfirm();
 check(block.dialog && block.dataset.domain === OLD && block.drawn === 0, 'a refused filter is not stored, the dialog stays open');
 check(block.notices.join() === 'In plain words', 'the designer reads why');
 check(block.dialog && !block.dialog.confirmButtonRef.el.disabled, 'the filter can be confirmed again');
+isOffline = true;
+block.dialog.state.domain = ACCEPTED;
+await block.dialog.onConfirm().catch(() => {});
+check(block.dialog && !block.dialog.confirmButtonRef.el.disabled && block.dataset.domain === OLD,
+  'without an answer of the server: nothing is stored, the filter can be confirmed again');
+check(block.notices.length === 2 && block.notices[1].includes('Check your connection'), 'the designer reads that the check failed');
+isOffline = false;
 if (block.dialog) {
   block.dialog.state.domain = ACCEPTED;
   await block.dialog.onConfirm();

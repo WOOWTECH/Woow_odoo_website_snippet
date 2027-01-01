@@ -42,7 +42,12 @@ export const WoowBlockOptionMixin = {
         if (!modelName || !domain) {
             return true;
         }
-        const { problem } = await rpc("/woow_snippet/check_filter", { model_name: modelName, domain });
+        let problem;
+        try {
+            ({ problem } = await rpc("/woow_snippet/check_filter", { model_name: modelName, domain }));
+        } catch {
+            problem = _t("The filter could not be checked. Check your connection and try again.");
+        }
         if (problem) {
             this.bindService("notification").add(problem, {
                 title: _t("This filter was not applied"),
@@ -71,10 +76,14 @@ export const WoowBlockOptionMixin = {
         class FilterDialog extends DomainSelectorDialog {
             async onConfirm() {
                 this.confirmButtonRef.el.disabled = true;
-                if (await acceptsFilter(this.state.domain)) {
-                    await super.onConfirm();
-                } else if (this.confirmButtonRef.el) {
-                    this.confirmButtonRef.el.disabled = false;
+                try {
+                    if (await acceptsFilter(this.state.domain)) {
+                        await super.onConfirm();
+                    }
+                } finally {
+                    if (this.confirmButtonRef.el) {
+                        this.confirmButtonRef.el.disabled = false;
+                    }
                 }
             }
         }

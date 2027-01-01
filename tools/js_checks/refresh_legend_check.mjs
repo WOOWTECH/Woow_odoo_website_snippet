@@ -13,16 +13,20 @@ const check = (ok, msg) => { console.log(`${ok ? 'OK  ' : 'FAIL'} ${msg}`); if (
 // ---------------------------------------------------------------- updates
 const timers = new Map();
 const page = { hidden: false, activeElement: null };
-const names = ['setInterval', 'clearInterval', 'document', 'window'];
+const clock = { time: 1e12, now: () => clock.time };
+const names = ['setInterval', 'clearInterval', 'document', 'window', 'Date'];
 const { startAutoRefresh } = new Function(...names, `${read('woow_snippet_content.js')}; return { startAutoRefresh };`)(
   (run, ms) => { timers.set(timers.size + 1, { run, ms }); return timers.size; },
-  (id) => timers.delete(id), page, { innerHeight: 800 });
+  (id) => timers.delete(id), page, { innerHeight: 800 }, clock);
 
 const make = (refreshInterval, values = {}) => {
   timers.clear();
   const state = { rect: { top: 10, bottom: 90 }, login: false, calls: 0 };
   const el = {
     dataset: { refreshInterval }, getBoundingClientRect: () => state.rect,
+    listeners: new Set(),
+    addEventListener: (type, run) => type === 'input' && el.listeners.add(run),
+    removeEventListener: (type, run) => el.listeners.delete(run),
     contains: (other) => other === el, querySelector: () => (state.login ? {} : null),
   };
   state.el = el;
@@ -53,8 +57,13 @@ for (const rect of [{ top: 900, bottom: 990 }, { top: -90, bottom: -10 }, { top:
 }
 check(block.calls === 2, 'paused while the block is out of view');
 block.rect = { top: 10, bottom: 90 };
-page.activeElement = block.el; await block.tick(); page.activeElement = null;
+const type = () => block.el.listeners.forEach((run) => run());
+page.activeElement = block.el; type(); await block.tick();
+clock.time += 29000; await block.tick();
 check(block.calls === 2, 'paused while somebody types in the block');
+clock.time += 2000; await block.tick();
+check(block.calls === 3, 'continues 30 seconds after the last input, also when the input keeps the focus');
+page.activeElement = null; block.calls = 2;
 block.login = true; await block.tick(); block.login = false;
 check(block.calls === 2, 'paused once the visitor has to sign in');
 let finish;
@@ -64,7 +73,7 @@ check(block.calls === 3, 'one request at a time');
 finish(); await new Promise((r) => setTimeout(r, 5)); await block.tick();
 check(block.calls === 4, 'continues after a slow request');
 block.stop();
-check(timers.size === 0, 'the timer is removed');
+check(timers.size === 0 && !block.el.listeners.size, 'the timer and the listener are removed');
 
 for (const name of ['s_woow_stat', 's_woow_chart', 's_woow_data_table']) {
   let widget;

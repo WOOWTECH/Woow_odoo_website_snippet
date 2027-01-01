@@ -1259,6 +1259,12 @@ msgid ""
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_options.js:0
+msgid "The filter could not be checked. Check your connection and try again."
+msgstr ""
+
+#. module: woow_snippet_builder
 #. odoo-python
 #: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
 msgid ""
