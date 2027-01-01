@@ -130,7 +130,9 @@ class TestTechnicalFields(WoowSnippetHttpCase):
         ir_filter = self.env['ir.filters'].create({
             'name': 'WoowSec technical', 'model_id': 'website.menu', 'user_id': False,
             'domain': "[('url', '!=', False)]"})
-        menu = self.env['website.menu'].create({'name': 'WoowSec menu', 'url': '/woowsec-technical'})
+        menu = self.env['website.menu'].create({
+            'name': 'WoowSec menu', 'url': '/woowsec-technical',
+            'website_id': self.env['website'].get_current_website().id})
         ir_filter.domain = repr([('id', '=', menu.id)])
         snippet = self.env['website.snippet.filter'].create({
             'name': 'WoowSec technical', 'filter_id': ir_filter.id, 'limit': 16,
@@ -239,7 +241,8 @@ class TestCustomFields(WoowSnippetHttpCase):
 
     def test_dynamic_content_of_a_visitor(self):
         menu = self.env['website.menu'].create({
-            'name': 'WoowSec menu', 'url': '/woowsec', 'x_pin': 'woowsec-4711', 'x_name': 'woowsec-shown'})
+            'name': 'WoowSec menu', 'url': '/woowsec', 'x_pin': 'woowsec-4711', 'x_name': 'woowsec-shown',
+            'website_id': self.env['website'].get_current_website().id})
         snippet = self.env['website.snippet.filter'].create({
             'name': 'WoowSec custom', 'limit': 16, 'field_names': 'name,x_name,x_pin',
             'filter_id': self.env['ir.filters'].create({

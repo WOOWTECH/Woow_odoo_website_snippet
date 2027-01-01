@@ -239,3 +239,26 @@ class TestSnippetFilterActionServerAnonymous(WoowSnippetHttpCase):
             'limit': 4, 'action_server_id': action.id,
         })
         self.assertIn('W00W-S3CR3T', self._render_anonymously(snippet_filter))
+
+
+@tagged('post_install', '-at_install', 'woow_snippet_builder')
+class TestDynamicContentOfWebsites(WoowSnippetHttpCase):
+
+    def test_records_of_another_website_are_not_shown(self):
+        """Each website shows its own records and the shared ones."""
+        current = self.env['website'].get_current_website()
+        other = self.env['website'].create({'name': 'WoowSite other'})
+        menus = self.env['website.menu'].create([
+            {'name': f'WoowSite {name}', 'url': '/woowsite', 'website_id': website_id}
+            for name, website_id in (('own', current.id), ('foreign', other.id), ('shared', False))])
+        snippet_filter = self.env['website.snippet.filter'].create({
+            'name': 'WoowSite menus', 'field_names': 'name', 'limit': 16,
+            'filter_id': self.env['ir.filters'].create({
+                'name': 'WoowSite menus', 'model_id': 'website.menu', 'user_id': False,
+                'domain': repr([('id', 'in', menus.ids)])}).id})
+        content = ''.join(self.assertResult(self._rpc(
+            '/website/snippet/filters', filter_id=snippet_filter.id, limit=16,
+            template_key='woow_snippet_builder.dynamic_filter_template_woow_card')))
+        self.assertIn('WoowSite own', content)
+        self.assertIn('WoowSite shared', content)
+        self.assertNotIn('WoowSite foreign', content)

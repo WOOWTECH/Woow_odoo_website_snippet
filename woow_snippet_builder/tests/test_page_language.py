@@ -50,6 +50,12 @@ class TestPageLanguage(WoowSnippetHttpCase):
     def test_dashboard_is_found_once(self):
         """The search of the website finds the page once, also when it was
         edited: the website then has a copy of it."""
+        def pages():
+            return self.env['website.page'].search([
+                ('url', '=', '/ha-dashboard'), ('website_id', 'in', (False, self.website.id))])
+
+        # start from the shipped page, also in a database where it was edited
+        pages().filtered('website_id').unlink()
         page = self.env.ref('woow_snippet_builder.ha_dashboard_page_view')
 
         def search(term):
@@ -59,5 +65,5 @@ class TestPageLanguage(WoowSnippetHttpCase):
         self.assertEqual(len(search('Complete overview')), 1)
         view = page.view_id.with_context(website_id=self.website.id, lang='en_US')
         view.arch = view.arch.replace('Complete overview', 'Woowsecoverview')
-        self.assertEqual(self.env['website.page'].search_count([('url', '=', '/ha-dashboard')]), 2)
+        self.assertEqual(len(pages()), 2)
         self.assertEqual(len(search('Woowsecoverview')), 1)
