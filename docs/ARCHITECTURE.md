@@ -762,7 +762,7 @@ graph LR
 | **WoowDynamicContent** | `s_woow_dynamic_content/000.js` | Extends DynamicSnippet with context/URL-based filtering | `_getSearchDomain()`, `_getRpcParameters()` |
 | **woow_stat options** | `s_woow_stat/options.js` | Editor panel: populates Model/Field/GroupBy selects | `willStart()`, `selectDataAttribute()`, `_renderCustomXML()` |
 | **woow_chart options** | `s_woow_chart/options.js` | Editor panel: populates Model/Label/Value/Series selects | `willStart()`, `selectDataAttribute()`, `_renderCustomXML()` |
-| **woow_data_table options** | `s_woow_data_table/options.js` | Editor panel: populates Model select, auto-fills first 5 fields | `willStart()`, `selectDataAttribute()`, `_renderCustomXML()` |
+| **woow_data_table options** | `s_woow_data_table/options.js` | Editor panel: populates Model select, fills in the default columns of the model | `willStart()`, `selectDataAttribute()`, `_renderCustomXML()` |
 | **woow_dynamic_content options** | `s_woow_dynamic_content/options.js` | Removes model filter restriction from native dynamic snippet options | `modelNameFilter: undefined` |
 | **snippets.xml** | `views/snippets/snippets.xml` | Registers "WoOW Dynamic" group in BLOCKS panel with 4 entries | N/A (declarative XML) |
 | **QWeb Templates** | `data/woow_dynamic_filter_templates.xml` | 6 rendering themes for dynamic content | `woow_tmpl_card`, `woow_tmpl_list`, `woow_tmpl_hero`, `woow_tmpl_compact`, `woow_tmpl_table`, `woow_tmpl_timeline` |
@@ -786,10 +786,10 @@ All snippet configuration is stored as HTML `data-*` attributes on the root `<se
 | `data-group-by` | string | `""` | Field name for breakdown list |
 | `data-domain` | string | `"[]"` | Odoo domain expression |
 | `data-sub-type` | enum | `"default"` | Visual style: `default`, `progress`, `trend`, `threshold` |
-| `data-target-value` | number | `"100"` | Target for progress/threshold calculations |
+| `data-target-value` | number | `""` | Target for progress/threshold calculations |
 | `data-threshold-warning` | number | `"50"` | Warning threshold percentage |
 | `data-threshold-danger` | number | `"25"` | Danger threshold percentage |
-| `data-previous-value` | number | `"0"` | Previous period value for trend delta |
+| `data-previous-value` | number | `""` | Previous period value for trend delta |
 
 ### Chart (`<section class="s_woow_chart">`)
 
@@ -800,7 +800,7 @@ All snippet configuration is stored as HTML `data-*` attributes on the root `<se
 | `data-label-field` | string | `""` | X-axis / category field (categorical type) |
 | `data-value-field` | string | `""` | Y-axis / aggregation field (numeric type) |
 | `data-series-field` | string | `""` | Multi-series grouping field (optional) |
-| `data-gauge-max` | number | `"100"` | Maximum value for gauge chart |
+| `data-gauge-max` | number | `""` | Maximum value for gauge chart |
 | `data-domain` | string | `"[]"` | Odoo domain expression |
 
 ### Data Table (`<section class="s_woow_data_table">`)

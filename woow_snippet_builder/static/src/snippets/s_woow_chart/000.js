@@ -2,8 +2,8 @@
 import publicWidget from "@web/legacy/js/public/public_widget";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
-import { errorText, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired } from "@woow_snippet_builder/snippets/woow_snippet_access";
-import { clearRenderedContent, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
+import { describeEmpty, describeError, describeStale, isAnonymousVisitor, isLoginRequiredError, renderLoginRequired, renderNotice } from "@woow_snippet_builder/snippets/woow_snippet_access";
+import { clearRenderedContent, startAutoRefresh, updateWidget } from "@woow_snippet_builder/snippets/woow_snippet_content";
 import { displayTitle } from "@woow_snippet_builder/snippets/woow_snippet_titles";
 import { loadJS } from "@web/core/assets";
 
@@ -26,9 +26,11 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
         await this._super(...arguments);
         updateWidget(this, () => this._ensureStructure());
         await this._loadAndRender();
+        this._stopRefresh = startAutoRefresh(this, () => this._loadAndRender());
     },
 
     destroy() {
+        this._stopRefresh?.();
         updateWidget(this, () => {
             this._destroyChart();
             clearRenderedContent(this.el);
@@ -71,6 +73,12 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
             return;
         }
 
+        if (ds.chartType === 'gauge' && !(parseFloat(ds.gaugeMax) > 0)) {
+            updateWidget(this, () => this._renderPlaceholder(
+                _t("Enter the maximum of the gauge in the Customize panel →")));
+            return;
+        }
+
         try {
             const result = await rpc('/woow_snippet/chart', {
                 model_name: ds.modelName,
@@ -81,7 +89,23 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
                 gauge_max: parseFloat(ds.gaugeMax) || 100,
                 series_field: ds.seriesField || '',
             });
-            await this._renderChart(result);
+            if (result && result.empty === 'no_module') {
+                updateWidget(this, () => this._renderNotice(describeEmpty(result.empty)));
+                return;
+            }
+            if (!result || !Array.isArray(result.labels) || !Array.isArray(result.datasets)) {
+                throw new Error("Unexpected answer");
+            }
+            const values = result.datasets.flatMap((dataset) => dataset.data);
+            if (!result.labels.length || !values.length) {
+                updateWidget(this, () => this._renderNotice(describeEmpty(result.empty)));
+            } else if (['pie', 'doughnut', 'polarArea'].includes(result.chart_type)
+                    && !values.some(Boolean)) {
+                // These charts have no axis: nothing at all would be drawn.
+                updateWidget(this, () => this._renderNotice({ text: _t("All values are zero.") }));
+            } else {
+                await this._renderChart(result);
+            }
         } catch (err) {
             if (isLoginRequiredError(err)) {
                 updateWidget(this, () => this._renderLoginRequired());
@@ -92,34 +116,36 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
     },
 
     _renderLoginRequired() {
-        renderLoginRequired(this.el.querySelector('.woow_chart_content'), 'fa-pie-chart');
+        this._destroyChart();
+        renderLoginRequired(
+            this.el.querySelector('.woow_chart_content'), 'fa-pie-chart', displayTitle(this.el.dataset));
     },
 
-    _renderPlaceholder() {
-        const el = this.el.querySelector('.woow_chart_content');
-        if (el) {
-            el.innerHTML = `
-                <div class="text-center text-muted py-5">
-                    <i class="fa fa-pie-chart fa-3x mb-2 d-block opacity-50"></i>
-                </div>`;
-            el.firstElementChild.append(_t("Configure this chart in the Customize panel →"));
-        }
+    /**
+     * Visitors read a plain sentence, the person who edits the page also what
+     * can be done about it.
+     */
+    _renderNotice({ text, detail }, isError = false) {
+        this._destroyChart();
+        renderNotice(this.el.querySelector('.woow_chart_content'), {
+            icon: 'fa-pie-chart',
+            title: displayTitle(this.el.dataset),
+            text,
+            detail: this.editableMode ? detail : '',
+            isError,
+        });
+    },
+
+    _renderPlaceholder(hint) {
+        this._renderNotice({
+            text: this.editableMode
+                ? hint || _t("Configure this chart in the Customize panel →")
+                : _t("This content has not been set up yet."),
+        });
     },
 
     _renderError(err) {
-        const el = this.el.querySelector('.woow_chart_content');
-        if (el) {
-            // Build the message with textContent: the error text comes from
-            // the server / request and must never be parsed as HTML.
-            const wrapper = document.createElement('div');
-            wrapper.className = 'text-center text-danger py-4';
-            const icon = document.createElement('i');
-            icon.className = 'fa fa-exclamation-triangle fa-2x mb-2 d-block';
-            const small = document.createElement('small');
-            small.textContent = errorText(err, _t("Error loading chart data"));
-            wrapper.append(icon, small);
-            el.replaceChildren(wrapper);
-        }
+        this._renderNotice(describeError(err), true);
     },
 
     _destroyChart() {
@@ -136,7 +162,7 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
         }
         updateWidget(this, () => {
             if (typeof Chart === 'undefined') {
-                this._renderError({message: _t("Chart.js library not available")});
+                this._renderError(new Error("Chart.js is not available"));
             } else {
                 this._drawChart(result);
             }
@@ -154,7 +180,12 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
         container.style.height = height + 'px';
 
         this._destroyChart();
-        container.innerHTML = '<canvas></canvas>';
+        container.innerHTML = `
+            <div class="d-flex flex-column h-100">
+                <div class="position-relative flex-grow-1" style="min-height:0;"><canvas></canvas></div>
+                <div class="woow_stale text-center text-danger small"></div>
+            </div>`;
+        container.querySelector('.woow_stale').textContent = describeStale(result.stale);
         const canvas = container.querySelector('canvas');
         const ctx = canvas.getContext('2d');
         const chartType = result.chart_type || 'bar';
@@ -187,6 +218,8 @@ publicWidget.registry.s_woow_chart = publicWidget.Widget.extend({
             config.options = config.options || {};
             config.options.plugins = config.options.plugins || {};
             config.options.plugins.legend = { display: false };
+        } else if (showLegend === '1' && !['gauge', 'funnel'].includes(chartType)) {
+            config.options.plugins.legend = { display: true };
         }
 
         this._chartInstance = new Chart(ctx, config);

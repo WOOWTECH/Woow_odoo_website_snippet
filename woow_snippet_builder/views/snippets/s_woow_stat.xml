@@ -12,19 +12,16 @@
                  data-group-by=""
                  data-domain="[]"
                  data-sub-type="default"
-                 data-target-value="100"
+                 data-target-value=""
                  data-threshold-warning="50"
                  data-threshold-danger="25"
-                 data-previous-value="0"
+                 data-previous-value=""
                  data-title=""
                  data-refresh-interval="0">
             <div class="container">
                 <div class="woow_stat_content text-center py-3">
                     <div class="display-4 fw-bold text-primary">—</div>
                     <div class="text-muted mt-1">Stat Card</div>
-                    <div class="progress mt-3 mx-auto" style="max-width:200px; height:6px;">
-                        <div class="progress-bar bg-primary" style="width:70%"></div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -35,8 +32,7 @@
               inherit_id="website.snippet_options">
         <xpath expr="." position="inside">
             <div data-js="woow_stat"
-                 data-selector=".s_woow_stat"
-                 data-no-preview="true">
+                 data-selector=".s_woow_stat">
 
                 <!-- ═══ Data Source ═══ -->
                 <we-title>Data Source</we-title>
@@ -68,7 +64,12 @@
                            data-no-preview="true">
                     <we-button data-select-data-attribute="">None</we-button>
                 </we-select>
+                <we-button data-name="filter_opt"
+                           data-edit-filter="true"
+                           data-no-preview="true"
+                           class="o_we_bg_brand_primary">Choose Filter…</we-button>
                 <we-input string="Filter (Domain)"
+                          data-select-data-attribute=""
                           data-attribute-name="domain"
                           data-no-preview="true"
                           placeholder="e.g. [('state','=','done')]"/>
@@ -76,8 +77,8 @@
                 <!-- ═══ Display ═══ -->
                 <we-title>Display</we-title>
                 <we-input string="Title"
+                          data-select-data-attribute=""
                           data-attribute-name="title"
-                          data-no-preview="true"
                           placeholder="e.g. Total Sales"/>
                 <we-select string="Style"
                            data-name="sub_type_opt"
@@ -95,30 +96,35 @@
 
                 <!-- Progress Bar options -->
                 <we-input string="Target Value"
+                          data-select-data-attribute=""
                           data-attribute-name="targetValue"
                           data-dependencies="progress_opt"
                           data-no-preview="true"
-                          placeholder="100"/>
+                          placeholder="e.g. 100"/>
 
                 <!-- Trend options -->
                 <we-input string="Previous Value"
+                          data-select-data-attribute=""
                           data-attribute-name="previousValue"
                           data-dependencies="trend_opt"
                           data-no-preview="true"
-                          placeholder="0"/>
+                          placeholder="e.g. 80"/>
 
                 <!-- Threshold options -->
                 <we-input string="Target"
+                          data-select-data-attribute=""
                           data-attribute-name="targetValue"
                           data-dependencies="threshold_opt"
                           data-no-preview="true"
-                          placeholder="100"/>
+                          placeholder="e.g. 100"/>
                 <we-input string="Warning Level %"
+                          data-select-data-attribute=""
                           data-attribute-name="thresholdWarning"
                           data-dependencies="threshold_opt"
                           data-no-preview="true"
                           placeholder="50"/>
                 <we-input string="Danger Level %"
+                          data-select-data-attribute=""
                           data-attribute-name="thresholdDanger"
                           data-dependencies="threshold_opt"
                           data-no-preview="true"
@@ -130,8 +136,6 @@
                            data-attribute-name="refreshInterval"
                            data-no-preview="true">
                     <we-button data-select-data-attribute="0">Off</we-button>
-                    <we-button data-select-data-attribute="5">Every 5s</we-button>
-                    <we-button data-select-data-attribute="10">Every 10s</we-button>
                     <we-button data-select-data-attribute="30">Every 30s</we-button>
                     <we-button data-select-data-attribute="60">Every 60s</we-button>
                 </we-select>

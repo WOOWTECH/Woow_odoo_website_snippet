@@ -11,7 +11,7 @@
                  data-label-field=""
                  data-value-field=""
                  data-domain="[]"
-                 data-gauge-max="100"
+                 data-gauge-max=""
                  data-series-field=""
                  data-title=""
                  data-chart-height="400"
@@ -28,7 +28,7 @@
                                 <div style="width:12px; height:90%; background:#3B82F6; border-radius:2px;"></div>
                                 <div style="width:12px; height:45%; background:#3B82F6; border-radius:2px;"></div>
                             </div>
-                            <div class="small">Chart</div>
+                            <div class="small">Chart (example)</div>
                         </div>
                     </div>
                 </div>
@@ -41,8 +41,7 @@
               inherit_id="website.snippet_options">
         <xpath expr="." position="inside">
             <div data-js="woow_chart"
-                 data-selector=".s_woow_chart"
-                 data-no-preview="true">
+                 data-selector=".s_woow_chart">
 
                 <!-- ═══ Data Source ═══ -->
                 <we-title>Data Source</we-title>
@@ -63,8 +62,14 @@
                            data-attribute-name="valueField"
                            data-no-preview="true">
                     <we-button data-select-data-attribute="">— Select Field —</we-button>
+                    <we-button data-select-data-attribute="id">Count</we-button>
                 </we-select>
+                <we-button data-name="filter_opt"
+                           data-edit-filter="true"
+                           data-no-preview="true"
+                           class="o_we_bg_brand_primary">Choose Filter…</we-button>
                 <we-input string="Filter (Domain)"
+                          data-select-data-attribute=""
                           data-attribute-name="domain"
                           data-no-preview="true"
                           placeholder="e.g. [('state','=','done')]"/>
@@ -103,17 +108,19 @@
                     <we-button data-select-data-attribute="">None</we-button>
                 </we-select>
                 <we-input string="Gauge Max"
+                          data-select-data-attribute=""
                           data-name="gauge_max_opt"
                           data-attribute-name="gaugeMax"
                           data-dependencies="chart_gauge"
                           data-no-preview="true"
-                          placeholder="100"/>
+                          title="Highest value of the scale. Gauges of older versions have 100 until it is changed, which suits percentages."
+                          placeholder="e.g. 100"/>
 
                 <!-- ═══ Display ═══ -->
                 <we-title>Display</we-title>
                 <we-input string="Title"
+                          data-select-data-attribute=""
                           data-attribute-name="title"
-                          data-no-preview="true"
                           placeholder="e.g. Sales by Region"/>
                 <we-select string="Chart Height"
                            data-attribute-name="chartHeight"
@@ -136,8 +143,6 @@
                            data-attribute-name="refreshInterval"
                            data-no-preview="true">
                     <we-button data-select-data-attribute="0">Off</we-button>
-                    <we-button data-select-data-attribute="5">Every 5s</we-button>
-                    <we-button data-select-data-attribute="10">Every 10s</we-button>
                     <we-button data-select-data-attribute="30">Every 30s</we-button>
                     <we-button data-select-data-attribute="60">Every 60s</we-button>
                 </we-select>

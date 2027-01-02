@@ -2,7 +2,7 @@ from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
 from odoo.addons.woow_snippet_builder.tools.snippet_guard import (
-    parse_domain, to_float, to_int,
+    explain_domain, parse_domain, to_float, to_int,
 )
 
 
@@ -33,6 +33,29 @@ class TestSnippetGuard(TransactionCase):
             ['&', ('code', '=', 'TW'), ('name', '!=', False)],
         )
 
+    def test_refused_conditions_in_words(self):
+        """What the filter editor of Odoo offers and a website page refuses."""
+        within = ("['&', ('create_date', '>=', datetime.datetime.combine(context_today(), "
+                  "datetime.time(0, 0, 0)).to_utc().strftime('%Y-%m-%d %H:%M:%S')), ('id', '>', 0)]")
+        for domain, words in (
+            (within, 'fixed values'),
+            ("[('user_id', '=', uid)]", 'fixed values'),
+            ("[('name', 'not ilike', 'x')]", 'does not contain'),
+            ("[('name', '=ilike', 'x%')]", 'starts with / ends with'),
+            ("['!', ('name', '=ilike', '%x')]", 'starts with / ends with'),
+            ("[('currency_id', 'any', [('name', '=', 'EUR')])]", 'matches'),
+            ("[('currency_id.name', '=', 'EUR')]", 'linked record'),
+            ("[('nope', '=', 1)]", 'nope'),
+        ):
+            with self.subTest(domain=domain):
+                self.assertIn(words, explain_domain(domain, self.Model))
+                with self.assertRaises(UserError):  # still refused
+                    parse_domain(domain, self.Model)
+        for domain in ('', '[]', "[('name', 'ilike', 'x'), ('code', 'not in', ['TW'])]",
+                       "['&', ('create_date', '>=', '2027-01-01 00:00:00'), "
+                       "('create_date', '<=', '2027-01-02 00:00:00')]"):
+            self.assertIs(explain_domain(domain, self.Model), False)
+
     def test_rejected_domains(self):
         bad = [
             # expressions: safe_eval used to accept them
@@ -60,6 +83,12 @@ class TestSnippetGuard(TransactionCase):
             "[('currency_id', '=', 'EUR')]",
             # like needs text values
             "[('code', 'like', 1)]",
+            # values PostgreSQL cannot compare
+            "[('id', '>', %d)]" % 10 ** 40,
+            "[('phone_code', 'in', [1, %d])]" % 2 ** 31,
+            "[('currency_id', '=', %d)]" % -2 ** 40,
+            "[('create_date', '=', 0)]",
+            r"[('code', '=', 'a\x00')]",
             # oversized
             "[" + ",".join(["('code', '=', 'TW')"] * 100) + "]",
             "[('code', 'in', [%s])]" % ",".join(["'x'"] * 600),

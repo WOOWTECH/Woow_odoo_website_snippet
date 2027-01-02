@@ -9,9 +9,10 @@ from .common import WoowSnippetHttpCase
 @tagged('post_install', '-at_install', 'woow_snippet_builder')
 class TestHaDashboard(WoowSnippetHttpCase):
 
-    def test_every_shipped_widget_has_data(self):
-        """Every widget of /ha-dashboard gets a valid answer: its fields
-        exist and can be used the way the page uses them."""
+    def test_every_shipped_widget_is_accepted(self):
+        """The server accepts the configuration of every widget of
+        /ha-dashboard: its fields exist and can be used the way the page uses
+        them.  Whether there is data to show is not checked."""
         if 'ha.instance' not in self.env:
             self.skipTest('odoo_ha_addon is not installed')
         new_test_user(self.env, login='woowsec_ha',

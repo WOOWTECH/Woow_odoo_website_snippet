@@ -34,14 +34,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.instance" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="HA Instances"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">HA Instances</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- A02: ha.device — count -->
@@ -49,14 +46,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.device" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="200"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Total Devices"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Total Devices</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- A03: ha.entity — count -->
@@ -64,14 +58,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="1000"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Total Entities"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Total Entities</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- A04: ha.area — count -->
@@ -79,14 +70,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.area" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="20"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Total Areas"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Total Areas</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- A05: ha.entity.history — count -->
@@ -94,14 +82,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="100000"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="History Records"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">History Records</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- A06: ha.entity.group — count -->
@@ -109,14 +94,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity.group" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="20"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Entity Groups"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Entity Groups</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- A07: ha.label — count -->
@@ -124,14 +106,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.label" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="20"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Labels"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Labels</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
 
@@ -147,14 +126,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.device" data-operation="count"
                          data-stat-field="" data-group-by="area_id" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Devices by Area"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Devices by Area</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- B02: ha.device — count by manufacturer (stat, group_by) -->
@@ -162,14 +138,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.device" data-operation="count"
                          data-stat-field="" data-group-by="manufacturer" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Devices by Manufacturer"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Devices by Manufacturer</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- B03: ha.device — bar chart by area -->
@@ -177,14 +150,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.device" data-chart-type="bar"
                          data-label-field="area_id" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Devices by Area (Bar)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Devices by Area (Bar)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- B04: ha.device — pie chart by manufacturer -->
@@ -192,14 +161,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.device" data-chart-type="pie"
                          data-label-field="manufacturer" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Devices by Manufacturer (Pie)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Devices by Manufacturer (Pie)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- B05: ha.device — doughnut chart by model -->
@@ -207,14 +172,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.device" data-chart-type="doughnut"
                          data-label-field="model" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Devices by Model (Doughnut)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Devices by Model (Doughnut)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- B06: ha.device — horizontal bar by manufacturer -->
@@ -222,14 +183,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.device" data-chart-type="bar_horizontal"
                          data-label-field="manufacturer" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Devices by Manufacturer (H-Bar)" data-chart-height="400"
                          data-show-legend="0" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Devices by Manufacturer (H-Bar)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- B07: ha.device — data table (full) -->
@@ -240,16 +197,7 @@
                          data-domain="[]" data-page-size="10"
                          data-searchable="1" data-sortable="1"
                          data-title="Device List" data-refresh-interval="60">
-                    <div class="container"><div class="woow_data_table_content">
-                        <table class="table table-sm table-hover mb-0">
-                            <thead class="table-light"><tr>
-                                <th>Name</th><th>Manufacturer</th><th>Model</th><th>Area</th><th>SW Version</th><th>HW Version</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
-                            </tbody>
-                        </table>
-                    </div></div>
+                    <div class="container"><div class="woow_data_table_content"></div></div>
                 </section>
 
 
@@ -265,29 +213,23 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity" data-operation="count"
                          data-stat-field="" data-group-by="domain" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Entities by Domain"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Entities by Domain</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- C02: ha.entity — count by area (stat) -->
                 <section class="s_woow_stat pt8 pb8"
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity" data-operation="count"
-                         data-stat-field="" data-group-by="area_id" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-stat-field="" data-group-by="display_area_id" data-domain="[]"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Entities by Area"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Entities by Area</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- C03: ha.entity — count by device (stat) -->
@@ -295,14 +237,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity" data-operation="count"
                          data-stat-field="" data-group-by="device_id" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Entities per Device"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Entities per Device</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- C04: ha.entity — pie by domain -->
@@ -310,29 +249,21 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="pie"
                          data-label-field="domain" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Entities by Domain (Pie)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Entities by Domain (Pie)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- C05: ha.entity — bar by area -->
                 <section class="s_woow_chart pt8 pb8"
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="bar"
-                         data-label-field="area_id" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-label-field="display_area_id" data-value-field="id"
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Entities by Area (Bar)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Entities by Area (Bar)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- C06: ha.entity — doughnut by domain -->
@@ -340,14 +271,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="doughnut"
                          data-label-field="domain" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Entity Domain Distribution (Doughnut)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Entity Domain Distribution (Doughnut)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- C07: ha.entity — radar by domain -->
@@ -355,14 +282,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="radar"
                          data-label-field="domain" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Entity Domain Radar" data-chart-height="400"
                          data-show-legend="0" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Entity Domain Radar</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- C08: ha.entity — polar area by domain -->
@@ -370,54 +293,32 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="polarArea"
                          data-label-field="domain" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Entity Domain (Polar Area)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Entity Domain (Polar Area)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- C09: ha.entity — data table (full) -->
                 <section class="s_woow_data_table pt16 pb16"
                          data-snippet="s_woow_data_table"
                          data-model-name="ha.entity"
-                         data-field-names="entity_id,name,domain,entity_state,area_id,device_id,last_changed"
+                         data-field-names="name,entity_state,woow_unit,woow_status,display_area_id,device_id,last_changed"
                          data-domain="[]" data-page-size="10"
                          data-searchable="1" data-sortable="1"
                          data-title="Entity List" data-refresh-interval="60">
-                    <div class="container"><div class="woow_data_table_content">
-                        <table class="table table-sm table-hover mb-0">
-                            <thead class="table-light"><tr>
-                                <th>Entity ID</th><th>Name</th><th>Domain</th><th>State</th><th>Area</th><th>Device</th><th>Last Changed</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
-                            </tbody>
-                        </table>
-                    </div></div>
+                    <div class="container"><div class="woow_data_table_content"></div></div>
                 </section>
 
                 <!-- C10: ha.entity — sensor entities only (filtered table) -->
                 <section class="s_woow_data_table pt8 pb16"
                          data-snippet="s_woow_data_table"
                          data-model-name="ha.entity"
-                         data-field-names="entity_id,name,entity_state,area_id,last_changed"
+                         data-field-names="name,entity_state,woow_unit,woow_status,display_area_id,last_changed"
                          data-domain="[('domain','=','sensor')]" data-page-size="10"
                          data-searchable="1" data-sortable="1"
                          data-title="Sensor Entities" data-refresh-interval="60">
-                    <div class="container"><div class="woow_data_table_content">
-                        <table class="table table-sm table-hover mb-0">
-                            <thead class="table-light"><tr>
-                                <th>Entity ID</th><th>Name</th><th>State</th><th>Area</th><th>Last Changed</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
-                            </tbody>
-                        </table>
-                    </div></div>
+                    <div class="container"><div class="woow_data_table_content"></div></div>
                 </section>
 
 
@@ -433,14 +334,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.area" data-operation="sum"
                          data-stat-field="entity_count" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="1000"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Total Entities across Areas"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Total Entities across Areas</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- D02: ha.area — avg entity_count (stat) -->
@@ -448,14 +346,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.area" data-operation="avg"
                          data-stat-field="entity_count" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Avg Entities per Area"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Avg Entities per Area</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- D03: ha.area — bar entity_count -->
@@ -463,14 +358,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.area" data-chart-type="bar"
                          data-label-field="name" data-value-field="entity_count"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Entities per Area (Bar)" data-chart-height="400"
                          data-show-legend="0" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Entities per Area (Bar)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- D04: ha.area — horizontal bar entity_count -->
@@ -478,14 +369,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.area" data-chart-type="bar_horizontal"
                          data-label-field="name" data-value-field="entity_count"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Entities per Area (H-Bar)" data-chart-height="400"
                          data-show-legend="0" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Entities per Area (H-Bar)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- D05: ha.area — data table -->
@@ -496,16 +383,7 @@
                          data-domain="[]" data-page-size="25"
                          data-searchable="1" data-sortable="1"
                          data-title="Area List" data-refresh-interval="60">
-                    <div class="container"><div class="woow_data_table_content">
-                        <table class="table table-sm table-hover mb-0">
-                            <thead class="table-light"><tr>
-                                <th>Name</th><th>Area ID</th><th>Entity Count</th><th>Floor</th><th>Icon</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
-                            </tbody>
-                        </table>
-                    </div></div>
+                    <div class="container"><div class="woow_data_table_content"></div></div>
                 </section>
 
 
@@ -521,14 +399,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="avg"
                          data-stat-field="num_state" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Avg Numeric State"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Avg Numeric State</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- E02: ha.entity.history — max num_state (stat) -->
@@ -536,14 +411,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="max"
                          data-stat-field="num_state" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="1000"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Max Numeric State"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Max Numeric State</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- E03: ha.entity.history — min num_state (stat) -->
@@ -551,14 +423,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="min"
                          data-stat-field="num_state" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Min Numeric State"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Min Numeric State</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- E04: ha.entity.history — count by domain (stat) -->
@@ -566,14 +435,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="count"
                          data-stat-field="" data-group-by="domain" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="History by Domain"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">History by Domain</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- E05: ha.entity.history — count by entity_state (stat) -->
@@ -581,14 +447,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="count"
                          data-stat-field="" data-group-by="entity_state" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="History by State"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">History by State</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- E06: ha.entity.history — avg num_state by domain (stat) -->
@@ -596,14 +459,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity.history" data-operation="avg"
                          data-stat-field="num_state" data-group-by="domain" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Avg State by Domain"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Avg State by Domain</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- E07: ha.entity.history — bar chart by domain -->
@@ -611,14 +471,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity.history" data-chart-type="bar"
                          data-label-field="domain" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="History Count by Domain (Bar)" data-chart-height="400"
                          data-show-legend="0" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">History Count by Domain (Bar)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- E08: ha.entity.history — pie chart by entity_state -->
@@ -626,14 +482,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity.history" data-chart-type="pie"
                          data-label-field="entity_state" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="History by State (Pie)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">History by State (Pie)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- E09: ha.entity.history — doughnut by domain -->
@@ -641,14 +493,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity.history" data-chart-type="doughnut"
                          data-label-field="domain" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="History Domain Distribution (Doughnut)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">History Domain Distribution (Doughnut)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- E10: ha.entity.history — line chart (trend by time) -->
@@ -656,14 +504,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity.history" data-chart-type="line"
                          data-label-field="last_changed" data-value-field="num_state"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="History Trend (Line)" data-chart-height="400"
                          data-show-legend="0" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">History Trend (Line)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- E11: ha.entity.history — bar_stacked by domain with entity_state series -->
@@ -671,14 +515,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity.history" data-chart-type="bar_stacked"
                          data-label-field="domain" data-value-field="id"
-                         data-domain="[]" data-gauge-max="100" data-series-field="entity_state"
+                         data-domain="[]" data-gauge-max="" data-series-field="entity_state"
                          data-title="History Domain x State (Stacked)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">History Domain x State (Stacked)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- E12: ha.entity.history — data table (full details) -->
@@ -689,16 +529,7 @@
                          data-domain="[]" data-page-size="25"
                          data-searchable="1" data-sortable="1"
                          data-title="History Records (Full)" data-refresh-interval="60">
-                    <div class="container"><div class="woow_data_table_content">
-                        <table class="table table-sm table-hover mb-0">
-                            <thead class="table-light"><tr>
-                                <th>Entity Name</th><th>Entity ID</th><th>Domain</th><th>State</th><th>Numeric</th><th>Last Changed</th><th>Last Updated</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
-                            </tbody>
-                        </table>
-                    </div></div>
+                    <div class="container"><div class="woow_data_table_content"></div></div>
                 </section>
 
                 <!-- E13: ha.entity.history — sensor history only (filtered table) -->
@@ -709,16 +540,7 @@
                          data-domain="[('domain','=','sensor')]" data-page-size="25"
                          data-searchable="1" data-sortable="1"
                          data-title="Sensor History" data-refresh-interval="60">
-                    <div class="container"><div class="woow_data_table_content">
-                        <table class="table table-sm table-hover mb-0">
-                            <thead class="table-light"><tr>
-                                <th>Entity Name</th><th>State</th><th>Numeric</th><th>Last Changed</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
-                            </tbody>
-                        </table>
-                    </div></div>
+                    <div class="container"><div class="woow_data_table_content"></div></div>
                 </section>
 
                 <!-- E14: ha.entity.history — switch history only (filtered table) -->
@@ -729,16 +551,7 @@
                          data-domain="[('domain','=','switch')]" data-page-size="25"
                          data-searchable="1" data-sortable="1"
                          data-title="Switch History" data-refresh-interval="60">
-                    <div class="container"><div class="woow_data_table_content">
-                        <table class="table table-sm table-hover mb-0">
-                            <thead class="table-light"><tr>
-                                <th>Entity Name</th><th>State</th><th>Last Changed</th><th>Last Updated</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
-                            </tbody>
-                        </table>
-                    </div></div>
+                    <div class="container"><div class="woow_data_table_content"></div></div>
                 </section>
 
                 <!-- E15: ha.entity.history — light history only (filtered table) -->
@@ -749,16 +562,7 @@
                          data-domain="[('domain','=','light')]" data-page-size="25"
                          data-searchable="1" data-sortable="1"
                          data-title="Light History" data-refresh-interval="60">
-                    <div class="container"><div class="woow_data_table_content">
-                        <table class="table table-sm table-hover mb-0">
-                            <thead class="table-light"><tr>
-                                <th>Entity Name</th><th>State</th><th>Numeric</th><th>Last Changed</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
-                            </tbody>
-                        </table>
-                    </div></div>
+                    <div class="container"><div class="woow_data_table_content"></div></div>
                 </section>
 
 
@@ -774,14 +578,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity.group" data-operation="sum"
                          data-stat-field="entity_count" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="500"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Total Grouped Entities"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Total Grouped Entities</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- F02: ha.entity.group — avg entity_count (stat) -->
@@ -789,14 +590,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity.group" data-operation="avg"
                          data-stat-field="entity_count" data-group-by="" data-domain="[]"
-                         data-sub-type="default" data-target-value="100"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Avg Entities per Group"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Avg Entities per Group</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- F03: ha.entity.group — bar by name -->
@@ -804,14 +602,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity.group" data-chart-type="bar"
                          data-label-field="name" data-value-field="entity_count"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Entities per Group (Bar)" data-chart-height="400"
                          data-show-legend="0" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Entities per Group (Bar)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- F04: ha.entity.group — pie by name -->
@@ -819,14 +613,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity.group" data-chart-type="pie"
                          data-label-field="name" data-value-field="entity_count"
-                         data-domain="[]" data-gauge-max="100" data-series-field=""
+                         data-domain="[]" data-gauge-max="" data-series-field=""
                          data-title="Group Distribution (Pie)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Group Distribution (Pie)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- F05: ha.entity.group — data table -->
@@ -837,16 +627,7 @@
                          data-domain="[]" data-page-size="25"
                          data-searchable="1" data-sortable="1"
                          data-title="Entity Group List" data-refresh-interval="60">
-                    <div class="container"><div class="woow_data_table_content">
-                        <table class="table table-sm table-hover mb-0">
-                            <thead class="table-light"><tr>
-                                <th>Name</th><th>Entity Count</th><th>Description</th><th>Active</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
-                            </tbody>
-                        </table>
-                    </div></div>
+                    <div class="container"><div class="woow_data_table_content"></div></div>
                 </section>
 
 
@@ -863,14 +644,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.device" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[('label_ids','!=',False)]"
-                         data-sub-type="default" data-target-value="200"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Labeled Devices"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Labeled Devices</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- G02: ha.entity — count of labeled entities (stat) -->
@@ -878,14 +656,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[('label_ids','!=',False)]"
-                         data-sub-type="default" data-target-value="500"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Labeled Entities"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Labeled Entities</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- G03: ha.area — count of labeled areas (stat) -->
@@ -893,14 +668,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.area" data-operation="count"
                          data-stat-field="" data-group-by="" data-domain="[('label_ids','!=',False)]"
-                         data-sub-type="default" data-target-value="20"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Labeled Areas"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Labeled Areas</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- G04: ha.device — bar chart by label -->
@@ -908,14 +680,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.device" data-chart-type="bar"
                          data-label-field="label_ids" data-value-field="id"
-                         data-domain="[('label_ids','!=',False)]" data-gauge-max="100" data-series-field=""
+                         data-domain="[('label_ids','!=',False)]" data-gauge-max="" data-series-field=""
                          data-title="Devices per Label (Bar)" data-chart-height="400"
                          data-show-legend="0" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Devices per Label (Bar)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- G05: ha.entity — pie chart by label -->
@@ -923,14 +691,10 @@
                          data-snippet="s_woow_chart"
                          data-model-name="ha.entity" data-chart-type="pie"
                          data-label-field="label_ids" data-value-field="id"
-                         data-domain="[('label_ids','!=',False)]" data-gauge-max="100" data-series-field=""
+                         data-domain="[('label_ids','!=',False)]" data-gauge-max="" data-series-field=""
                          data-title="Entities per Label (Pie)" data-chart-height="400"
                          data-show-legend="1" data-refresh-interval="60">
-                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;">
-                        <div class="text-center text-muted d-flex align-items-center justify-content-center h-100">
-                            <div><div class="small">Entities per Label (Pie)</div></div>
-                        </div>
-                    </div></div>
+                    <div class="container"><div class="woow_chart_content" style="position:relative; height:400px;"></div></div>
                 </section>
 
                 <!-- G06: ha.label — data table -->
@@ -941,16 +705,7 @@
                          data-domain="[]" data-page-size="25"
                          data-searchable="1" data-sortable="1"
                          data-title="Label List" data-refresh-interval="60">
-                    <div class="container"><div class="woow_data_table_content">
-                        <table class="table table-sm table-hover mb-0">
-                            <thead class="table-light"><tr>
-                                <th>Name</th><th>Label ID</th><th>Devices</th><th>Entities</th><th>Areas</th><th>Description</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
-                            </tbody>
-                        </table>
-                    </div></div>
+                    <div class="container"><div class="woow_data_table_content"></div></div>
                 </section>
 
 
@@ -966,14 +721,11 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.area" data-operation="count"
                          data-stat-field="" data-group-by="ha_instance_id" data-domain="[]"
-                         data-sub-type="default" data-target-value="20"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Instance Area Count"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Instance Area Count</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- H02: ha.entity — count per instance (stat) -->
@@ -981,34 +733,22 @@
                          data-snippet="s_woow_stat"
                          data-model-name="ha.entity" data-operation="count"
                          data-stat-field="" data-group-by="ha_instance_id" data-domain="[]"
-                         data-sub-type="default" data-target-value="1000"
+                         data-sub-type="default" data-target-value=""
                          data-threshold-warning="50" data-threshold-danger="25"
                          data-previous-value="0" data-title="Instance Entity Count"
                          data-refresh-interval="30">
-                    <div class="container"><div class="woow_stat_content text-center py-3">
-                        <div class="display-4 fw-bold text-primary">—</div>
-                        <div class="text-muted mt-1">Instance Entity Count</div>
-                    </div></div>
+                    <div class="container"><div class="woow_stat_content text-center py-3"></div></div>
                 </section>
 
                 <!-- H03: ha.instance — data table -->
                 <section class="s_woow_data_table pt16 pb32"
                          data-snippet="s_woow_data_table"
                          data-model-name="ha.instance"
-                         data-field-names="name,api_url,area_count,entity_count,last_sync_date,websocket_status"
+                         data-field-names="name,area_count,entity_count,last_sync_date,websocket_status"
                          data-domain="[]" data-page-size="10"
                          data-searchable="1" data-sortable="1"
                          data-title="HA Instance List" data-refresh-interval="60">
-                    <div class="container"><div class="woow_data_table_content">
-                        <table class="table table-sm table-hover mb-0">
-                            <thead class="table-light"><tr>
-                                <th>Name</th><th>API URL</th><th>Areas</th><th>Entities</th><th>Last Sync</th><th>WS Status</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
-                            </tbody>
-                        </table>
-                    </div></div>
+                    <div class="container"><div class="woow_data_table_content"></div></div>
                 </section>
 
             </div>

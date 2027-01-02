@@ -139,7 +139,7 @@ Paginated, searchable, sortable tables for displaying structured records.
 - **Column sorting** -- Click any header to toggle ascending / descending order
 - **Pagination** -- Configurable page size (10 / 25 / 50 / 100), up to 10 page buttons displayed
 - **XSS-safe** -- All cell values pass through `_escapeHtml()` before DOM insertion
-- **Auto-field detection** -- Selecting a model in the editor auto-populates the first 5 fields
+- **Auto-field detection** -- Selecting a model in the editor fills in a selection of columns made for it
 - **RPC endpoint** -- `POST /woow_snippet/data_table`
 
 <p align="center">
@@ -329,7 +329,7 @@ classDiagram
 
 ```
 woow_snippet_builder/
-├── __manifest__.py                          # Module metadata, version 18.0.2.0.4
+├── __manifest__.py                          # Module metadata, version 18.0.2.0.5
 ├── __init__.py
 │
 ├── controllers/
@@ -596,10 +596,10 @@ Click the snippet on the page to open the **CUSTOMIZE** panel on the right. Each
 | **Model** | Select from 28 whitelisted models |
 | **Operation** | `Count`, `Sum`, `Average`, `Min`, `Max`, `Count Distinct` |
 | **Field** | Numeric field for aggregation (not needed for Count) |
-| **Group By** | Optional breakdown field |
+| **Group By** | Optional breakdown field. The lines use the same operation as the card |
 | **Style** | `Default`, `Progress Bar`, `Trend`, `Threshold` |
-| **Target Value** | Target for progress bar / threshold styles |
-| **Previous Value** | Comparison value for trend style |
+| **Target Value** | Target for progress bar / threshold styles. Starts empty: the card shows the plain number until it is entered |
+| **Previous Value** | Comparison value for trend style. Starts empty |
 | **Domain** | Optional Odoo domain filter, e.g. `[('active','=',True)]` |
 
 <p align="center">
@@ -614,9 +614,9 @@ Click the snippet on the page to open the **CUSTOMIZE** panel on the right. Each
 | **Model** | Select from 28 whitelisted models |
 | **Chart Type** | `Bar`, `Line`, `Pie`, `Doughnut`, `Radar`, `Polar Area`, `Horizontal Bar`, `Stacked Bar`, `Gauge`, `Funnel` |
 | **Label Field** | Categorical field for X-axis / slices |
-| **Value Field** | Numeric field for Y-axis / values |
+| **Value Field** | Numeric field for Y-axis / values, or `Count` for the number of records |
 | **Series Field** | Optional second grouping for multi-series charts |
-| **Gauge Max** | Maximum value for gauge chart type |
+| **Gauge Max** | Maximum value for gauge chart type. Starts empty; gauges of older versions have 100 until it is changed, which suits percentages |
 | **Domain** | Optional Odoo domain filter |
 
 <p align="center">
@@ -629,16 +629,51 @@ Click the snippet on the page to open the **CUSTOMIZE** panel on the right. Each
 | Option | Description |
 |:-------|:------------|
 | **Model** | Select from 28 whitelisted models |
-| **Fields** | Comma-separated field names (auto-populated with first 5 on model change) |
+| **Columns** | Chosen from a list, dragged into order (filled in with a selection made for the model when it is chosen). Columns that cannot be shown on a website are left out of the table |
 | **Page Size** | `10`, `25`, `50`, or `100` rows per page |
 | **Searchable** | Enable / disable the search bar |
 | **Sortable** | Enable / disable column header sorting |
-| **Domain** | Optional Odoo domain filter |
+| **Domain** | Optional Odoo domain filter, typed or built with **Choose Filter…** (also in the Stat Card and the Chart). Conditions that a website page cannot use ("is within", "does not contain", "starts with", fields of linked records) are explained and not stored |
+
+A table of Home Assistant entities starts with the name, current value, unit,
+status, area and time of the last change.
 
 <p align="center">
   <img src="docs/screenshots/showcase_data_table.png" alt="Data Table configured with res.partner model -- showing Name, Email, City columns with search and pagination" width="720"/>
 </p>
 <p align="center"><em>Data Table configured for res.partner -- search, sort, and paginate through records</em></p>
+
+#### Auto Refresh
+
+Stat Card, Chart and Data Table can load their data again every 30 or 60
+seconds (30 is the shortest; blocks saved with 5 or 10 seconds use 30). Nothing
+is loaded in the website editor, in a hidden browser tab, for a block scrolled
+out of view or while somebody types in it.
+
+#### When there is nothing to show
+
+Every block keeps its title and says why it is empty. Visitors read a plain
+sentence; the website editor also shows what can be done about it.
+
+| Situation | Visitors read |
+|:----------|:--------------|
+| Not signed in, session expired | Sign in to view this content. |
+| No access rights | You do not have access to this data. |
+| No Home Assistant instance | No Home Assistant is connected yet. |
+| No entity group | No Home Assistant devices are shared with you yet. Ask your administrator for access. |
+| No data | There is no data to show yet. |
+| Connection lost | The data could not be loaded. Check your connection and reload the page. |
+| Wrong settings, server error | This content cannot be shown right now. |
+| Still loading, script blocked | Loading data… If nothing appears, please reload the page. |
+
+Blocks with Home Assistant data show "Data may be outdated, last updated …"
+when an instance is not connected or has sent nothing for an hour. Its status
+in a table then reads "Connected (data may be outdated)". From version
+18.0.7.14, odoo_ha_addon itself decides what is outdated (5 minutes by default,
+configurable); the hour is for older versions.
+
+Samples that Dynamic Content shows in the editor while no record is found are
+marked "Example"; they are never shown to visitors.
 
 ### Step 4 -- Save and Publish
 
@@ -704,11 +739,11 @@ class CustomSnippetController(WoowSnippetController):
 | **User rights** | The data endpoints and Dynamic Content search with the current user's environment (no `sudo()`); ACL and record rules apply (e.g. portal users only see published products) |
 | **Snippet filters** | `security/ir.model.access.csv` grants `website.group_website_designer` full access to `website.snippet.filter` (Dynamic Content filters); there is no public read access (core renders filters with `sudo()`). Only administrators (`base.group_system`) may bind a filter to a server action (`action_server_id`) that no existing filter uses yet: core runs it with `sudo()` for anonymous visitors |
 | **Whitelist** | `_validate_model()` checks the model name against `_get_allowed_models()` |
-| **Fields** | Fields must exist, must not carry a `groups` restriction and must be stored when used for domains, grouping, aggregation or sorting |
+| **Fields** | Fields must exist, must not carry a `groups` restriction and must be stored when used for domains, grouping, aggregation or sorting. Technical fields are not offered as content, and neither are fields that copy them or declare them as a dependency, also over several fields. A computed field whose dependencies are not declared completely cannot be recognised, and a computed field does not take over the `groups` of the fields it reads: declare all dependencies, and check custom computed fields before you show them on a website. A relational field shows the name of the linked record, so that name must not contain confidential values either |
 | **Domain parsing** | `ast.literal_eval()` only; leaves `(field, operator, value)` plus `&`, `|`, `!`; no dotted paths; operators `= != > >= < <= in not in ilike like`; relational fields compare ids only |
 | **Dynamic Content** | Visitor `search_domain` restricted to the filter's `field_names`; website, company and `is_published` restrictions like core; archived `ir.filters` are not served |
 | **Limits** | At most 50 groups (stat breakdown, chart labels), 100 rows per page, numeric parameters validated (`nan`/`inf` ignored) |
-| **Saved pages** | Blocks are stored with their configuration only (`data-*` attributes, classes, surrounding text); rendered content is not saved in the page. The widgets clear it when the editor stops them, the server applies the same rule to views and html fields, and the 18.0.2.0.4 upgrade brings existing pages to that state |
+| **Saved pages** | Blocks are stored with their configuration only (`data-*` attributes, classes, surrounding text); rendered content is not saved in the page. The widgets clear it when the editor stops them, the server applies the same rule to views and html fields, and the 18.0.2.0.4 upgrade brings existing pages to that state. The 18.0.2.0.5 upgrade does this once more, for copies of the shipped page that were left out. It also corrects the seven widgets of edited `/ha-dashboard` copies that could not show anything, when their settings are still the shipped ones, lets its four unchanged entity widgets show the area of the device for entities without an area of their own, updates the columns of the unchanged table of instances, and empties the target value of 100 that every older Stat Card started with and the editor could not change. The maximum of 100 of older gauges is kept. A saved chart, Stat Card or filter that uses a technical field which is not shown any more (e.g. a key, an address or a serial number) says that the content cannot be shown: choose another field. A table only leaves out that column |
 | **Editor endpoints** | `/woow_snippet/available_models` and `/woow_snippet/model_fields` require `website.group_website_restricted_editor` |
 | **XSS prevention** | Stat Card, Data Table and Chart escape every value written to the DOM (`_escapeHtml()` / `textContent`) |
 
@@ -731,8 +766,8 @@ Returns the list of whitelisted models with human-readable names.
 
 ```json
 [
-    {"model": "res.partner", "name": "Contact"},
-    {"model": "sale.order", "name": "Sales Order"}
+    {"model": "event.event", "name": "Event", "default_fields": "name,date_begin,date_end,address_id"},
+    {"model": "website.page", "name": "Page", "default_fields": "name,url,is_published"}
 ]
 ```
 
@@ -929,9 +964,9 @@ Returns paginated table data for the Data Table snippet.
 ```json
 {
     "columns": [
-        {"name": "name", "string": "Name", "type": "char"},
-        {"name": "email", "string": "Email", "type": "char"},
-        {"name": "city", "string": "City", "type": "char"}
+        {"name": "name", "string": "Name", "type": "char", "sortable": true},
+        {"name": "email", "string": "Email", "type": "char", "sortable": true},
+        {"name": "city", "string": "City", "type": "char", "sortable": true}
     ],
     "rows": [
         {"id": 1, "name": "Acme Corp", "email": "info@acme.com", "city": "New York"},
@@ -939,9 +974,18 @@ Returns paginated table data for the Data Table snippet.
     ],
     "total": 128,
     "offset": 0,
-    "limit": 25
+    "limit": 25,
+    "hidden_columns": [],
+    "empty": false
 }
 ```
+
+`hidden_columns` lists the requested fields that are left out. All three data
+endpoints return `empty`: `false`, or the reason why there is nothing to show
+(`no_module`: the app of the model is not installed, `no_instance`,
+`no_entity_group` or `no_data`), and `stale`: `false`, or
+`{"updated": "01/02/2027 04:30:00"}` for Home Assistant data that may be
+outdated (`updated` is `false` when the time is not known).
 
 ---
 

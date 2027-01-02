@@ -16,7 +16,7 @@ MODULE = 'woow_snippet_builder'
 # {language: {source text: translation}} of the few words used by the widgets
 WORDS = {
     'en_US': {'Yes': 'Yes', 'No': 'No', 'None': 'None', 'Count': 'Count'},
-    'zh_TW': {'Yes': '是', 'No': '否', 'None': '無', 'Count': '計數'},
+    'zh_TW': {'Yes': '是', 'No': '否', 'None': '無', 'Count': '筆數'},
 }
 
 

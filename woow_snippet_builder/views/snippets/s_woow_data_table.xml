@@ -18,7 +18,7 @@
                 <div class="woow_data_table_content">
                     <table class="table table-sm table-hover mb-0">
                         <thead class="table-light">
-                            <tr><th>Column A</th><th>Column B</th><th>Column C</th></tr>
+                            <tr><th>Column A (example)</th><th>Column B (example)</th><th>Column C (example)</th></tr>
                         </thead>
                         <tbody>
                             <tr><td class="text-muted">—</td><td class="text-muted">—</td><td class="text-muted">—</td></tr>
@@ -35,8 +35,7 @@
               inherit_id="website.snippet_options">
         <xpath expr="." position="inside">
             <div data-js="woow_data_table"
-                 data-selector=".s_woow_data_table"
-                 data-no-preview="true">
+                 data-selector=".s_woow_data_table">
 
                 <!-- ═══ Data Source ═══ -->
                 <we-title>Data Source</we-title>
@@ -46,12 +45,18 @@
                            data-no-preview="true">
                     <we-button data-select-data-attribute="">— Select Model —</we-button>
                 </we-select>
-                <we-input string="Columns"
-                          data-name="fields_opt"
-                          data-attribute-name="fieldNames"
-                          data-no-preview="true"
-                          placeholder="name, email, city"/>
+                <we-list string="Columns"
+                         data-name="columns_opt"
+                         data-select-columns=""
+                         data-not-editable="true"
+                         data-allow-empty="true"
+                         data-no-preview="true"/>
+                <we-button data-name="filter_opt"
+                           data-edit-filter="true"
+                           data-no-preview="true"
+                           class="o_we_bg_brand_primary">Choose Filter…</we-button>
                 <we-input string="Filter (Domain)"
+                          data-select-data-attribute=""
                           data-attribute-name="domain"
                           data-no-preview="true"
                           placeholder="e.g. [('active','=',True)]"/>
@@ -59,8 +64,8 @@
                 <!-- ═══ Table Settings ═══ -->
                 <we-title>Table Settings</we-title>
                 <we-input string="Title"
+                          data-select-data-attribute=""
                           data-attribute-name="title"
-                          data-no-preview="true"
                           placeholder="e.g. Customer List"/>
                 <we-select string="Page Size"
                            data-attribute-name="pageSize"
@@ -85,11 +90,16 @@
 
                 <!-- ═══ Advanced ═══ -->
                 <we-title>Advanced</we-title>
+                <we-input string="Column Names"
+                          data-select-data-attribute=""
+                          data-name="fields_opt"
+                          data-attribute-name="fieldNames"
+                          data-no-preview="true"
+                          placeholder="name, email, city"/>
                 <we-select string="Auto Refresh"
                            data-attribute-name="refreshInterval"
                            data-no-preview="true">
                     <we-button data-select-data-attribute="0">Off</we-button>
-                    <we-button data-select-data-attribute="10">Every 10s</we-button>
                     <we-button data-select-data-attribute="30">Every 30s</we-button>
                     <we-button data-select-data-attribute="60">Every 60s</we-button>
                 </we-select>

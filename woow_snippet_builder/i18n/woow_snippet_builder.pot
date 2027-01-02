@@ -16,6 +16,14 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid ""
+"\"%(field)s\" is a field of a linked record. Choose a field of the model "
+"itself."
+msgstr ""
+
+#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "%(percent)s of %(target)s"
@@ -34,6 +42,12 @@ msgid "%(start)s–%(end)s of %(total)s"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
+msgid "%(status)s (data may be outdated)"
+msgstr ""
+
+#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
 msgid "... (%s pages)"
@@ -45,9 +59,7 @@ msgid "10"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "100"
 msgstr ""
 
@@ -84,13 +96,21 @@ msgid "600px"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "API URL"
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/options.js:0
+msgid "Add Column"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Active"
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "Add a Home Assistant instance in the Home Assistant app of Odoo."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "Add the user to an entity group in the Home Assistant app of Odoo."
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -101,8 +121,28 @@ msgid "Advanced"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_chart/000.js:0
+msgid "All values are zero."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"An administrator can give you the access rights to the model of this block."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
 msgid "Area"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/controllers/main.py:0
+msgid "Area (only if set on the entity itself)"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -111,19 +151,9 @@ msgid "Area Analytics"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Area ID"
-msgstr ""
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
 msgid "Area List"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Areas"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -141,28 +171,24 @@ msgstr ""
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Avg Entities per Area"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Avg Entities per Group"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Avg Numeric State"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Avg State by Domain"
 msgstr ""
 
@@ -184,9 +210,13 @@ msgid "Boolean fields need boolean values"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.woow_snippets_list
 msgid "Chart"
+msgstr ""
+
+#. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart
+msgid "Chart (example)"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -205,24 +235,36 @@ msgid "Chart Type"
 msgstr ""
 
 #. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
+msgid "Choose Filter…"
+msgstr ""
+
+#. module: woow_snippet_builder
 #. odoo-javascript
-#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_chart/000.js:0
-msgid "Chart.js library not available"
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
+msgid "Choose the field to calculate with in the Customize panel →"
 msgstr ""
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
-msgid "Column A"
+msgid "Column A (example)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
-msgid "Column B"
+msgid "Column B (example)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table
-msgid "Column C"
+msgid "Column C (example)"
+msgstr ""
+
+#. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
+msgid "Column Names"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -267,6 +309,7 @@ msgstr ""
 #. module: woow_snippet_builder
 #. odoo-python
 #: code:addons/woow_snippet_builder/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Count"
 msgstr ""
@@ -280,6 +323,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "Count of %s"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Current value"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -300,19 +349,21 @@ msgid "Data Table"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "Data may be outdated, last updated %s"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "Data may be outdated, the time of the last update is not known"
+msgstr ""
+
+#. module: woow_snippet_builder
 #. odoo-python
 #: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
 msgid "Date values must be strings"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Description"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Device"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -327,56 +378,44 @@ msgid "Device List"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Devices"
-msgstr ""
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Area"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Area (Bar)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Manufacturer"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Manufacturer (H-Bar)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Manufacturer (Pie)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices by Model (Doughnut)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Devices per Label (Bar)"
 msgstr ""
 
@@ -390,11 +429,6 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
 msgid "Distinct count of %s"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Domain"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -414,70 +448,74 @@ msgid "Dynamic Content"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Entities"
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
+msgid "Enter a target value to show the progress."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_chart/000.js:0
+msgid "Enter the maximum of the gauge in the Customize panel →"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
+msgid "Enter the previous value to show the trend."
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities by Area"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities by Area (Bar)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities by Domain"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities by Domain (Pie)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities per Area (Bar)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities per Area (H-Bar)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities per Device"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities per Group (Bar)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entities per Label (Pie)"
 msgstr ""
 
@@ -487,28 +525,20 @@ msgid "Entity Analytics"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Entity Count"
-msgstr ""
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entity Domain (Polar Area)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entity Domain Distribution (Doughnut)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entity Domain Radar"
 msgstr ""
 
@@ -526,7 +556,6 @@ msgstr ""
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Entity Groups"
 msgstr ""
 
@@ -536,44 +565,9 @@ msgid "Entity History Analytics"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Entity ID"
-msgstr ""
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
 msgid "Entity List"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Entity Name"
-msgstr ""
-
-#. module: woow_snippet_builder
-#. odoo-javascript
-#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_chart/000.js:0
-msgid "Error loading chart data"
-msgstr ""
-
-#. module: woow_snippet_builder
-#. odoo-javascript
-#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
-msgid "Error loading data"
-msgstr ""
-
-#. module: woow_snippet_builder
-#. odoo-javascript
-#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
-msgid "Error loading table data"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
-msgid "Every 10s"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -585,15 +579,19 @@ msgstr ""
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
-msgid "Every 5s"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Every 60s"
+msgstr ""
+
+#. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_card
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_compact
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_hero
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_list
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_table
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.dynamic_filter_template_woow_timeline
+msgid "Example"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -632,15 +630,16 @@ msgid "Field %(field)s is restricted and cannot be used"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_options.js:0
+msgid "Filter"
+msgstr ""
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Filter (Domain)"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Floor"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -666,7 +665,6 @@ msgstr ""
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Group Distribution (Pie)"
 msgstr ""
 
@@ -689,7 +687,6 @@ msgstr ""
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "HA Instances"
 msgstr ""
 
@@ -699,35 +696,33 @@ msgid "HTTP Routing"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "HW Version"
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
+msgid ""
+"Highest value of the scale. Gauges of older versions have 100 until it is "
+"changed, which suits percentages."
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History Count by Domain (Bar)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History Domain Distribution (Doughnut)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History Domain x State (Stacked)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History Records"
 msgstr ""
 
@@ -740,28 +735,24 @@ msgstr ""
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History Trend (Line)"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History by Domain"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History by State"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "History by State (Pie)"
 msgstr ""
 
@@ -776,21 +767,22 @@ msgid "Horizontal Bar"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Icon"
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"Install the app in Odoo (for Home Assistant: odoo_ha_addon), or choose "
+"another model."
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Instance Area Count"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Instance Entity Count"
 msgstr ""
 
@@ -853,11 +845,6 @@ msgid "Label Field"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Label ID"
-msgstr ""
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
 msgid "Label List"
@@ -866,44 +853,31 @@ msgstr ""
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Labeled Areas"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Labeled Devices"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Labeled Entities"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Labels"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Last Changed"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Last Sync"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Last Updated"
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Last change"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -918,14 +892,8 @@ msgid "Line"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Manufacturer"
-msgstr ""
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Max Numeric State"
 msgstr ""
 
@@ -941,9 +909,14 @@ msgid "Maximum"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "May be outdated"
+msgstr ""
+
+#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Min Numeric State"
 msgstr ""
 
@@ -959,7 +932,6 @@ msgid "Minimum"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
@@ -979,11 +951,6 @@ msgid "Model %(model)s is not allowed"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Name"
-msgstr ""
-
-#. module: woow_snippet_builder
 #. odoo-python
 #: code:addons/woow_snippet_builder/controllers/main.py:0
 #: code:addons/woow_snippet_builder/tools/snippet_labels.py:0
@@ -994,8 +961,36 @@ msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"No Home Assistant devices are shared with you yet. Ask your administrator "
+"for access."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "No Home Assistant is connected yet."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"No record matches the model and the filter of this block, or the field has "
+"no values."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
 msgid "No records found"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "No value yet"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -1007,27 +1002,36 @@ msgid "None"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "Numeric"
-msgstr ""
-
-#. module: woow_snippet_builder
 #. odoo-python
 #: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
 msgid "Numeric fields need numeric values"
 msgstr ""
 
 #. module: woow_snippet_builder
-#. odoo-javascript
-#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
-msgid "Odoo Server Error"
-msgstr ""
-
-#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Off"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Offline"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "On"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Online"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -1119,11 +1123,6 @@ msgid "Relational fields can only be compared to ids"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "SW Version"
-msgstr ""
-
-#. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
 msgid "Search..."
@@ -1190,8 +1189,9 @@ msgid "Stat Card"
 msgstr ""
 
 #. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "State"
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Status"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -1238,6 +1238,82 @@ msgid "Text fields need text values"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "The app that provides this data is not installed."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid ""
+"The condition \"%(condition)s\" cannot be used on a website page. Use for "
+"example \"contains\", \"is in\" or \"is not in\"."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"The data could not be loaded. Check your connection and reload the page."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_options.js:0
+msgid "The filter could not be checked. Check your connection and try again."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid ""
+"The filter is not written correctly, or it depends on the current date or "
+"user (\"is within\"). Use fixed values, for example \"is between\" two "
+"dates."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid ""
+"The server sent no usable answer. Check the settings of this block; the "
+"cause is in the server log."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "There is no data to show yet."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
+msgid "These columns cannot be shown on a website: %s"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_access.js:0
+msgid "This content cannot be shown right now."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_chart/000.js:0
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_data_table/000.js:0
+#: code:addons/woow_snippet_builder/static/src/snippets/s_woow_stat/000.js:0
+msgid "This content has not been set up yet."
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-javascript
+#: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_options.js:0
+msgid "This filter was not applied"
+msgstr ""
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Threshold"
 msgstr ""
@@ -1264,41 +1340,42 @@ msgstr ""
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Total Areas"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Total Devices"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Total Entities"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Total Entities across Areas"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-javascript
 #: code:addons/woow_snippet_builder/static/src/snippets/woow_snippet_titles.js:0
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
 msgid "Total Grouped Entities"
 msgstr ""
 
 #. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
 msgid "Trend (Delta)"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_columns.py:0
+msgid "Unit"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -1321,11 +1398,6 @@ msgstr ""
 #. module: woow_snippet_builder
 #: model:ir.model,name:woow_snippet_builder.model_ir_ui_view
 msgid "View"
-msgstr ""
-
-#. module: woow_snippet_builder
-#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.ha_dashboard_page
-msgid "WS Status"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -1403,6 +1475,12 @@ msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "child of"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
 #: code:addons/woow_snippet_builder/controllers/main.py:0
 msgid "column"
 msgstr ""
@@ -1416,7 +1494,24 @@ msgstr ""
 #. module: woow_snippet_builder
 #. odoo-python
 #: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "does not contain"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
 msgid "domain field"
+msgstr ""
+
+#. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_chart_options
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
+msgid "e.g. 100"
+msgstr ""
+
+#. module: woow_snippet_builder
+#: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_stat_options
+msgid "e.g. 80"
 msgstr ""
 
 #. module: woow_snippet_builder
@@ -1464,14 +1559,38 @@ msgid "label field"
 msgstr ""
 
 #. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "matches"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "matches none of"
+msgstr ""
+
+#. module: woow_snippet_builder
 #: model_terms:ir.ui.view,arch_db:woow_snippet_builder.s_woow_data_table_options
 msgid "name, email, city"
 msgstr ""
 
 #. module: woow_snippet_builder
 #. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "parent of"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
 #: code:addons/woow_snippet_builder/controllers/main.py:0
 msgid "series field"
+msgstr ""
+
+#. module: woow_snippet_builder
+#. odoo-python
+#: code:addons/woow_snippet_builder/tools/snippet_guard.py:0
+msgid "starts with / ends with"
 msgstr ""
 
 #. module: woow_snippet_builder

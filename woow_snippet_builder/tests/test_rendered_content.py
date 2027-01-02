@@ -183,6 +183,49 @@ class TestStoredContent(TransactionCase):
         self.assertEqual(self._read(partner, 'comment'), EMPTY_PAGE + '<p>not closed')
         self.assertEqual(clean_stored_content(self.env), {})
 
+    def test_copy_of_a_shipped_view_is_cleaned(self):
+        """A copy keeps the file name of the shipped view, which is left alone."""
+        shipped = self.env.ref('woow_snippet_builder.ha_dashboard_page')
+        copy = shipped.copy({'website_id': self.env['website'].create({'name': 'WoowSec'}).id})
+        self.assertTrue(copy.arch_fs.startswith('woow_snippet_builder/'))
+        self.assertFalse(copy.arch_updated)
+        for view in (shipped, copy):
+            self._write(view, 'arch_db', {'en_US': RENDERED_PAGE})
+        clean_stored_content(self.env)
+        self.assertEqual(self._read(copy, 'arch_db'), {'en_US': EMPTY_PAGE})
+        self.assertEqual(self._read(shipped, 'arch_db'), {'en_US': RENDERED_PAGE})
+
+    def test_upgrade_cleans_copies_that_were_left_out(self):
+        """The upgrade to 18.0.2.0.4 left out copies that are not marked as
+        edited, so the next one cleans the stored pages again."""
+        shipped = self.env.ref('woow_snippet_builder.ha_dashboard_page')
+        copy = shipped.copy({'website_id': self.env['website'].create({'name': 'WoowSec'}).id})
+        self.assertFalse(copy.arch_updated)
+        arch = '<t t-name="x">%s</t>'
+        rendered = {'en_US': arch % RENDERED_PAGE,
+                    'zh_TW': arch % RENDERED_PAGE.replace('First', '第一')}
+        for view in (shipped, copy):
+            self._write(view, 'arch_db', rendered)
+        spec = spec_from_file_location('woow_post_migrate_18_0_2_0_5', file_path(
+            'woow_snippet_builder/migrations/18.0.2.0.5/post-migrate.py'))
+        script = module_from_spec(spec)
+        spec.loader.exec_module(script)
+
+        script.migrate(self.env.cr, None)  # new installation
+        self.assertEqual(self._read(copy, 'arch_db'), rendered)
+        with patch.object(script, 'clean_stored_content', side_effect=ValueError(SAMPLE)), \
+                patch.object(script, 'correct_stored_pages') as correct, \
+                self.assertLogs(script.__name__, 'WARNING') as logs:
+            script.migrate(self.env.cr, '18.0.2.0.4')
+        correct.assert_called_once()  # one step does not stop the other
+        self.assertNotIn(SAMPLE, ''.join(logs.output))
+        for _run in range(2):
+            script.migrate(self.env.cr, '18.0.2.0.4')
+            self.assertEqual(self._read(copy, 'arch_db'), {
+                'en_US': arch % EMPTY_PAGE,
+                'zh_TW': arch % EMPTY_PAGE.replace('First', '第一')})
+            self.assertEqual(self._read(shipped, 'arch_db'), rendered)
+
     def test_failure_does_not_stop_the_upgrade(self):
         view = self._create_view(EMPTY_PAGE)
         self._write(view, 'arch_prev', RENDERED_PAGE)

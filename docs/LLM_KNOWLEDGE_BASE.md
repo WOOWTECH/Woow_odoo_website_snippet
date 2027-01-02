@@ -129,42 +129,25 @@ _woow_prepare_values(self, limit=None, search_domain=None) → list[dict]
 2. `max_limit = max(self.limit, 16)` -- floor of 16 records
 3. `limit = min(limit, max_limit)` if limit given, else `max_limit`
 4. If no `self.filter_id` → return `[]`
-5. Get domain from `self.filter_id.sudo()._get_eval_domain()`
-6. If model has `is_published` field → AND with `[('is_published', '=', True)]`
-7. If `search_domain` → AND with search_domain
+5. If the `ir.filters` is archived, or the visitor may not read the model → return `[]`
+6. Check `search_domain` with `parse_domain` (rejected → return `[]`)
+7. Get domain from `self.filter_id.sudo()._get_eval_domain()` (only the definition of the filter is read with sudo), AND the website, the company and `is_published` where the model has these fields, AND `search_domain`
 8. Parse `filter_id.context` and `filter_id.sort` via `literal_eval`
-9. `self.env[model].sudo().search(domain, order=..., limit=limit)`
-10. Return `self._filter_records_to_values(records)`
+9. Search **as the visitor** (`self.env[model].sudo(False)`): ACL and record rules decide which records are found
+10. Return `self._filter_records_to_values(records.sudo())`
 
-**Key difference from native `_prepare_values`:** Keeps `.sudo()` throughout instead of calling `.sudo(False)`. This allows public website pages to read models like `res.partner` that have no public ACL rules.
+**Like native `_prepare_values`:** the records are searched with `.sudo(False)`; only the values of the records found are read with `.sudo()`. A model without a public ACL (e.g. `res.partner`) shows nothing to an anonymous visitor. Do not search with `.sudo()` here. `_filter_records_to_values` leaves out fields that the visitor may not read (`groups`) and technical fields (`is_sensitive` in `tools/snippet_guard.py`, which follows `related` and the declared dependencies over any number of fields). A computed field without complete `depends` cannot be recognised, and it does not inherit the `groups` of the fields it reads. A relational field shows the display name of the linked record; the field that builds that name is not checked.
 
-**Code (complete):**
+**Code (search):**
 
 ```python
-def _woow_prepare_values(self, limit=None, search_domain=None):
-    self.ensure_one()
-    max_limit = max(self.limit, 16)
-    limit = limit and min(limit, max_limit) or max_limit
-    if not self.filter_id:
-        return []
-    filter_sudo = self.filter_id.sudo()
-    domain = filter_sudo._get_eval_domain()
-    if 'is_published' in self.env[filter_sudo.model_id]:
-        domain = expression.AND([
-            domain, [('is_published', '=', True)],
-        ])
-    if search_domain:
-        domain = expression.AND([domain, search_domain])
-    ctx = literal_eval(filter_sudo.context) if filter_sudo.context else {}
-    sort = literal_eval(filter_sudo.sort) if filter_sudo.sort else []
-    records = self.env[filter_sudo.model_id].sudo().with_context(
-        **ctx,
-    ).search(
-        domain,
-        order=','.join(sort) or None,
-        limit=limit,
-    )
-    return self._filter_records_to_values(records)
+Model = self.env[filter_sudo.model_id].sudo(False)
+if not Model.has_access('read'):
+    return []
+# ... domain = filter, website, company, is_published, search_domain
+records = Model.with_context(**ctx).search(
+    domain, order=','.join(sort) or None, limit=limit)
+return self._filter_records_to_values(records.sudo())
 ```
 
 #### 2.1.3 Method: `_filter_records_to_values`
@@ -253,6 +236,7 @@ def _filter_records_to_values(self, records, is_sample=False):
 |-------|------|---------------|--------|
 | `/woow_snippet/available_models` | `user` | Website editor (CUSTOMIZE panel) | Only logged-in editors should list available models |
 | `/woow_snippet/model_fields` | `user` | Website editor (CUSTOMIZE panel) | Only logged-in editors should introspect field metadata |
+| `/woow_snippet/check_filter` | `user` | Website editor (CUSTOMIZE panel) | Checks a filter before it is stored in the block |
 | `/woow_snippet/stat` | `user` | Frontend widget (logged-in users; anonymous visitors see a sign-in notice) | Stat cards render on public pages |
 | `/woow_snippet/chart` | `user` | Frontend widget (logged-in users; anonymous visitors see a sign-in notice) | Charts render on public pages |
 | `/woow_snippet/data_table` | `user` | Frontend widget (logged-in users; anonymous visitors see a sign-in notice) | Data tables render on public pages |
@@ -294,7 +278,7 @@ Uses `odoo.tools.safe_eval.safe_eval` with restricted globals: `{'True': True, '
 
 ### 3.4 Data Access Pattern
 
-All public data endpoints use `.sudo()` on the target model. Access control is enforced by the model whitelist, not by Odoo ACL rules. This is a deliberate design choice because public website visitors do not have read access to most models (e.g., `res.partner`, `sale.order`).
+The data endpoints (`/woow_snippet/stat`, `/chart`, `/data_table`) are `auth='user'` and **never use `.sudo()` to search or read the data**: the ACL, record rules and field `groups` of the logged-in user apply (only the name of a linked record is read with it, like core does), and an anonymous visitor is asked to sign in. Two more limits apply on top: the model whitelist (3.2), and the technical fields that are never shown whatever the rights of the reader (`is_sensitive` in `tools/snippet_guard.py`). Do not add `.sudo()` to make a widget show something: give the reader the right, or do not show it.
 
 ---
 
@@ -561,7 +545,7 @@ A stored block holds its configuration and an **empty content element**:
 
 - `woow_snippet_content.js`: `clearRenderedContent()` runs in the widgets' `destroy()` and in the options' `cleanForSave()`; `updateWidget()` draws without recording an edition and ignores an answer that arrives after the widget was stopped.
 - `tools/snippet_content.py`: `strip_rendered_content()` is applied by `ir.ui.view` `create()` / `write()` and by `ir.qweb.field.html` `from_html()`.
-- `clean_stored_content(env)` cleans what a database already holds (views in every language, website copies, saved blocks, `arch_prev`, all stored html fields). It runs on the upgrade to 18.0.2.0.4, can be run again from `odoo shell`, and logs numbers only. Editing histories (`html_field_history`) are patches and are not changed; copies outside the database (backups, caches, search engines) are not reachable.
+- `clean_stored_content(env)` cleans what a database already holds (views in every language, website copies, saved blocks, `arch_prev`, all stored html fields). It runs on the upgrades to 18.0.2.0.4 and 18.0.2.0.5, can be run again from `odoo shell`, and logs numbers only. Editing histories (`html_field_history`) are patches and are not changed; copies outside the database (backups, caches, search engines) are not reachable.
 - A new widget that draws into the page must use its own content element and be added to both files.
 
 ### 5.2 Widget: s_woow_dynamic_content (000.js)
@@ -778,10 +762,10 @@ See Section 7 for complete chart type reference.
 | `data-group-by` | `""` |
 | `data-domain` | `"[]"` |
 | `data-sub-type` | `"default"` |
-| `data-target-value` | `"100"` |
+| `data-target-value` | `""` |
 | `data-threshold-warning` | `"50"` |
 | `data-threshold-danger` | `"25"` |
-| `data-previous-value` | `"0"` |
+| `data-previous-value` | `""` |
 
 **Options template ID:** `woow_snippet_builder.s_woow_stat_options`
 **Inherits:** `website.snippet_options`
@@ -800,6 +784,7 @@ See Section 7 for complete chart type reference.
 | Target Value | we-input | -- | `targetValue` | -- |
 | Previous Value | we-input | -- | `previousValue` | -- |
 | Domain | we-input | -- | `domain` | -- |
+| Choose Filter… | we-button (`data-edit-filter`) | `filter_opt` | -- (writes `domain`) | -- |
 
 #### 6.2.3 s_woow_chart
 
@@ -816,7 +801,7 @@ See Section 7 for complete chart type reference.
 | `data-label-field` | `""` |
 | `data-value-field` | `""` |
 | `data-domain` | `"[]"` |
-| `data-gauge-max` | `"100"` |
+| `data-gauge-max` | `""` |
 | `data-series-field` | `""` |
 
 **Options template ID:** `woow_snippet_builder.s_woow_chart_options`
@@ -835,6 +820,7 @@ See Section 7 for complete chart type reference.
 | Series Field | we-select | `series_field_opt` | `seriesField` | (dynamic from RPC) |
 | Gauge Max | we-input | -- | `gaugeMax` | -- |
 | Domain | we-input | -- | `domain` | -- |
+| Choose Filter… | we-button (`data-edit-filter`) | `filter_opt` | -- (writes `domain`) | -- |
 
 #### 6.2.4 s_woow_data_table
 
@@ -863,11 +849,13 @@ See Section 7 for complete chart type reference.
 | Control | Type | data-name | data-attribute-name | Static values |
 |---------|------|-----------|-------------------|--------------|
 | Model | we-select | `model_opt` | `modelName` | (dynamic from RPC) |
-| Fields | we-input | `fields_opt` | `fieldNames` | -- (placeholder: `name,email,city`) |
+| Columns | we-list (`data-select-columns`) | `columns_opt` | -- (writes `fieldNames`) | (dynamic from RPC `model_fields`, `columns: true`) |
+| Column Names | we-input | `fields_opt` | `fieldNames` | -- (placeholder: `name, email, city`) |
 | Page Size | we-select | -- | `pageSize` | 10, 25, 50, 100 |
 | Searchable | we-select | -- | `searchable` | 1 (Yes), 0 (No) |
 | Sortable | we-select | -- | `sortable` | 1 (Yes), 0 (No) |
 | Domain | we-input | -- | `domain` | -- |
+| Choose Filter… | we-button (`data-edit-filter`) | `filter_opt` | -- (writes `domain`) | -- |
 
 ### 6.3 QWeb Dynamic Filter Templates
 
@@ -1062,13 +1050,13 @@ class HASnippetController(WoowSnippetController):
 **Notes:**
 - `ha.entity.history.num_state` is `store=True` so `read_group` aggregation works
 - Use `domain` filter `[('ha_instance_id','=',X)]` for multi-instance setups
-- HA data is accessed via `.sudo()` — state data is non-sensitive
+- HA data is read with the rights of the logged-in user (HA groups and record rules), never with `.sudo()`; technical fields such as addresses and tokens are never shown
 
 ### Q: How does the generic field mapping work?
 
 1. `DynamicSnippet` JS widget sets `with_context: {woow_generic_mapping: true}` in RPC params
 2. `website.snippet.filter._render()` detects `.dynamic_filter_template_woow_` in template_key
-3. Calls `_woow_prepare_values()` which searches records with `.sudo()`
+3. Calls `_woow_prepare_values()` which searches records with the rights of the visitor (no `.sudo()`)
 4. `_filter_records_to_values()` sees `woow_generic_mapping` in context
 5. Maps fields positionally: first non-binary field → `field_0`, second → `field_1`, etc.
 6. First binary/image field → `image` (as `/web/image/...` URL)
@@ -1083,8 +1071,8 @@ class HASnippetController(WoowSnippetController):
       → Detects '.dynamic_filter_template_woow_' in template_key
       → _woow_prepare_values(limit, search_domain)
         → filter_id.sudo()._get_eval_domain()
-        → Model.sudo().search(domain, order, limit)
-        → _filter_records_to_values(records)  [with woow_generic_mapping=True]
+        → Model.sudo(False).search(domain, order, limit)
+        → _filter_records_to_values(records.sudo())  [with woow_generic_mapping=True]
           → Returns [{field_0: ..., field_1: ..., image: ..., ...}, ...]
       → ir.qweb._render(template_key, {records: values})
       → Split HTML into list of element strings
@@ -1131,7 +1119,7 @@ Set `data-series-field` (via the "Series Field" dropdown in CUSTOMIZE panel) to 
 | `static/src/snippets/s_woow_chart/000.js` | Frontend widget for charts; Chart.js integration; 3 config builders |
 | `static/src/snippets/s_woow_chart/options.js` | Editor options; dynamic model/label/value/series field selects |
 | `static/src/snippets/s_woow_data_table/000.js` | Frontend widget for data table; pagination, search, sort |
-| `static/src/snippets/s_woow_data_table/options.js` | Editor options; dynamic model select; auto-populates first 5 fields |
+| `static/src/snippets/s_woow_data_table/options.js` | Editor options; dynamic model select; fills in the default columns of the model |
 | `data/woow_dynamic_filter_templates.xml` | 6 QWeb templates for Dynamic Content layouts |
 | `demo/woow_snippet_filter_demo.xml` | Demo ir.filters + website.snippet.filter records (noupdate=1) |
 | `views/snippets/snippets.xml` | Registers WoOW Dynamic group + 4 snippets in BLOCKS panel |
@@ -1308,10 +1296,10 @@ The data endpoints are `auth='user'` (anonymous visitors get a session-expired e
 | `data-group-by` | `groupBy` | string | `""` |
 | `data-domain` | `domain` | string | `"[]"` |
 | `data-sub-type` | `subType` | enum | `"default"` |
-| `data-target-value` | `targetValue` | number | `"100"` |
+| `data-target-value` | `targetValue` | number | `""` |
 | `data-threshold-warning` | `thresholdWarning` | number | `"50"` |
 | `data-threshold-danger` | `thresholdDanger` | number | `"25"` |
-| `data-previous-value` | `previousValue` | number | `"0"` |
+| `data-previous-value` | `previousValue` | number | `""` |
 
 **s_woow_chart:**
 
@@ -1322,7 +1310,7 @@ The data endpoints are `auth='user'` (anonymous visitors get a session-expired e
 | `data-label-field` | `labelField` | string | `""` |
 | `data-value-field` | `valueField` | string | `""` |
 | `data-domain` | `domain` | string | `"[]"` |
-| `data-gauge-max` | `gaugeMax` | number | `"100"` |
+| `data-gauge-max` | `gaugeMax` | number | `""` |
 | `data-series-field` | `seriesField` | string | `""` |
 
 **s_woow_data_table:**
@@ -1341,7 +1329,8 @@ The data endpoints are `auth='user'` (anonymous visitors get a session-expired e
 | Endpoint | Auth | Parameters | Returns |
 |----------|------|-----------|---------|
 | `/woow_snippet/available_models` | user | (none) | `[{model, name}]` |
-| `/woow_snippet/model_fields` | user | `model_name` | `[{name, string, type}]` |
+| `/woow_snippet/model_fields` | user | `model_name`, `columns` | `[{name, string, type}]` |
+| `/woow_snippet/check_filter` | user | `model_name`, `domain` | `{problem: false \| text}` |
 | `/woow_snippet/stat` | user | `model_name, operation, field_name, group_by, domain, sub_type, target_value, threshold_warning, threshold_danger, previous_value` | `{value, model_label, sub_type, breakdown[], ...}` |
 | `/woow_snippet/chart` | user | `model_name, chart_type, label_field, value_field, domain, gauge_max, series_field` | `{labels[], datasets[], chart_type, gauge_max}` |
 | `/woow_snippet/data_table` | user | `model_name, field_names, domain, offset, limit, sort_field, sort_order, search_term` | `{columns[], rows[], total, offset, limit}` |

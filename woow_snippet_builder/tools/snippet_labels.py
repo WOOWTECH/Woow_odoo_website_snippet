@@ -5,6 +5,7 @@
 the text the user sees elsewhere in Odoo, in the language of the environment.
 They only format values the caller has already been allowed to read.
 """
+from .snippet_columns import state_text
 
 
 def selection_label(env, field, value):
@@ -24,6 +25,8 @@ def group_label(model, fname, value):
         value = selection_label(model.env, field, value)
     if value is None or value is False or value == '':
         return _('None')
+    if fname == 'entity_state' and model._name.startswith('ha.'):
+        value = state_text(model.env, value)
     return str(value)
 
 
