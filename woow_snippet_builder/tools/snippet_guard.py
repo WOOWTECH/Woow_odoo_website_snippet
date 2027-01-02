@@ -81,17 +81,38 @@ def _is_sensitive_name(name):
                 or _SENSITIVE_CUSTOM_NAME.search(name))
 
 
+def _field_at(registry, model_name, path):
+    """The field at the end of a dotted ``path``, ``None`` when there is none."""
+    field = None
+    for name in path.split('.'):
+        model = registry.get(model_name)
+        field = model._fields.get(name) if model is not None else None
+        if field is None:
+            return None
+        model_name = field.comodel_name
+    return field
+
+
 def is_sensitive(field, env):
     """Whether ``field`` is a technical field by its name, or takes its value
-    from one: as its copy, also over several fields, or by its dependencies."""
-    seen = set()
-    while field and field not in seen:
+    from one, directly or over other fields: as its copy or by its declared
+    dependencies.  Each field is looked at once, so a circle ends."""
+    registry = env.registry
+    seen, to_check = set(), [field]
+    while to_check:
+        field = to_check.pop()
+        if not field or field in seen:
+            continue
         seen.add(field)
-        related = field.related if isinstance(field.related, str) else ''
-        paths = (field.name, related, *env.registry.field_depends.get(field, ()))
+        if _is_sensitive_name(field.name):
+            return True
+        paths = list(registry.field_depends.get(field, ()))
+        if isinstance(field.related, str):
+            paths.append(field.related)
         if any(_is_sensitive_name(name) for path in paths for name in path.split('.')):
             return True
-        field = field.related_field
+        to_check.append(field.related_field)
+        to_check.extend(_field_at(registry, field.model_name, path) for path in paths)
     return False
 
 

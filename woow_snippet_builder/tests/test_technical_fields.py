@@ -218,6 +218,23 @@ class TestCustomFields(WoowSnippetHttpCase):
         create('website.track', 'x_computed', store=False, depends='visitor_id.access_token',
                compute="for record in self:\n    record['x_computed'] = 'x'")
 
+        def compute(model, name, depends):
+            create(model, name, store=False, depends=depends,
+                   compute=f"for record in self:\n    record['{name}'] = 'x'")
+
+        # the same over more than one field, in one model and over a link
+        compute('website.visitor', 'x_step', 'access_token')
+        compute('website.visitor', 'x_two_steps', 'x_step')
+        create('website.visitor', 'x_copy', related='access_token', store=False)
+        compute('website.visitor', 'x_of_copy', 'x_copy')
+        compute('website.track', 'x_linked', 'visitor_id.x_step')
+        create('website.track', 'x_linked_copy', related='visitor_id.x_two_steps', store=False)
+        compute('website.track', 'x_far', 'url,x_linked_copy')
+        # content, also over several fields
+        compute('website.visitor', 'x_content', 'lang_id.name')
+        compute('website.visitor', 'x_content_2', 'x_content,visit_count')
+        compute('website.track', 'x_content_3', 'visitor_id.x_content_2,page_id.name')
+
     def test_names(self):
         fields = self.env['website.menu']._fields
         for names, expected in ((self.TECHNICAL, True), (self.CONTENT, False)):
@@ -235,9 +252,21 @@ class TestCustomFields(WoowSnippetHttpCase):
         for name, expected in (('x_first', True), ('x_second', True), ('x_computed', True), ('x_plain', False)):
             with self.subTest(name=name):
                 self.assertEqual(is_sensitive(fields[name], self.env), expected)
+        for model, names, expected in (
+                ('website.visitor', ('x_step', 'x_two_steps', 'x_copy', 'x_of_copy'), True),
+                ('website.track', ('x_linked', 'x_linked_copy', 'x_far'), True),
+                ('website.visitor', ('x_content', 'x_content_2'), False),
+                ('website.track', ('x_content_3',), False)):
+            for name in names:
+                with self.subTest(model=model, name=name):
+                    self.assertEqual(is_sensitive(self.env[model]._fields[name], self.env), expected)
         # a circle ends
         self.patch(fields['x_plain'], 'related_field', fields['x_plain'])
         self.assertFalse(is_sensitive(fields['x_plain'], self.env))
+        visitor = self.env['website.visitor']._fields
+        self.patch(self.env.registry, 'field_depends', {
+            visitor['x_content']: ('x_content_2', 'x_missing.name'), visitor['x_content_2']: ('x_content',)})
+        self.assertFalse(is_sensitive(visitor['x_content'], self.env))
 
     def test_dynamic_content_of_a_visitor(self):
         menu = self.env['website.menu'].create({
