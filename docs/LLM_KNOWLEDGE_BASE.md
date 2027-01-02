@@ -136,7 +136,7 @@ _woow_prepare_values(self, limit=None, search_domain=None) → list[dict]
 9. Search **as the visitor** (`self.env[model].sudo(False)`): ACL and record rules decide which records are found
 10. Return `self._filter_records_to_values(records.sudo())`
 
-**Like native `_prepare_values`:** the records are searched with `.sudo(False)`; only the values of the records found are read with `.sudo()`. A model without a public ACL (e.g. `res.partner`) shows nothing to an anonymous visitor. Do not search with `.sudo()` here. `_filter_records_to_values` leaves out fields that the visitor may not read (`groups`) and technical fields (`is_sensitive` in `tools/snippet_guard.py`, which follows `related` and the declared dependencies over any number of fields). A computed field without complete `depends` cannot be recognised, and it does not inherit the `groups` of the fields it reads.
+**Like native `_prepare_values`:** the records are searched with `.sudo(False)`; only the values of the records found are read with `.sudo()`. A model without a public ACL (e.g. `res.partner`) shows nothing to an anonymous visitor. Do not search with `.sudo()` here. `_filter_records_to_values` leaves out fields that the visitor may not read (`groups`) and technical fields (`is_sensitive` in `tools/snippet_guard.py`, which follows `related` and the declared dependencies over any number of fields). A computed field without complete `depends` cannot be recognised, and it does not inherit the `groups` of the fields it reads. A relational field shows the display name of the linked record; the field that builds that name is not checked.
 
 **Code (search):**
 
